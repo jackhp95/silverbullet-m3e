@@ -40,17 +40,13 @@
         "id": "page-has-heading-one",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       }
     ]
   },
@@ -207,19 +203,13 @@
         "id": "region",
         "impact": "moderate",
         "nodes": 357,
-        "sample": [
-          "m3e-toolbar",
-          "label",
-          "input"
-        ]
+        "sample": ["m3e-toolbar", "label", "input"]
       },
       {
         "id": "scrollable-region-focusable",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          ".sb-nav-body"
-        ]
+        "sample": [".sb-nav-body"]
       }
     ]
   },
@@ -336,19 +326,13 @@
         "id": "region",
         "impact": "moderate",
         "nodes": 150,
-        "sample": [
-          "m3e-toolbar",
-          "label",
-          "input"
-        ]
+        "sample": ["m3e-toolbar", "label", "input"]
       },
       {
         "id": "scrollable-region-focusable",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          ".sb-nav-body"
-        ]
+        "sample": [".sb-nav-body"]
       }
     ]
   },
@@ -513,17 +497,13 @@
         "id": "page-has-heading-one",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       }
     ]
   },
@@ -646,9 +626,7 @@
         "id": "page-has-heading-one",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
@@ -769,17 +747,13 @@
         "id": "aria-dialog-name",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          "m3e-dialog,dialog"
-        ]
+        "sample": ["m3e-dialog,dialog"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       }
     ]
   },
@@ -854,17 +828,13 @@
         "id": "frame-title",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          "iframe"
-        ]
+        "sample": ["iframe"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       }
     ],
     "frameA11y": {
@@ -911,9 +881,7 @@
         "id": "document-title",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "label",
@@ -929,19 +897,13 @@
         "id": "landmark-one-main",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 67,
-        "sample": [
-          "h1",
-          ".sb-active,.wrapper",
-          "m3e-tab:nth-child(2),.wrapper"
-        ]
+        "sample": ["h1", ".sb-active,.wrapper", "m3e-tab:nth-child(2),.wrapper"]
       },
       {
         "id": "select-name",
@@ -995,17 +957,13 @@
         "id": "page-has-heading-one",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       }
     ]
   },
@@ -1152,27 +1110,19 @@
         "id": "color-contrast",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          ".sb-nav-selected > .sb-nav-description"
-        ]
+        "sample": [".sb-nav-selected > .sb-nav-description"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 357,
-        "sample": [
-          "m3e-toolbar",
-          "label",
-          "input"
-        ]
+        "sample": ["m3e-toolbar", "label", "input"]
       },
       {
         "id": "scrollable-region-focusable",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          ".sb-nav-body"
-        ]
+        "sample": [".sb-nav-body"]
       }
     ]
   },
@@ -1289,19 +1239,13 @@
         "id": "region",
         "impact": "moderate",
         "nodes": 150,
-        "sample": [
-          "m3e-toolbar",
-          "label",
-          "input"
-        ]
+        "sample": ["m3e-toolbar", "label", "input"]
       },
       {
         "id": "scrollable-region-focusable",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          ".sb-nav-body"
-        ]
+        "sample": [".sb-nav-body"]
       }
     ]
   },
@@ -1466,17 +1410,13 @@
         "id": "page-has-heading-one",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       }
     ]
   },
@@ -1609,9 +1549,7 @@
         "id": "page-has-heading-one",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
@@ -1708,9 +1646,7 @@
         "id": "aria-dialog-name",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          "m3e-dialog,dialog"
-        ]
+        "sample": ["m3e-dialog,dialog"]
       },
       {
         "id": "color-contrast",
@@ -1726,9 +1662,7 @@
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       }
     ]
   },
@@ -1813,17 +1747,13 @@
         "id": "frame-title",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          "iframe"
-        ]
+        "sample": ["iframe"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       }
     ],
     "frameA11y": {
@@ -1870,9 +1800,7 @@
         "id": "document-title",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "label",
@@ -1888,19 +1816,13 @@
         "id": "landmark-one-main",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 67,
-        "sample": [
-          "h1",
-          ".sb-active,.wrapper",
-          "m3e-tab:nth-child(2),.wrapper"
-        ]
+        "sample": ["h1", ".sb-active,.wrapper", "m3e-tab:nth-child(2),.wrapper"]
       },
       {
         "id": "select-name",
@@ -1978,25 +1900,19 @@
         "id": "page-has-heading-one",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       },
       {
         "id": "scrollable-region-focusable",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          ".sb-nav-body"
-        ]
+        "sample": [".sb-nav-body"]
       }
     ]
   },
@@ -2533,17 +2449,13 @@
         "id": "page-has-heading-one",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       }
     ]
   },
@@ -2624,9 +2536,7 @@
         "id": "page-has-heading-one",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
@@ -2642,9 +2552,7 @@
         "id": "scrollable-region-focusable",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          ".sb-nav-body"
-        ]
+        "sample": [".sb-nav-body"]
       }
     ]
   },
@@ -2725,25 +2633,19 @@
         "id": "aria-dialog-name",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          "m3e-dialog,dialog"
-        ]
+        "sample": ["m3e-dialog,dialog"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       },
       {
         "id": "scrollable-region-focusable",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          ".sb-nav-body"
-        ]
+        "sample": [".sb-nav-body"]
       }
     ]
   },
@@ -2812,31 +2714,23 @@
         "id": "frame-title",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          "iframe"
-        ]
+        "sample": ["iframe"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       },
       {
         "id": "scrollable-region-focusable",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          ".sb-nav-body"
-        ]
+        "sample": [".sb-nav-body"]
       }
     ],
     "frameA11y": {
-      "unnamed": [
-        "m3e-checkbox.m3e-checkbox"
-      ],
+      "unnamed": ["m3e-checkbox.m3e-checkbox"],
       "small": [
         {
           "el": "button#cfg-close",
@@ -2903,9 +2797,7 @@
         "id": "document-title",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "label",
@@ -2921,19 +2813,13 @@
         "id": "landmark-one-main",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 67,
-        "sample": [
-          "h1",
-          ".sb-active,.wrapper",
-          "m3e-tab:nth-child(2),.wrapper"
-        ]
+        "sample": ["h1", ".sb-active,.wrapper", "m3e-tab:nth-child(2),.wrapper"]
       },
       {
         "id": "select-name",
@@ -3011,25 +2897,19 @@
         "id": "page-has-heading-one",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       },
       {
         "id": "scrollable-region-focusable",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          ".sb-nav-body"
-        ]
+        "sample": [".sb-nav-body"]
       }
     ]
   },
@@ -3206,9 +3086,7 @@
         "id": "color-contrast",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          "div[data-index=\"0\"] > .sb-nav-description"
-        ]
+        "sample": ["div[data-index=\"0\"] > .sb-nav-description"]
       },
       {
         "id": "region",
@@ -3508,17 +3386,13 @@
         "id": "page-has-heading-one",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       }
     ]
   },
@@ -3609,9 +3483,7 @@
         "id": "page-has-heading-one",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
@@ -3627,9 +3499,7 @@
         "id": "scrollable-region-focusable",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          ".sb-nav-body"
-        ]
+        "sample": [".sb-nav-body"]
       }
     ]
   },
@@ -3710,9 +3580,7 @@
         "id": "aria-dialog-name",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          "m3e-dialog,dialog"
-        ]
+        "sample": ["m3e-dialog,dialog"]
       },
       {
         "id": "color-contrast",
@@ -3728,17 +3596,13 @@
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       },
       {
         "id": "scrollable-region-focusable",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          ".sb-nav-body"
-        ]
+        "sample": [".sb-nav-body"]
       }
     ]
   },
@@ -3817,31 +3681,23 @@
         "id": "frame-title",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          "iframe"
-        ]
+        "sample": ["iframe"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       },
       {
         "id": "scrollable-region-focusable",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          ".sb-nav-body"
-        ]
+        "sample": [".sb-nav-body"]
       }
     ],
     "frameA11y": {
-      "unnamed": [
-        "m3e-checkbox.m3e-checkbox"
-      ],
+      "unnamed": ["m3e-checkbox.m3e-checkbox"],
       "small": [
         {
           "el": "button#cfg-close",
@@ -3908,9 +3764,7 @@
         "id": "document-title",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "label",
@@ -3926,19 +3780,13 @@
         "id": "landmark-one-main",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 67,
-        "sample": [
-          "h1",
-          ".sb-active,.wrapper",
-          "m3e-tab:nth-child(2),.wrapper"
-        ]
+        "sample": ["h1", ".sb-active,.wrapper", "m3e-tab:nth-child(2),.wrapper"]
       },
       {
         "id": "select-name",

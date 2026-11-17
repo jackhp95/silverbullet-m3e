@@ -40,17 +40,13 @@
         "id": "page-has-heading-one",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       }
     ]
   },
@@ -197,9 +193,7 @@
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       }
     ]
   },
@@ -316,9 +310,7 @@
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       }
     ]
   },
@@ -483,17 +475,13 @@
         "id": "page-has-heading-one",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       }
     ]
   },
@@ -616,9 +604,7 @@
         "id": "page-has-heading-one",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
@@ -715,17 +701,13 @@
         "id": "aria-dialog-name",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          "m3e-dialog,dialog"
-        ]
+        "sample": ["m3e-dialog,dialog"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       }
     ]
   },
@@ -800,9 +782,7 @@
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       }
     ],
     "frameA11y": {
@@ -839,27 +819,19 @@
         "id": "document-title",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "landmark-one-main",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 67,
-        "sample": [
-          "h1",
-          ".sb-active,.wrapper",
-          "m3e-tab:nth-child(2),.wrapper"
-        ]
+        "sample": ["h1", ".sb-active,.wrapper", "m3e-tab:nth-child(2),.wrapper"]
       }
     ]
   },
@@ -904,17 +876,13 @@
         "id": "page-has-heading-one",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       }
     ]
   },
@@ -1061,9 +1029,7 @@
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       }
     ]
   },
@@ -1180,9 +1146,7 @@
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       }
     ]
   },
@@ -1347,17 +1311,13 @@
         "id": "page-has-heading-one",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       }
     ]
   },
@@ -1490,9 +1450,7 @@
         "id": "page-has-heading-one",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
@@ -1589,9 +1547,7 @@
         "id": "aria-dialog-name",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          "m3e-dialog,dialog"
-        ]
+        "sample": ["m3e-dialog,dialog"]
       },
       {
         "id": "color-contrast",
@@ -1607,9 +1563,7 @@
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       }
     ]
   },
@@ -1694,9 +1648,7 @@
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       }
     ],
     "frameA11y": {
@@ -1733,27 +1685,19 @@
         "id": "document-title",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "landmark-one-main",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 67,
-        "sample": [
-          "h1",
-          ".sb-active,.wrapper",
-          "m3e-tab:nth-child(2),.wrapper"
-        ]
+        "sample": ["h1", ".sb-active,.wrapper", "m3e-tab:nth-child(2),.wrapper"]
       }
     ]
   },
@@ -1822,17 +1766,13 @@
         "id": "page-has-heading-one",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       }
     ]
   },
@@ -1943,9 +1883,7 @@
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       }
     ]
   },
@@ -2092,9 +2030,7 @@
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       }
     ]
   },
@@ -2271,17 +2207,13 @@
         "id": "page-has-heading-one",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       }
     ]
   },
@@ -2362,9 +2294,7 @@
         "id": "page-has-heading-one",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
@@ -2455,17 +2385,13 @@
         "id": "aria-dialog-name",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          "m3e-dialog,dialog"
-        ]
+        "sample": ["m3e-dialog,dialog"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       }
     ]
   },
@@ -2534,9 +2460,7 @@
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       }
     ],
     "frameA11y": {
@@ -2597,27 +2521,19 @@
         "id": "document-title",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "landmark-one-main",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 67,
-        "sample": [
-          "h1",
-          ".sb-active,.wrapper",
-          "m3e-tab:nth-child(2),.wrapper"
-        ]
+        "sample": ["h1", ".sb-active,.wrapper", "m3e-tab:nth-child(2),.wrapper"]
       }
     ]
   },
@@ -2686,17 +2602,13 @@
         "id": "page-has-heading-one",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       }
     ]
   },
@@ -2817,9 +2729,7 @@
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       }
     ]
   },
@@ -2910,9 +2820,7 @@
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       }
     ]
   },
@@ -3089,17 +2997,13 @@
         "id": "page-has-heading-one",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       }
     ]
   },
@@ -3190,9 +3094,7 @@
         "id": "page-has-heading-one",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
@@ -3283,9 +3185,7 @@
         "id": "aria-dialog-name",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          "m3e-dialog,dialog"
-        ]
+        "sample": ["m3e-dialog,dialog"]
       },
       {
         "id": "color-contrast",
@@ -3301,9 +3201,7 @@
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       }
     ]
   },
@@ -3382,9 +3280,7 @@
         "id": "region",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "m3e-toolbar"
-        ]
+        "sample": ["m3e-toolbar"]
       }
     ],
     "frameA11y": {
@@ -3445,27 +3341,19 @@
         "id": "document-title",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "landmark-one-main",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 67,
-        "sample": [
-          "h1",
-          ".sb-active,.wrapper",
-          "m3e-tab:nth-child(2),.wrapper"
-        ]
+        "sample": ["h1", ".sb-active,.wrapper", "m3e-tab:nth-child(2),.wrapper"]
       }
     ]
   },
@@ -3502,19 +3390,13 @@
         "id": "landmark-one-main",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 15,
-        "sample": [
-          "h1",
-          ".sb-help-text:nth-child(2)",
-          "p:nth-child(3)"
-        ]
+        "sample": ["h1", ".sb-help-text:nth-child(2)", "p:nth-child(3)"]
       }
     ]
   },
@@ -3551,19 +3433,13 @@
         "id": "landmark-one-main",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 15,
-        "sample": [
-          "h1",
-          ".sb-help-text:nth-child(2)",
-          "p:nth-child(3)"
-        ]
+        "sample": ["h1", ".sb-help-text:nth-child(2)", "p:nth-child(3)"]
       }
     ]
   },
@@ -3600,19 +3476,13 @@
         "id": "landmark-one-main",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 15,
-        "sample": [
-          "h1",
-          ".sb-help-text:nth-child(2)",
-          "p:nth-child(3)"
-        ]
+        "sample": ["h1", ".sb-help-text:nth-child(2)", "p:nth-child(3)"]
       }
     ]
   },
@@ -3649,19 +3519,13 @@
         "id": "landmark-one-main",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 15,
-        "sample": [
-          "h1",
-          ".sb-help-text:nth-child(2)",
-          "p:nth-child(3)"
-        ]
+        "sample": ["h1", ".sb-help-text:nth-child(2)", "p:nth-child(3)"]
       }
     ]
   }

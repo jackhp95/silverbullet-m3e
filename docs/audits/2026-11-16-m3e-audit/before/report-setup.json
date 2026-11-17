@@ -32,19 +32,13 @@
         "id": "landmark-one-main",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 15,
-        "sample": [
-          "h1",
-          ".sb-help-text:nth-child(2)",
-          "p:nth-child(3)"
-        ]
+        "sample": ["h1", ".sb-help-text:nth-child(2)", "p:nth-child(3)"]
       }
     ]
   },
@@ -81,27 +75,19 @@
         "id": "color-contrast",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          "#setup-username"
-        ]
+        "sample": ["#setup-username"]
       },
       {
         "id": "landmark-one-main",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 15,
-        "sample": [
-          "h1",
-          ".sb-help-text:nth-child(2)",
-          "p:nth-child(3)"
-        ]
+        "sample": ["h1", ".sb-help-text:nth-child(2)", "p:nth-child(3)"]
       }
     ]
   },
@@ -138,19 +124,13 @@
         "id": "landmark-one-main",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 15,
-        "sample": [
-          "h1",
-          ".sb-help-text:nth-child(2)",
-          "p:nth-child(3)"
-        ]
+        "sample": ["h1", ".sb-help-text:nth-child(2)", "p:nth-child(3)"]
       }
     ]
   },
@@ -187,27 +167,19 @@
         "id": "color-contrast",
         "impact": "serious",
         "nodes": 1,
-        "sample": [
-          "#setup-username"
-        ]
+        "sample": ["#setup-username"]
       },
       {
         "id": "landmark-one-main",
         "impact": "moderate",
         "nodes": 1,
-        "sample": [
-          "html"
-        ]
+        "sample": ["html"]
       },
       {
         "id": "region",
         "impact": "moderate",
         "nodes": 15,
-        "sample": [
-          "h1",
-          ".sb-help-text:nth-child(2)",
-          "p:nth-child(3)"
-        ]
+        "sample": ["h1", ".sb-help-text:nth-child(2)", "p:nth-child(3)"]
       }
     ]
   }
