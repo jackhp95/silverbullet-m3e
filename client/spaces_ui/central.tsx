@@ -20,6 +20,7 @@ import "@m3e/web/checkbox";
 import { LoginForm, type LoginValues } from "./components/LoginForm.tsx";
 import { CentralUnlock } from "./components/CentralUnlock.tsx";
 import { base64Decode, deriveEncryptionKey } from "./encryption.ts";
+import { mountStandaloneTheme } from "./theme_root.ts";
 
 const prefix = "/.auth/central";
 async function request(path: string, body?: unknown) {
@@ -261,5 +262,5 @@ render(
       </div>
     </div>
   </>,
-  document.getElementById("root")!,
+  mountStandaloneTheme(document.getElementById("root")!),
 );

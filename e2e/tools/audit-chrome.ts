@@ -8,7 +8,7 @@
 // into OUT_DIR/report.json. Reuses the fixtures of shoot-chrome.ts.
 //
 //   AXE_PATH=/path/to/axe.min.js OUT_DIR=docs/audits/2026-11-16-m3e-audit/before \
-//     npx tsx e2e/tools/audit-chrome.ts
+//     npx tsx e2e/tools/audit-chrome.ts        (ONLY=standalone: setup wizard only)
 import { chromium, type Frame, type Page } from "@playwright/test";
 import { cpSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -272,6 +272,56 @@ async function axeRun(target: Page | Frame) {
   });
 }
 
+/** Standalone (non-editor) pages: the first-run setup wizard, served by a
+ * server booted on an empty directory (no `--single`). */
+async function standalonePhase(report: Record<string, unknown>) {
+  const dir = mkdtempSync(join(tmpdir(), "audit-setup-"));
+  const port = await getFreePort();
+  const proc = spawnServerProcess(dir, port, { singleSpace: false });
+  const url = `http://127.0.0.1:${port}`;
+  try {
+    await waitForServer(`${url}/.setup/`);
+    const browser = await chromium.launch();
+    for (const vp of VIEWPORTS) {
+      for (const scheme of SCHEMES) {
+        const ctx = await browser.newContext({
+          viewport: { width: vp.width, height: vp.height },
+          colorScheme: scheme,
+          ...(vp.width < 600 ? { isMobile: true, hasTouch: true } : {}),
+        });
+        await ctx.addInitScript("globalThis.__name = (f) => f;");
+        const page = await ctx.newPage();
+        const key = `setup-${vp.name}-${scheme}`;
+        try {
+          await page.goto(`${url}/.setup/`);
+          await page
+            .getByRole("heading", { name: "Welcome to SilverBullet" })
+            .waitFor();
+          const frame = await stableShot(page);
+          if (scheme === "light" || vp.name === "411")
+            writeFileSync(join(OUT_DIR, `${key}.png`), frame);
+          report[key] = {
+            theme: await page.evaluate(() => ({
+              count: document.querySelectorAll("m3e-theme").length,
+              variant:
+                document.querySelector("m3e-theme")?.getAttribute("variant") ??
+                null,
+            })),
+            a11y: await page.evaluate(A11Y_PROBE),
+            axe: await axeRun(page),
+          };
+        } catch (e) {
+          report[key] = { error: String(e).slice(0, 300) };
+        }
+        await ctx.close();
+      }
+    }
+    await browser.close();
+  } finally {
+    proc.kill();
+  }
+}
+
 async function main(): Promise<void> {
   mkdirSync(OUT_DIR, { recursive: true });
   const space = mkdtempSync(join(tmpdir(), "audit-space-"));
@@ -283,7 +333,7 @@ async function main(): Promise<void> {
   try {
     await waitForServer(`${url}/.ping`);
     const browser = await chromium.launch();
-    for (const vp of VIEWPORTS) {
+    for (const vp of process.env.ONLY === "standalone" ? [] : VIEWPORTS) {
       for (const scheme of SCHEMES) {
         for (const state of STATES) {
           const ctx = await browser.newContext({
@@ -330,6 +380,7 @@ async function main(): Promise<void> {
       }
     }
     await browser.close();
+    await standalonePhase(report);
     writeFileSync(
       join(OUT_DIR, "report.json"),
       JSON.stringify(report, null, 2),

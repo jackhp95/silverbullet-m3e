@@ -12,6 +12,7 @@ import "@m3e/web/button";
 import "@m3e/web/form-field";
 import "@m3e/web/checkbox";
 import { type AuthConfig, SpaceLogin } from "./components/SpaceLogin.tsx";
+import { mountStandaloneTheme } from "./theme_root.ts";
 
 /**
  * Read the server-templated config off `#root`'s data attributes. Attributes
@@ -28,4 +29,7 @@ export function readAuthConfig(root: HTMLElement): AuthConfig {
 }
 
 const root = document.getElementById("root")!;
-render(<SpaceLogin config={readAuthConfig(root)} />, root);
+render(
+  <SpaceLogin config={readAuthConfig(root)} />,
+  mountStandaloneTheme(root),
+);

@@ -29,10 +29,11 @@ import "@m3e/web/breadcrumb";
 import { App } from "./components/App.tsx";
 
 import { NotificationProvider } from "./notifications.tsx";
+import { mountStandaloneTheme } from "./theme_root.ts";
 
 render(
   <NotificationProvider>
     <App />
   </NotificationProvider>,
-  document.getElementById("root")!,
+  mountStandaloneTheme(document.getElementById("root")!),
 );

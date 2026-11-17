@@ -19,6 +19,7 @@ import "@m3e/web/list";
 import "@m3e/web/breadcrumb";
 import { AuthHeader } from "./components/AuthHeader.tsx";
 import { Wizard } from "./components/Wizard.tsx";
+import { mountStandaloneTheme } from "./theme_root.ts";
 
 render(
   <>
@@ -27,5 +28,5 @@ render(
       <Wizard />
     </div>
   </>,
-  document.getElementById("root")!,
+  mountStandaloneTheme(document.getElementById("root")!),
 );
