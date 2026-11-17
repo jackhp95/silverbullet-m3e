@@ -14,6 +14,20 @@ import {
   type SyncStatus,
 } from "../spaces/sync.ts";
 import {
+  type CandidacyContext,
+  isSyncCandidate,
+  type SyncMode,
+} from "./sync_mode.ts";
+import {
+  emptyWorkingSet,
+  evictOverflow,
+  touch,
+  type WorkingSet,
+  workingSetCap,
+  workingSetFromJSON,
+  workingSetToJSON,
+} from "./working_set.ts";
+import {
   DirtyQueue,
   localWriteIsEcho,
   signalFor,
@@ -22,6 +36,7 @@ import {
 } from "./dirty_queue.ts";
 
 const syncSnapshotKey = ["$sync", "snapshot"];
+const workingSetKey = ["$sync", "workingSet"];
 const syncInterval = 20;
 const syncIntervalRealtimeHealthy = 60;
 const realtimeHealthTtlMs = 45_000;
@@ -54,6 +69,11 @@ type SyncEngineEvents = {
 export type SyncConfig = {
   syncDocuments?: boolean;
   syncIgnore?: string;
+  // Defaults to "offline" (sync everything) for direct engine users; the
+  // service worker always passes the client's chosen mode.
+  mode?: SyncMode;
+  // Paths kept locally in online mode regardless of the working set.
+  pinned?: string[];
 };
 
 /**
@@ -71,6 +91,9 @@ export class SyncEngine extends EventEmitter<SyncEngineEvents> {
   snapshot!: SyncSnapshot;
 
   private queue = new DirtyQueue();
+  private workingSet: WorkingSet = emptyWorkingSet();
+  private pinned: ReadonlySet<string> = new Set();
+  private started = false;
   private realtimeHealthyUntil = 0;
   private baseStore!: BaseStore;
 
@@ -148,6 +171,8 @@ export class SyncEngine extends EventEmitter<SyncEngineEvents> {
 
   async start() {
     this.snapshot = await this.loadSnapshot();
+    this.workingSet = await this.loadWorkingSet();
+    this.started = true;
     this.baseStore = new BaseStore(this.kv);
 
     this.spaceSync = new SpaceSync(this.local, this.remote, {
@@ -211,6 +236,13 @@ export class SyncEngine extends EventEmitter<SyncEngineEvents> {
             break drain;
           case "path": {
             const { path, origin } = taken;
+            if (
+              origin.type === "prefetch" &&
+              (this.hasLocalCopy(path) || !this.isSyncCandidate(path))
+            ) {
+              // Pulled meanwhile, or evicted before its turn came.
+              continue;
+            }
             const snapEntry = this.snapshot.files.get(path);
             const recordedHash = this.snapshot.remoteHashes.get(path);
             if (
@@ -261,21 +293,94 @@ export class SyncEngine extends EventEmitter<SyncEngineEvents> {
   }
 
   public setSyncConfig(config: SyncConfig) {
+    const modeChanged = this.syncMode() !== (config.mode ?? "offline");
     this.syncConfig = config;
     this.syncAccepts = config.syncIgnore
       ? gitIgnoreCompiler(config.syncIgnore).accepts
       : () => true;
+    this.pinned = new Set(config.pinned ?? []);
     console.log("[sync] Updated sync config:", this.syncConfig);
+    if (modeChanged && this.started) {
+      // Pull everything (now offline) or drop what fell out (now online).
+      this.queue.markFullScan();
+    }
+  }
+
+  syncMode(): SyncMode {
+    return this.syncConfig.mode ?? "offline";
+  }
+
+  private candidacy(): CandidacyContext {
+    return {
+      mode: this.syncMode(),
+      syncDocuments: !!this.syncConfig.syncDocuments,
+      accepts: this.syncAccepts,
+      inWorkingSet: (path) => this.workingSet.has(path),
+      isPinned: (path) => this.pinned.has(path),
+    };
   }
 
   isSyncCandidate(path: string): boolean {
-    if (path.endsWith(".plug.js")) {
-      return true;
+    return isSyncCandidate(path, this.candidacy());
+  }
+
+  inWorkingSet(path: string): boolean {
+    return this.workingSet.has(path);
+  }
+
+  /** Whether the replica holds a synced copy of `path`. */
+  private hasLocalCopy(path: string): boolean {
+    return (
+      this.snapshot.files.has(path) && !this.snapshot.nonSyncedFiles.has(path)
+    );
+  }
+
+  /**
+   * Marks `path` as in use (opened or observed). Returns whether it is now a
+   * sync candidate without a local copy, i.e. whether a pull should be
+   * requested for it.
+   */
+  async enroll(path: string): Promise<boolean> {
+    await this.touchWorkingSet([path]);
+    return this.isSyncCandidate(path) && !this.hasLocalCopy(path);
+  }
+
+  /**
+   * Online mode: queues low-priority pulls for the pages the open page links
+   * to. Paths the listing doesn't know are ignored; ones already local are
+   * only refreshed in the working set.
+   */
+  async prefetch(paths: string[]): Promise<void> {
+    if (this.syncMode() !== "online" || !this.snapshot) return;
+    const known = paths.filter((path) => this.snapshot.files.has(path));
+    await this.touchWorkingSet(known);
+    known
+      .filter((path) => this.isSyncCandidate(path) && !this.hasLocalCopy(path))
+      .forEach((path) => this.queue.markPrefetch(path));
+  }
+
+  private async touchWorkingSet(paths: string[]): Promise<void> {
+    if (paths.length === 0) return;
+    const now = Date.now();
+    const touched = paths.reduce(
+      (ws, path) => touch(ws, path, now),
+      this.workingSet,
+    );
+    const { kept, evicted } = evictOverflow(touched, workingSetCap, (path) =>
+      this.pinned.has(path),
+    );
+    if (evicted.length > 0) {
+      console.log("[sync] Working set evicted", evicted);
     }
-    if (!this.syncAccepts(path)) {
-      return false;
-    }
-    return this.syncConfig.syncDocuments || path.endsWith(".md");
+    this.workingSet = kept;
+    await this.kv.batchSet([
+      { key: workingSetKey, value: workingSetToJSON(kept) },
+    ]);
+  }
+
+  private async loadWorkingSet(): Promise<WorkingSet> {
+    const [json] = await this.kv.batchGet([workingSetKey]);
+    return workingSetFromJSON(json);
   }
 
   async syncSpace(): Promise<number> {

@@ -11,13 +11,15 @@ import type { KvPrimitives } from "./data/kv_primitives.ts";
 import { initLogger } from "./lib/logger.ts";
 import { WorkerLogout } from "./service_worker/logout.ts";
 import { ProxyRouter } from "./service_worker/proxy_router.ts";
-import { SyncEngine } from "./service_worker/sync_engine.ts";
+import { type SyncConfig, SyncEngine } from "./service_worker/sync_engine.ts";
+import { syncModeFrom } from "./service_worker/sync_mode.ts";
 import { getOrCreateClientId } from "./spaces/client_id.ts";
 import { fsEndpoint } from "./spaces/constants.ts";
 import { DataStoreSpacePrimitives } from "./spaces/datastore_space_primitives.ts";
 import { HttpSpacePrimitives } from "./spaces/http_space_primitives.ts";
 import { decodeSafetyText } from "./sync_recovery.ts";
 import type {
+  BootConfig,
   ServiceWorkerSourceMessage,
   ServiceWorkerTargetMessage,
 } from "./types/ui.ts";
@@ -49,6 +51,17 @@ const precacheFiles = Object.fromEntries(
 ); // Cache busting
 
 const proxyRouter = new ProxyRouter(basePathName, baseURI, precacheFiles);
+
+/** The sync engine's view of the client's boot config. */
+function syncConfigFrom(config: BootConfig): SyncConfig {
+  return {
+    syncDocuments: config.syncDocuments,
+    syncIgnore: config.syncIgnore,
+    mode: syncModeFrom(config.syncMode),
+    // Kept locally in online mode too: boot reads them first.
+    pinned: ["CONFIG.md", `${config.indexPage}.md`],
+  };
+}
 
 let configuring = false;
 
@@ -188,6 +201,10 @@ self.addEventListener("message", async (event: any) => {
       }
       break;
     }
+    case "prefetch-files": {
+      await proxyRouter.syncEngine?.prefetch(message.paths);
+      break;
+    }
     case "declare-divergent-base": {
       await proxyRouter.syncEngine?.declareDivergentBase(
         message.path,
@@ -260,10 +277,7 @@ self.addEventListener("message", async (event: any) => {
         console.info(
           "Service worker already configured, just updating configs",
         );
-        proxyRouter.syncEngine!.setSyncConfig({
-          syncDocuments: config.syncDocuments,
-          syncIgnore: config.syncIgnore,
-        });
+        proxyRouter.syncEngine!.setSyncConfig(syncConfigFrom(config));
 
         return;
       } else {
@@ -345,10 +359,7 @@ self.addEventListener("message", async (event: any) => {
         );
 
         const syncEngine = new SyncEngine(kv, local, remote);
-        syncEngine.setSyncConfig({
-          syncDocuments: config.syncDocuments,
-          syncIgnore: config.syncIgnore,
-        });
+        syncEngine.setSyncConfig(syncConfigFrom(config));
         const syncStartBegin = performance.now();
         await syncEngine.start();
 
@@ -367,9 +378,17 @@ self.addEventListener("message", async (event: any) => {
         );
 
         proxyRouter.on({
-          observedRequest: (path) => {
-            // This is triggered for the currently open file, we want to proactively sync it to keep it up to date
-            proxyRouter.syncEngine?.requestFileSync(path, { type: "probe" });
+          observedRequest: async (path) => {
+            // This is triggered for the currently open file, we want to proactively sync it to keep it up to date.
+            // In online mode this is also what enrols it into the working set;
+            // a first pull must not be skipped as a mere probe.
+            const engine = proxyRouter.syncEngine;
+            if (!engine) return;
+            const needsPull = await engine.enroll(path);
+            engine.requestFileSync(
+              path,
+              needsPull ? { type: "any" } : { type: "probe" },
+            );
           },
           onlineStatusUpdated: (isOnline) => {
             broadcastMessage({

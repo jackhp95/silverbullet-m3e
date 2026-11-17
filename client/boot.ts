@@ -8,6 +8,7 @@ import {
 import { initLogger } from "./lib/logger.ts";
 import { extractSpaceLuaFromPageText, loadConfig } from "./boot_config.ts";
 import { Client } from "./client.ts";
+import { readStoredSyncMode } from "./offline_mode.ts";
 import type { Config } from "./config.ts";
 import {
   flushCachesAndUnregisterServiceWorker,
@@ -332,6 +333,8 @@ safeRun(async () => {
  * as well as well as Lua-based configuration from CONFIG
  */
 async function augmentBootConfig(bootConfig: BootConfig, config: Config) {
+  // Per-device choice, not space config: see client/offline_mode.ts.
+  bootConfig.syncMode = readStoredSyncMode();
   bootConfig.syncDocuments = config.get<boolean>(["sync", "documents"], false);
   let syncIgnore = config!.get<string | string[]>(["sync", "ignore"], "");
   if (Array.isArray(syncIgnore)) {

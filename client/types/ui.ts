@@ -9,6 +9,7 @@ import type {
   DocumentMeta,
   PageMeta,
 } from "@silverbulletmd/silverbullet/type/index";
+import type { SyncMode } from "../service_worker/sync_mode.ts";
 import type { SyncStatus } from "../spaces/sync.ts";
 import type { Command } from "./command.ts";
 
@@ -162,6 +163,9 @@ export type BootConfig = {
   logPush?: boolean;
   syncDocuments?: boolean;
   syncIgnore?: string;
+  // Per-client choice (localStorage), see client/service_worker/sync_mode.ts.
+  // Absent means online.
+  syncMode?: SyncMode;
   // These are all configured via ?query parameters, e.g. ?disableSpaceLua=1
   disableSpaceLua?: boolean;
   disableSpaceStyle?: boolean;
@@ -214,6 +218,8 @@ export type ServiceWorkerTargetMessage =
       remoteRevisionHash?: string;
     }
   | { type: "perform-space-sync" }
+  // Online mode: low-priority pulls of the pages the open page links to
+  | { type: "prefetch-files"; paths: string[] }
   | { type: "declare-divergent-base"; path: string; baseText: string }
   | { type: "realtime-status"; connected: boolean }
   | { type: "force-connection-status"; enabled: boolean }

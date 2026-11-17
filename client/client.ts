@@ -44,6 +44,7 @@ import {
 import { originLabel } from "./codemirror/external_presence.ts";
 import type { Config } from "./config.ts";
 import { ContentManager } from "./content_manager.ts";
+import { registerPrefetch } from "./prefetch.ts";
 import { Augmenter } from "./data/data_augmenter.ts";
 import { DataStore } from "./data/datastore.ts";
 import { EncryptedKvPrimitives } from "./data/encrypted_kv_primitives.ts";
@@ -394,6 +395,14 @@ export class Client {
         this.clientSystem.loadLuaScripts(),
       );
     }
+    // Before the navigator loads the first page, so its links get prefetched.
+    registerPrefetch({
+      bootConfig: this.bootConfig,
+      eventHook: this.eventHook,
+      currentPath: () => this.currentPath(),
+      currentName: () => this.currentName(),
+      pageText: () => this.editorView.state.sliceDoc(),
+    });
     await timedSpan("init-navigator", () => this.initNavigator());
     await this.eventHook.dispatchEvent("system:ready");
     this.systemReady = true;

@@ -522,6 +522,69 @@ describe("syncSingleFile", () => {
   });
 });
 
+describe("Candidacy changes (online-mode working set)", () => {
+  test("a non-synced path that becomes a candidate is pulled by syncSingleFile", async () => {
+    const wanted = new Set<string>();
+    const { primary, secondary, snapshot, sync } = createSyncSetup({
+      isSyncCandidate: (path) => wanted.has(path),
+    });
+    await secondary.writeFile("linked.md", encode("Linked"));
+    await doSync(sync, snapshot);
+    expect(snapshot.nonSyncedFiles.has("linked.md")).toBe(true);
+    await expect(primary.getFileMeta("linked.md")).rejects.toThrow();
+
+    wanted.add("linked.md");
+    const ops = await sync.syncSingleFile("linked.md", snapshot);
+    expect(ops).toBe(1);
+    expect(decode((await primary.readFile("linked.md")).data)).toBe("Linked");
+    expect(snapshot.nonSyncedFiles.has("linked.md")).toBe(false);
+  });
+
+  test("a full cycle pulls a newly enrolled non-synced path", async () => {
+    const wanted = new Set<string>();
+    const { primary, secondary, snapshot, sync } = createSyncSetup({
+      isSyncCandidate: (path) => wanted.has(path),
+    });
+    await secondary.writeFile("a.md", encode("A"));
+    await doSync(sync, snapshot);
+    wanted.add("a.md");
+    await doSync(sync, snapshot);
+    expect(decode((await primary.readFile("a.md")).data)).toBe("A");
+  });
+
+  test("dropping candidacy pushes an unpushed local edit before removing the local copy", async () => {
+    const wanted = new Set<string>(["a.md"]);
+    const { primary, secondary, snapshot, sync } = createSyncSetup({
+      isSyncCandidate: (path) => wanted.has(path),
+    });
+    await secondary.writeFile("a.md", encode("v1"));
+    await doSync(sync, snapshot);
+    expect(decode((await primary.readFile("a.md")).data)).toBe("v1");
+
+    await primary.writeFile("a.md", encode("v2 local edit"));
+    wanted.delete("a.md");
+    await doSync(sync, snapshot);
+    expect(decode((await secondary.readFile("a.md")).data)).toBe(
+      "v2 local edit",
+    );
+    await doSync(sync, snapshot);
+    await expect(primary.getFileMeta("a.md")).rejects.toThrow();
+    expect(snapshot.nonSyncedFiles.has("a.md")).toBe(true);
+    expect(decode((await secondary.readFile("a.md")).data)).toBe(
+      "v2 local edit",
+    );
+  });
+
+  test("a still-non-candidate path keeps being skipped", async () => {
+    const { secondary, snapshot, sync } = createSyncSetup({
+      isSyncCandidate: () => false,
+    });
+    await secondary.writeFile("a.md", encode("A"));
+    await doSync(sync, snapshot);
+    expect(await sync.syncSingleFile("a.md", snapshot)).toBe(0);
+  });
+});
+
 describe("nonSyncedFiles snapshot persistence", () => {
   test("snapshotUpdated fires even when only nonSyncedFiles changed", async () => {
     const { secondary, snapshot, sync } = createSyncSetup({

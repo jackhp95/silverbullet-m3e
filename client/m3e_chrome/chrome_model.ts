@@ -9,6 +9,7 @@ import {
   type PushState,
   pushMenuLabel,
 } from "../lib/push_ui.ts";
+import type { SyncMode } from "../service_worker/sync_mode.ts";
 import type {
   AppBarChrome,
   AppBarMenuItem,
@@ -24,6 +25,8 @@ export type ChromeActions = {
   openConfig: () => void;
   toggleReadOnly?: () => void;
   togglePush: () => void;
+  /** Absent when this client runs without a service worker (nothing to sync). */
+  toggleOfflineMode?: () => void;
   journalToday?: () => void;
 };
 
@@ -33,6 +36,7 @@ export type ChromeInput = {
   darkMode?: boolean;
   accent: string;
   push: { state?: PushState; pending: boolean };
+  syncMode?: SyncMode;
   lastModified?: string;
   bodyText: string;
   actions: ChromeActions;
@@ -107,6 +111,30 @@ export function pushMenuItem(
   };
 }
 
+/** The kebab's offline-mode item, phrased as the action it performs. */
+export function offlineModeMenuItem(
+  mode: SyncMode,
+  onClick: () => void,
+): AppBarMenuItem {
+  return mode === "offline"
+    ? {
+        key: "offline-mode",
+        icon: "cloud_done",
+        label: "Disable offline mode",
+        detail:
+          "The full space is synced to this device. Turn off to load pages on demand.",
+        onClick,
+      }
+    : {
+        key: "offline-mode",
+        icon: "cloud",
+        label: "Enable offline mode",
+        detail:
+          "Pages load on demand. Turn on to sync the full space to this device.",
+        onClick,
+      };
+}
+
 /** `PanelMode` is a px inset (number) or a CSS length (string); `m3e-dialog`
  * has no inset, so it becomes explicit width/max-height tokens. `panelHeight`
  * reserves ~88px for the dialog's own header row inside the height cap. */
@@ -143,6 +171,14 @@ export function deriveChrome(input: ChromeInput): AppChrome {
 
   const menuItems: AppBarMenuItem[] = [
     pushMenuItem(input.push, input.actions.togglePush),
+    ...(input.actions.toggleOfflineMode
+      ? [
+          offlineModeMenuItem(
+            input.syncMode ?? "online",
+            input.actions.toggleOfflineMode,
+          ),
+        ]
+      : []),
     {
       key: "open-config",
       icon: "settings",

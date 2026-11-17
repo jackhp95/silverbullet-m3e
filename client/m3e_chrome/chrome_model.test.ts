@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 import {
   breadcrumbItems,
   deriveChrome,
+  offlineModeMenuItem,
   plugModalSizing,
   pushMenuIcon,
   pushMenuItem,
@@ -182,6 +183,43 @@ test("deriveChrome: toggleReadOnly action shows the toggle, labeled by isReadOnl
     label: "Disable read-only",
     onClick: toggleReadOnly,
   });
+});
+
+// --- offline mode item ---------------------------------------------------
+
+test("offlineModeMenuItem: online reads as an opt-in", () => {
+  const onClick = () => {};
+  expect(offlineModeMenuItem("online", onClick)).toEqual({
+    key: "offline-mode",
+    icon: "cloud",
+    label: "Enable offline mode",
+    detail:
+      "Pages load on demand. Turn on to sync the full space to this device.",
+    onClick,
+  });
+});
+
+test("offlineModeMenuItem: offline reads as a way back", () => {
+  const item = offlineModeMenuItem("offline", () => {});
+  expect(item.icon).toBe("cloud_done");
+  expect(item.label).toBe("Disable offline mode");
+  expect(item.detail).toBe(
+    "The full space is synced to this device. Turn off to load pages on demand.",
+  );
+});
+
+test("deriveChrome: no toggleOfflineMode action hides the offline item", () => {
+  const keys = deriveChrome(baseInput).appBar.menuItems.map((i) => i.key);
+  expect(keys).not.toContain("offline-mode");
+});
+
+test("deriveChrome: toggleOfflineMode adds the item after push", () => {
+  const keys = deriveChrome({
+    ...baseInput,
+    syncMode: "online",
+    actions: { ...baseActions, toggleOfflineMode: () => {} },
+  }).appBar.menuItems.map((i) => i.key);
+  expect(keys).toEqual(["push", "offline-mode", "open-config"]);
 });
 
 // --- plugModalSizing -----------------------------------------------------

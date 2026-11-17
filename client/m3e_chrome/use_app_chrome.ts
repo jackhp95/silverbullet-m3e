@@ -8,6 +8,8 @@ import type { Client } from "../client.ts";
 import { findFrontmatterBlock } from "../codemirror/frontmatter_folding.ts";
 import { accentSeed } from "../lib/theme_seed.ts";
 import { readPushState, togglePush } from "../push_toggle.ts";
+import { offlineModeAvailable, toggleOfflineMode } from "../offline_mode.ts";
+import { type SyncMode, syncModeFrom } from "../service_worker/sync_mode.ts";
 import type { PushState } from "../lib/push_ui.ts";
 import type { AppViewState } from "../types/ui.ts";
 import {
@@ -88,6 +90,14 @@ export function useAppChrome(
     setAccent(accentSeed(computed, FALLBACK_ACCENT));
   }, [viewState.uiOptions.customStyles]);
 
+  // Kebab offline-mode item: re-read from bootConfig after each toggle.
+  const [syncMode, setSyncMode] = useState<SyncMode>(
+    syncModeFrom(client.bootConfig.syncMode),
+  );
+  const onOfflineModeClick = () => {
+    void toggleOfflineMode(client).then(setSyncMode);
+  };
+
   const onPushClick = () => {
     setPushPending(true);
     void togglePush(client)
@@ -109,6 +119,9 @@ export function useAppChrome(
       ? () => void client.runCommandByName("Editor: Toggle Read Only Mode")
       : undefined,
     togglePush: onPushClick,
+    toggleOfflineMode: offlineModeAvailable(client.bootConfig)
+      ? onOfflineModeClick
+      : undefined,
     journalToday: viewState.commands.has("Journal: Today")
       ? () => void client.runCommandByName("Journal: Today")
       : undefined,
@@ -122,6 +135,7 @@ export function useAppChrome(
     darkMode: viewState.uiOptions.darkMode,
     accent,
     push: { state: pushState, pending: pushPending },
+    syncMode,
     lastModified: client.currentPageMeta()?.lastModified,
     bodyText: computeBodyText(client),
     actions,

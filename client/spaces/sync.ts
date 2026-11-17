@@ -425,7 +425,12 @@ export class SpaceSync extends EventEmitter<SyncEvents> {
       console.warn("[sync]", "Sync already in progress...");
       return -1;
     }
-    if (snapshot.nonSyncedFiles.has(path)) {
+    // A path recorded as non-synced that has since become a candidate (an
+    // online-mode working-set enrolment) falls through: `syncFile` pulls it.
+    if (
+      snapshot.nonSyncedFiles.has(path) &&
+      !this.options.isSyncCandidate(path)
+    ) {
       console.info(
         "[sync]",
         "Was asked to sync marked as non-synced, skipping",

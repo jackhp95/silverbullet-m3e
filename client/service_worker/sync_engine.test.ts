@@ -155,3 +155,148 @@ describe("SyncEngine dirty queue", () => {
     engine.stop();
   });
 });
+
+describe("SyncEngine online mode (working set)", () => {
+  function onlineSetup(mode: "online" | "offline" = "online") {
+    const s = setup();
+    s.engine.setSyncConfig({ mode, pinned: ["CONFIG.md"] });
+    return s;
+  }
+
+  function nextSpaceSync(engine: SyncEngine): Promise<void> {
+    return new Promise((resolve) => {
+      engine.on({ spaceSyncComplete: () => resolve() });
+    });
+  }
+
+  async function hasLocal(
+    local: DataStoreSpacePrimitives,
+    path: string,
+  ): Promise<boolean> {
+    return local.getFileMeta(path).then(
+      () => true,
+      () => false,
+    );
+  }
+
+  async function seedRemote(remote: DataStoreSpacePrimitives) {
+    await remote.writeFile("CONFIG.md", encode("config"));
+    await remote.writeFile("index.md", encode("[[a]]"));
+    await remote.writeFile("a.md", encode("A"));
+    await remote.writeFile("b.md", encode("B"));
+    await remote.writeFile("_plug/x.plug.js", encode("plug"));
+  }
+
+  test("a full cycle syncs only plugs and pinned pages", async () => {
+    const { engine, local, remote } = onlineSetup();
+    await seedRemote(remote);
+    const synced = nextSpaceSync(engine);
+    await engine.start();
+    await synced;
+    expect(await hasLocal(local, "CONFIG.md")).toBe(true);
+    expect(await hasLocal(local, "_plug/x.plug.js")).toBe(true);
+    expect(await hasLocal(local, "a.md")).toBe(false);
+    expect(await hasLocal(local, "b.md")).toBe(false);
+    // Listing metadata is still known for everything
+    expect(engine.snapshot.nonSyncedFiles.has("a.md")).toBe(true);
+    engine.stop();
+  });
+
+  test("prefetch pulls a known page into the replica", async () => {
+    const { engine, local, remote } = onlineSetup();
+    await seedRemote(remote);
+    const synced = nextSpaceSync(engine);
+    await engine.start();
+    await synced;
+    const done = waitForEvent(engine, (p) => p === "a.md");
+    await engine.prefetch(["a.md", "missing.md"]);
+    await done;
+    expect(new TextDecoder().decode((await local.readFile("a.md")).data)).toBe(
+      "A",
+    );
+    expect(engine.inWorkingSet("a.md")).toBe(true);
+    expect(engine.inWorkingSet("missing.md")).toBe(false);
+    expect(await hasLocal(local, "b.md")).toBe(false);
+    engine.stop();
+  });
+
+  test("enroll reports whether a pull is needed and the pull lands", async () => {
+    const { engine, local, remote } = onlineSetup();
+    await seedRemote(remote);
+    const synced = nextSpaceSync(engine);
+    await engine.start();
+    await synced;
+    expect(await engine.enroll("CONFIG.md")).toBe(false);
+    expect(await engine.enroll("b.md")).toBe(true);
+    const done = waitForEvent(engine, (p) => p === "b.md");
+    engine.requestFileSync("b.md", { type: "any" });
+    await done;
+    expect(await hasLocal(local, "b.md")).toBe(true);
+    expect(await engine.enroll("b.md")).toBe(false);
+    engine.stop();
+  });
+
+  test("the working set survives an engine restart", async () => {
+    const kv = new MemoryKvPrimitives();
+    const local = new DataStoreSpacePrimitives(new MemoryKvPrimitives());
+    const remote = new DataStoreSpacePrimitives(new MemoryKvPrimitives());
+    const make = () => {
+      const e = new SyncEngine(
+        kv,
+        local,
+        remote as unknown as HttpSpacePrimitives,
+      );
+      e.setSyncConfig({ mode: "online" });
+      return e;
+    };
+    const first = make();
+    await first.start();
+    await first.enroll("a.md");
+    first.stop();
+    const second = make();
+    await second.start();
+    expect(second.inWorkingSet("a.md")).toBe(true);
+    second.stop();
+  });
+
+  test("switching to offline mode pulls the whole space", async () => {
+    const { engine, local, remote } = onlineSetup();
+    await seedRemote(remote);
+    const synced = nextSpaceSync(engine);
+    await engine.start();
+    await synced;
+    expect(await hasLocal(local, "b.md")).toBe(false);
+    const full = nextSpaceSync(engine);
+    engine.setSyncConfig({ mode: "offline", pinned: ["CONFIG.md"] });
+    await full;
+    expect(await hasLocal(local, "a.md")).toBe(true);
+    expect(await hasLocal(local, "b.md")).toBe(true);
+    engine.stop();
+  });
+
+  test("switching back to online drops pages outside the working set", async () => {
+    const { engine, local, remote } = onlineSetup("offline");
+    await seedRemote(remote);
+    const synced = nextSpaceSync(engine);
+    await engine.start();
+    await synced;
+    expect(await hasLocal(local, "b.md")).toBe(true);
+    await engine.enroll("a.md");
+    const full = nextSpaceSync(engine);
+    engine.setSyncConfig({ mode: "online", pinned: ["CONFIG.md"] });
+    await full;
+    expect(await hasLocal(local, "b.md")).toBe(false);
+    expect(await hasLocal(local, "a.md")).toBe(true);
+    expect(await hasLocal(local, "CONFIG.md")).toBe(true);
+    engine.stop();
+  });
+
+  test("prefetch is a no-op in offline mode", async () => {
+    const { engine, remote } = onlineSetup("offline");
+    await seedRemote(remote);
+    await engine.start();
+    await engine.prefetch(["a.md"]);
+    expect(engine.inWorkingSet("a.md")).toBe(false);
+    engine.stop();
+  });
+});

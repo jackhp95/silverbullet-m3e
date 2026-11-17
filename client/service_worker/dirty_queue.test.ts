@@ -1,5 +1,10 @@
 import { describe, expect, test } from "vitest";
-import { DirtyQueue, type SyncOrigin, shouldSkip } from "./dirty_queue.ts";
+import {
+  DirtyQueue,
+  type SyncOrigin,
+  shouldSkip,
+  signalFor,
+} from "./dirty_queue.ts";
 
 describe("DirtyQueue", () => {
   test("take times out when empty", async () => {
@@ -165,5 +170,82 @@ describe("shouldSkip", () => {
     expect(shouldSkip({ type: "any" }, [100, 100], undefined, true)).toBe(
       false,
     );
+  });
+});
+
+describe("DirtyQueue prefetch lane", () => {
+  const prefetch: SyncOrigin = { type: "prefetch" };
+
+  test("prefetch paths are taken after all foreground work", async () => {
+    const q = new DirtyQueue();
+    q.markPrefetch("p1.md");
+    q.mark("a.md", { type: "local" });
+    q.markPrefetch("p2.md");
+    q.mark("b.md", { type: "probe" });
+    const order: string[] = [];
+    for (let i = 0; i < 4; i++) {
+      const taken = await q.take(0);
+      if (taken.kind === "path") order.push(taken.path);
+    }
+    expect(order).toEqual(["a.md", "b.md", "p1.md", "p2.md"]);
+    expect(await q.take(0)).toEqual({ kind: "timeout" });
+  });
+
+  test("prefetch entries carry the prefetch origin", async () => {
+    const q = new DirtyQueue();
+    q.markPrefetch("p.md");
+    expect(await q.take(0)).toEqual({
+      kind: "path",
+      path: "p.md",
+      origin: prefetch,
+    });
+  });
+
+  test("a foreground mark promotes a queued prefetch path", async () => {
+    const q = new DirtyQueue();
+    q.markPrefetch("p.md");
+    q.mark("a.md", { type: "local" });
+    q.mark("p.md", { type: "probe" });
+    const first = await q.take(0);
+    const second = await q.take(0);
+    expect(first).toMatchObject({ kind: "path", path: "a.md" });
+    expect(second).toEqual({
+      kind: "path",
+      path: "p.md",
+      origin: { type: "any", remoteHash: undefined },
+    });
+    expect(await q.take(0)).toEqual({ kind: "timeout" });
+  });
+
+  test("prefetching a path with pending foreground work is a no-op", async () => {
+    const q = new DirtyQueue();
+    q.mark("a.md", { type: "local" });
+    q.markPrefetch("a.md");
+    expect(await q.take(0)).toEqual({
+      kind: "path",
+      path: "a.md",
+      origin: { type: "local" },
+    });
+    expect(await q.take(0)).toEqual({ kind: "timeout" });
+  });
+
+  test("duplicate prefetch marks dedupe", async () => {
+    const q = new DirtyQueue();
+    q.markPrefetch("p.md");
+    q.markPrefetch("p.md");
+    expect(await q.take(0)).toMatchObject({ path: "p.md" });
+    expect(await q.take(0)).toEqual({ kind: "timeout" });
+  });
+
+  test("markPrefetch wakes a waiting take", async () => {
+    const q = new DirtyQueue();
+    const pending = q.take(5000);
+    q.markPrefetch("p.md");
+    expect(await pending).toMatchObject({ kind: "path", path: "p.md" });
+  });
+
+  test("prefetch is never skipped by shouldSkip and signals nothing", () => {
+    expect(shouldSkip(prefetch, [1, 1], undefined, true)).toBe(false);
+    expect(signalFor(prefetch)).toEqual({ type: "unknown" });
   });
 });

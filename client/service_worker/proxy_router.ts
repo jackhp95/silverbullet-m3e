@@ -445,14 +445,19 @@ export class ProxyRouter extends EventEmitter<ProxyRouterEvents> {
       throw new Error("This should not happen");
     }
 
+    if (
+      request.headers.has("x-get-meta") &&
+      request.headers.has("x-observing")
+    ) {
+      // Emitted on a local miss too: in online mode the open page may not be
+      // local yet, and observing it is what pulls it in.
+      setTimeout(() => {
+        void this.emit("observedRequest", path);
+      });
+    }
     try {
       if (request.headers.has("x-get-meta")) {
         const meta = await this.localSpacePrimitives.getFileMeta(path);
-        if (request.headers.has("x-observing")) {
-          setTimeout(() => {
-            void this.emit("observedRequest", path);
-          });
-        }
         return new Response(null, {
           headers: fileMetaToHeaders(meta),
         });

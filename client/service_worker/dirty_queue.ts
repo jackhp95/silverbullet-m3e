@@ -9,6 +9,9 @@ export type SyncOrigin =
   // sends one.
   | { type: "remote"; lastModified: number; hash?: string }
   | { type: "probe" }
+  // Online mode: a page the open page links to, pulled at low priority so
+  // following the link is served locally.
+  | { type: "prefetch" }
   // Merged/unknown provenance: never skipped. Keeps the revision the newest
   // merged-in remote event reported, because it is the only thing that can
   // catch a same-millisecond remote change.
@@ -55,6 +58,8 @@ export function mergeOrigins(a: SyncOrigin, b: SyncOrigin): SyncOrigin {
  * "nothing changed".
  */
 export function signalFor(origin: SyncOrigin): SyncSignal {
+  // Nothing happened to a prefetched path; it is just wanted locally.
+  if (origin.type === "prefetch") return { type: "unknown" };
   const hash = reportedRevision(origin);
   // Something is known to have happened; only its revision may be missing.
   return hash ? { type: "remoteRevision", hash } : { type: "changed" };
@@ -128,6 +133,8 @@ export function shouldSkip(
       );
     case "probe":
       return realtimeHealthy;
+    // Decided by the engine, which knows whether a local copy exists.
+    case "prefetch":
     case "any":
       return false;
   }
@@ -135,10 +142,13 @@ export function shouldSkip(
 
 /**
  * Single-consumer dirty-path queue: the intake for every sync trigger.
- * `pending` is the membership authority; `order` only provides FIFO.
+ * `pending` is the membership authority; `order` and `prefetchOrder` only
+ * provide FIFO. Prefetch paths form a low-priority lane taken only once no
+ * foreground path is waiting.
  */
 export class DirtyQueue {
   private order: string[] = [];
+  private prefetchOrder: string[] = [];
   private pending = new Map<string, SyncOrigin>();
   private fullScan = false;
   private waiter?: () => void;
@@ -149,8 +159,20 @@ export class DirtyQueue {
       this.order.push(path);
       this.pending.set(path, origin);
     } else {
+      if (existing.type === "prefetch") {
+        // Promote: foreground work on a path waiting in the prefetch lane.
+        this.order.push(path);
+      }
       this.pending.set(path, mergeOrigins(existing, origin));
     }
+    this.wake();
+  }
+
+  /** Queues a low-priority pull; a no-op if the path is already pending. */
+  markPrefetch(path: string) {
+    if (this.pending.has(path)) return;
+    this.prefetchOrder.push(path);
+    this.pending.set(path, { type: "prefetch" });
     this.wake();
   }
 
@@ -166,14 +188,10 @@ export class DirtyQueue {
         this.fullScan = false;
         return { kind: "fullScan" };
       }
-      while (this.order.length > 0) {
-        const path = this.order.shift()!;
-        const origin = this.pending.get(path);
-        if (origin !== undefined) {
-          this.pending.delete(path);
-          return { kind: "path", path, origin };
-        }
-      }
+      const next =
+        this.shiftPending(this.order, false) ??
+        this.shiftPending(this.prefetchOrder, true);
+      if (next) return next;
       const remaining = deadline - Date.now();
       if (remaining <= 0) {
         return { kind: "timeout" };
@@ -184,6 +202,25 @@ export class DirtyQueue {
       });
       this.waiter = undefined;
     }
+  }
+
+  /**
+   * Pops the first still-pending path off `lane`. A prefetch-lane entry whose
+   * path was promoted to the foreground (or already taken) is stale.
+   */
+  private shiftPending(
+    lane: string[],
+    prefetchLane: boolean,
+  ): Taken | undefined {
+    while (lane.length > 0) {
+      const path = lane.shift()!;
+      const origin = this.pending.get(path);
+      if (origin === undefined) continue;
+      if (prefetchLane && origin.type !== "prefetch") continue;
+      this.pending.delete(path);
+      return { kind: "path", path, origin };
+    }
+    return undefined;
   }
 
   private wake() {
