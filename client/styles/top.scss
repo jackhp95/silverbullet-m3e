@@ -135,6 +135,13 @@
     }
   }
 
+  // Sustained-offline chip (top_bar.tsx): the chip has no color-role
+  // attribute, so its two setters take the theme's error role.
+  .sb-offline-chip {
+    --m3e-outlined-chip-outline-color: var(--md-sys-color-error);
+    --m3e-chip-label-text-color: var(--md-sys-color-error);
+  }
+
   // Shown next to the ring during the first boot only, while the space is
   // still being synced and indexed
   .progress-label {

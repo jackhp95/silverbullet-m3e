@@ -405,10 +405,12 @@ export function TopBar({
             chip used to convey small pieces of information"); it carries no
             color-role attribute (verified against the m3e skill's chips
             card: `variant` is only "outlined"|"elevated"), so the error
-            treatment is set via the same `--m3e-outlined-chip-outline-color`
-            / `--m3e-chip-label-text-color` custom properties colors.scss
-            uses for chip error roles elsewhere, applied inline since this
-            leaf is scoped to top_bar.tsx. The online/offline M3eSnackbar
+            treatment is the two chip setters pointed at the theme's error
+            role in `.sb-offline-chip` (top.scss) — the same pattern
+            colors.scss uses for the chip error roles, and not an inline
+            style. (Generated token classes cannot carry a color role in this
+            app: Tailwind's `--color-*` bridge resolves at `:root`, where
+            `<m3e-theme>`'s roles are not published.) The online/offline M3eSnackbar
             toast (fork V11) is deferred — main's notifications stay. */}
         {!isOnline && (
           <m3e-chip
@@ -416,10 +418,6 @@ export function TopBar({
             className="sb-offline-chip"
             title="Offline — changes will sync once reconnected"
             aria-label="Offline"
-            style={{
-              "--m3e-outlined-chip-outline-color": "var(--md-sys-color-error)",
-              "--m3e-chip-label-text-color": "var(--md-sys-color-error)",
-            }}
           >
             Offline
           </m3e-chip>
