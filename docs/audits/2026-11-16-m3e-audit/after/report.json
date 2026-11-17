@@ -415,58 +415,28 @@
           "name": "#Components"
         },
         {
-          "el": "a.sb-wiki-link",
-          "w": 77,
-          "h": 21,
-          "name": "Client"
+          "el": "button",
+          "w": 31,
+          "h": 45,
+          "name": "Reload"
         },
         {
-          "el": "a.sb-wiki-link",
-          "w": 77,
-          "h": 21,
-          "name": "editor"
+          "el": "button",
+          "w": 31,
+          "h": 45,
+          "name": "Copy"
         },
         {
-          "el": "a.sb-wiki-link",
-          "w": 110,
-          "h": 21,
-          "name": "Space Lua"
+          "el": "button",
+          "w": 31,
+          "h": 45,
+          "name": "Bake"
         },
         {
-          "el": "a.sb-wiki-link",
-          "w": 66,
-          "h": 21,
-          "name": "plugs"
-        },
-        {
-          "el": "a.sb-wiki-link",
-          "w": 99,
-          "h": 21,
-          "name": "syscalls"
-        },
-        {
-          "el": "a.sb-wiki-link",
-          "w": 110,
-          "h": 21,
-          "name": "datastore"
-        },
-        {
-          "el": "a.sb-wiki-link",
-          "w": 166,
-          "h": 21,
-          "name": "Service Worker"
-        },
-        {
-          "el": "a.sb-wiki-link",
-          "w": 55,
-          "h": 21,
-          "name": "Sync"
-        },
-        {
-          "el": "a.sb-wiki-link",
-          "w": 77,
-          "h": 21,
-          "name": "Server"
+          "el": "button",
+          "w": 31,
+          "h": 45,
+          "name": "Edit"
         }
       ]
     },
@@ -816,12 +786,6 @@
     },
     "frameAxe": [
       {
-        "id": "document-title",
-        "impact": "serious",
-        "nodes": 1,
-        "sample": ["html"]
-      },
-      {
         "id": "landmark-one-main",
         "impact": "moderate",
         "nodes": 1,
@@ -928,43 +892,43 @@
         },
         {
           "el": "a.sb-wiki-link",
-          "w": 77,
+          "w": 99,
           "h": 21,
           "name": "Client"
         },
         {
           "el": "a.sb-wiki-link",
-          "w": 77,
+          "w": 99,
           "h": 21,
           "name": "editor"
         },
         {
           "el": "a.sb-wiki-link",
-          "w": 110,
+          "w": 133,
           "h": 21,
           "name": "Space Lua"
         },
         {
           "el": "a.sb-wiki-link",
-          "w": 66,
+          "w": 88,
           "h": 21,
           "name": "plugs"
         },
         {
           "el": "a.sb-wiki-link",
-          "w": 99,
+          "w": 122,
           "h": 21,
           "name": "syscalls"
         },
         {
           "el": "a.sb-wiki-link",
-          "w": 110,
-          "h": 21,
+          "w": 257,
+          "h": 46,
           "name": "datastore"
         },
         {
           "el": "a.sb-wiki-link",
-          "w": 166,
+          "w": 189,
           "h": 21,
           "name": "Service Worker"
         },
@@ -973,12 +937,6 @@
           "w": 55,
           "h": 21,
           "name": "Sync"
-        },
-        {
-          "el": "a.sb-wiki-link",
-          "w": 77,
-          "h": 21,
-          "name": "Server"
         },
         {
           "el": "input.sb-nav-input",
@@ -1682,12 +1640,6 @@
     },
     "frameAxe": [
       {
-        "id": "document-title",
-        "impact": "serious",
-        "nodes": 1,
-        "sample": ["html"]
-      },
-      {
         "id": "landmark-one-main",
         "impact": "moderate",
         "nodes": 1,
@@ -1835,6 +1787,72 @@
           "name": "#Components"
         },
         {
+          "el": "a.sb-wiki-link",
+          "w": 99,
+          "h": 21,
+          "name": "Client"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 737,
+          "h": 46,
+          "name": "editor"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "Space Lua"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 88,
+          "h": 21,
+          "name": "plugs"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 122,
+          "h": 21,
+          "name": "syscalls"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "datastore"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 189,
+          "h": 21,
+          "name": "Service Worker"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 55,
+          "h": 21,
+          "name": "Sync"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 99,
+          "h": 21,
+          "name": "Server"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 737,
+          "h": 46,
+          "name": "HTTP API"
+        },
+        {
+          "el": "a.wiki-link",
+          "w": 99,
+          "h": 21,
+          "name": "Client"
+        },
+        {
           "el": "input.sb-nav-input",
           "w": 482,
           "h": 24,
@@ -1944,72 +1962,6 @@
           "w": 133,
           "h": 21,
           "name": "#Components"
-        },
-        {
-          "el": "a.sb-wiki-link",
-          "w": 99,
-          "h": 21,
-          "name": "Client"
-        },
-        {
-          "el": "a.sb-wiki-link",
-          "w": 737,
-          "h": 46,
-          "name": "editor"
-        },
-        {
-          "el": "a.sb-wiki-link",
-          "w": 133,
-          "h": 21,
-          "name": "Space Lua"
-        },
-        {
-          "el": "a.sb-wiki-link",
-          "w": 88,
-          "h": 21,
-          "name": "plugs"
-        },
-        {
-          "el": "a.sb-wiki-link",
-          "w": 122,
-          "h": 21,
-          "name": "syscalls"
-        },
-        {
-          "el": "a.sb-wiki-link",
-          "w": 133,
-          "h": 21,
-          "name": "datastore"
-        },
-        {
-          "el": "a.sb-wiki-link",
-          "w": 189,
-          "h": 21,
-          "name": "Service Worker"
-        },
-        {
-          "el": "a.sb-wiki-link",
-          "w": 55,
-          "h": 21,
-          "name": "Sync"
-        },
-        {
-          "el": "a.sb-wiki-link",
-          "w": 99,
-          "h": 21,
-          "name": "Server"
-        },
-        {
-          "el": "a.sb-wiki-link",
-          "w": 737,
-          "h": 46,
-          "name": "HTTP API"
-        },
-        {
-          "el": "a.wiki-link",
-          "w": 99,
-          "h": 21,
-          "name": "Client"
         },
         {
           "el": "input.sb-nav-input",
@@ -2286,6 +2238,72 @@
           "w": 133,
           "h": 21,
           "name": "#Components"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 99,
+          "h": 21,
+          "name": "Client"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 737,
+          "h": 46,
+          "name": "editor"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "Space Lua"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 88,
+          "h": 21,
+          "name": "plugs"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 122,
+          "h": 21,
+          "name": "syscalls"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "datastore"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 189,
+          "h": 21,
+          "name": "Service Worker"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 55,
+          "h": 21,
+          "name": "Sync"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 99,
+          "h": 21,
+          "name": "Server"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 737,
+          "h": 46,
+          "name": "HTTP API"
+        },
+        {
+          "el": "a.wiki-link",
+          "w": 99,
+          "h": 21,
+          "name": "Client"
         }
       ]
     },
@@ -2518,12 +2536,6 @@
     },
     "frameAxe": [
       {
-        "id": "document-title",
-        "impact": "serious",
-        "nodes": 1,
-        "sample": ["html"]
-      },
-      {
         "id": "landmark-one-main",
         "impact": "moderate",
         "nodes": 1,
@@ -2671,6 +2683,72 @@
           "name": "#Components"
         },
         {
+          "el": "a.sb-wiki-link",
+          "w": 99,
+          "h": 21,
+          "name": "Client"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 737,
+          "h": 46,
+          "name": "editor"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "Space Lua"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 88,
+          "h": 21,
+          "name": "plugs"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 122,
+          "h": 21,
+          "name": "syscalls"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "datastore"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 189,
+          "h": 21,
+          "name": "Service Worker"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 55,
+          "h": 21,
+          "name": "Sync"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 99,
+          "h": 21,
+          "name": "Server"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 737,
+          "h": 46,
+          "name": "HTTP API"
+        },
+        {
+          "el": "a.wiki-link",
+          "w": 99,
+          "h": 21,
+          "name": "Client"
+        },
+        {
           "el": "input.sb-nav-input",
           "w": 482,
           "h": 24,
@@ -2715,16 +2793,6 @@
       ]
     },
     "axe": [
-      {
-        "id": "color-contrast",
-        "impact": "serious",
-        "nodes": 4,
-        "sample": [
-          "g[transform=\"translate(224.40625, 70)\"] > .label[transform=\"translate(-39.671875, -12)\"] > foreignobject[width=\"79.34375\"] > .labelBkg > .edgeLabel > p",
-          "g[transform=\"translate(224.40625, 226)\"] > .label[transform=\"translate(-39.671875, -12)\"] > foreignobject[width=\"79.34375\"] > .labelBkg > .edgeLabel > p",
-          "g[transform=\"translate(463.0625, 226)\"] > .label[transform=\"translate(-39.671875, -12)\"] > foreignobject[width=\"79.34375\"] > .labelBkg > .edgeLabel > p"
-        ]
-      },
       {
         "id": "region",
         "impact": "moderate",
@@ -2792,6 +2860,72 @@
           "name": "#Components"
         },
         {
+          "el": "a.sb-wiki-link",
+          "w": 99,
+          "h": 21,
+          "name": "Client"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 737,
+          "h": 46,
+          "name": "editor"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "Space Lua"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 88,
+          "h": 21,
+          "name": "plugs"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 122,
+          "h": 21,
+          "name": "syscalls"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "datastore"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 189,
+          "h": 21,
+          "name": "Service Worker"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 55,
+          "h": 21,
+          "name": "Sync"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 99,
+          "h": 21,
+          "name": "Server"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 737,
+          "h": 46,
+          "name": "HTTP API"
+        },
+        {
+          "el": "a.wiki-link",
+          "w": 99,
+          "h": 21,
+          "name": "Client"
+        },
+        {
           "el": "input.sb-nav-input",
           "w": 529,
           "h": 24,
@@ -2806,16 +2940,6 @@
       ]
     },
     "axe": [
-      {
-        "id": "color-contrast",
-        "impact": "serious",
-        "nodes": 4,
-        "sample": [
-          "g[transform=\"translate(224.40625, 70)\"] > .label[transform=\"translate(-39.671875, -12)\"] > foreignobject[width=\"79.34375\"] > .labelBkg > .edgeLabel > p",
-          "g[transform=\"translate(224.40625, 226)\"] > .label[transform=\"translate(-39.671875, -12)\"] > foreignobject[width=\"79.34375\"] > .labelBkg > .edgeLabel > p",
-          "g[transform=\"translate(463.0625, 226)\"] > .label[transform=\"translate(-39.671875, -12)\"] > foreignobject[width=\"79.34375\"] > .labelBkg > .edgeLabel > p"
-        ]
-      },
       {
         "id": "region",
         "impact": "moderate",
@@ -2923,76 +3047,20 @@
           "w": 133,
           "h": 21,
           "name": "#Components"
-        },
-        {
-          "el": "a.sb-wiki-link",
-          "w": 99,
-          "h": 21,
-          "name": "Client"
-        },
-        {
-          "el": "a.sb-wiki-link",
-          "w": 737,
-          "h": 46,
-          "name": "editor"
-        },
-        {
-          "el": "a.sb-wiki-link",
-          "w": 133,
-          "h": 21,
-          "name": "Space Lua"
-        },
-        {
-          "el": "a.sb-wiki-link",
-          "w": 88,
-          "h": 21,
-          "name": "plugs"
-        },
-        {
-          "el": "a.sb-wiki-link",
-          "w": 122,
-          "h": 21,
-          "name": "syscalls"
-        },
-        {
-          "el": "a.sb-wiki-link",
-          "w": 133,
-          "h": 21,
-          "name": "datastore"
-        },
-        {
-          "el": "a.sb-wiki-link",
-          "w": 189,
-          "h": 21,
-          "name": "Service Worker"
-        },
-        {
-          "el": "a.sb-wiki-link",
-          "w": 55,
-          "h": 21,
-          "name": "Sync"
-        },
-        {
-          "el": "a.sb-wiki-link",
-          "w": 99,
-          "h": 21,
-          "name": "Server"
-        },
-        {
-          "el": "a.sb-wiki-link",
-          "w": 737,
-          "h": 46,
-          "name": "HTTP API"
-        },
-        {
-          "el": "a.wiki-link",
-          "w": 99,
-          "h": 21,
-          "name": "Client"
         }
       ]
     },
     "axe": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 4,
+        "sample": [
+          "g[transform=\"translate(224.40625, 70)\"] > .label[transform=\"translate(-39.671875, -12)\"] > foreignobject[width=\"79.34375\"] > .labelBkg > .edgeLabel > p",
+          "g[transform=\"translate(224.40625, 226)\"] > .label[transform=\"translate(-39.671875, -12)\"] > foreignobject[width=\"79.34375\"] > .labelBkg > .edgeLabel > p",
+          "g[transform=\"translate(463.0625, 226)\"] > .label[transform=\"translate(-39.671875, -12)\"] > foreignobject[width=\"79.34375\"] > .labelBkg > .edgeLabel > p"
+        ]
+      },
       {
         "id": "page-has-heading-one",
         "impact": "moderate",
@@ -3337,12 +3405,6 @@
       ]
     },
     "frameAxe": [
-      {
-        "id": "document-title",
-        "impact": "serious",
-        "nodes": 1,
-        "sample": ["html"]
-      },
       {
         "id": "landmark-one-main",
         "impact": "moderate",
