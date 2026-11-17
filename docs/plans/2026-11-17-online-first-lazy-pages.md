@@ -105,6 +105,102 @@ Unchanged machinery. The open page is enrolled into the working set by its obser
 * Bounding the index fill itself (e.g. pause on `saveData`).
 * Tauri desktop app toggle (other repo; it talks to its own native sync engine).
 
-## 8. Execution log
+## 8. Cost assessment: fork refactor vs rebuild
 
-(appended during execution)
+Added 2026-11-17 on Jack's scope change ("stop at the plan"). Jack is weighing whether to keep refactoring this fork or rebuild as a small server-rendered app (Gren + Datastar + M3E + SQLite) reading the same SilverBullet space folder. Everything below is measured, with its source named.
+
+**Data sources.**
+* Upstream churn: `git log --since=2026-05-17 upstream/main -- <file>` (six months) in this worktree. `m3e-fork` is **471 commits behind** `upstream/main` (fetched 2026-11-17) and **231 ahead** (`git rev-list --count`).
+* Subsystem sizes: non-test `.ts` line counts per directory.
+* Space usage: [`scripts/audit/space-feature-usage.mjs`](../../scripts/audit/space-feature-usage.mjs) (added with this section; deterministic, re-runnable) plus targeted follow-up counts, run over the SB page cache `~/.claude/cache/sb-pages-cache.json` (generatedAt `2026-11-17T20:47:18Z`, 8,107 pages: 8,051 user pages, 56 under `Library/`). Code fences and inline code are stripped before counting "live" usage, *except* `space-lua` fences, so SB syntax quoted in worklogs and frictions doesn't count as use.
+* Rebuild prior art: [`gren-datastar-m3e`](/Users/jack/Documents/code/gren-datastar-m3e/README.md) (48 commits, last 2026-11-17). It already has an SSE codec (`gren-datastar`), a Node transport (`gren-datastar-node`), a typed M3E view slice (`gren-m3e-poc`) and a SQLite backend for grenite (`grenite-data-sqlite`), proven on a todo POC. Its toolchain is pinned through `nix develop`, and this Mac has had no Nix since 2026-11-16, so a Brewfile route would be needed first.
+
+### 8.1 Fork refactor: every subsystem that assumes a full local copy
+
+"Upstream churn" counts commits in six months that an upstream merge has to reconcile against our edits. ADR-007 ("logic on the client, server is a file store") is the architecture all of these sit on.
+
+| Subsystem | Assumes full copy because | Files touched (lines) | Size | Upstream churn (6 mo) | ADR-007 conflict | Status |
+|---|---|---|---|---|---|---|
+| Sync engine / replica | `isSyncCandidate` = every page | `client/service_worker/sync_engine.ts` (485), `sync_mode.ts`, `working_set.ts` (new), `client/spaces/sync.ts` (1 guard) | M | sync_engine 5, sync.ts 8 | none: keeps the client as the runtime | **WIP done** (`6ab966b3`), unit-tested |
+| SW proxy (`/.fs` routing) | serves locally once "full sync confirmed" | `client/service_worker/proxy_router.ts` (551), `client/service_worker.ts` (584) | S | 17 / 12 | none | WIP done |
+| Prefetch + toggle UX | n/a (new) | `client/prefetch.ts`, `client/offline_mode.ts`, `client/lib/outgoing_links.ts`, `client/m3e_chrome/*`, `client/boot.ts`, `client/client.ts` | S | client.ts **57**, boot.ts 20, client_system.ts **39** | none | WIP done; e2e not written |
+| Object index (queries, backlinks, tags, `query[[…]]`, Space Lua, space styles) | fed by `file:changed` for **every** listed file → reads every body | `client/data/object_index.ts` (954), `client/spaces/evented_space_primitives.ts` (304), `plugs/index/*` (6,270) | **L** to make lazy; **S** to add an `index.ignore` filter | object_index **36**, indexer 15, relation 19, evented 13 | **high** for a lazy or server-side index (ADR-007's rejected alternative "server mode"); none for a filter | not started |
+| Page picker / autocomplete / link status | listing metadata only | none (listing = local + `nonSyncedFiles`) | — | — | none | works as-is |
+| CONFIG load | `cachedFetch("CONFIG.md")` at boot + indexed scripts | none (CONFIG pinned in the working set) | — | — | none | works as-is |
+| Plugs | `.plug.js` local for worker boot | none (always candidates) | — | — | none | works as-is |
+| Full-text search (Silversearch, `Library/mrmugame`) | builds its own client index over all bodies | plug lives in the space, not this repo | M (out of tree) | n/a | same as the object index | not started; inherits the index cost |
+| MCP (`mcp__silverbullet__*`, knowledge-substrate) | reads the server over HTTP plus its own page cache | none | — | — | none | unaffected by either path |
+
+**What remains after the WIP:** e2e plus the full gate (S), and the index cost (§8.4). The real ongoing cost is not the diff, it's **merge tax**: the hottest files we touch (`client.ts` 57, `client_system.ts` 39, `object_index.ts` 36 upstream commits in six months) are exactly upstream's most active files, and the fork already trails by 471 commits.
+
+### 8.2 Feature-usage audit of the real space
+
+Live usage in **user pages** (fences stripped as above). `Library/` counts are installed libraries (Std, Templates, Silversearch), not Jack's own.
+
+| Shape | Live occurrences | Pages | Where |
+|---|---|---|---|
+| `[[wikilink]]` | 4,154 | 1,447 | everywhere |
+| task checkbox `- [ ]` | 1,004 | 94 | journals, boards |
+| `#hashtag` (body) | 157 | 68 | knowledge |
+| `${…}` inline Lua, real expressions | ≈ 45 (35 are `homeq.safe(…)`) | 3–5 | `home.md`, boards, dining index. The raw regex count of 789 / 187 pages is mostly shell `${VAR}` in agent logs. |
+| `query[[ from p = index.pages(…) … ]]` | 36 | 6 | `home.md` (26), `knowledge/tasks/board.md` (3), `knowledge/home/wiki/board.md`, `journal/index.md`, dining index (2), CONFIG (1) |
+| …with `where` / `select` / `order by` / `limit` / `group by` | 7 / 6 / 1 / 0 / 0 | | |
+| `index.pages()` source: all pages / `"task"` / `"dining-deal"` / `"issue"` / `"home-improvement"` | 25 / 4 / 2 / 1 / 1 | | no `index.tag`, no `index.objects` in user pages |
+| `space-lua` blocks | 9 | **3** (`CONFIG.md`, `home.md`, `knowledge/dining/columbia-mo/index.md`) | |
+| `tag.define` (frontmatter schemas) | 8 | 1 (CONFIG) | |
+| `config.set` (live) | 8 | 1 (CONFIG) | journal prefix/template, indexPage |
+| `actionButton.define` | 3 | 1 (CONFIG) | open URL, invoke Silversearch, filterBox menu |
+| `event.listen` (`hooks:renderTopWidgets`) + `widget.new` | 1 + 3 | 1 (CONFIG) | "Related pages" widget for home-improvement pages |
+| `space-style` | 3 | 1 | |
+| transclusion `![[…]]` / federation `[[!…]]` | 1 / 3 | 1 / 1 | |
+| `template.each`, `command.define`, `slashcommand.define`, `virtualPage.define`, `index.defineTag`, `space.*`/`net.*`/`shell.*` from Lua, v1 ```` ```query ```` / ```` ```template ```` | **0** | 0 | Library only (if at all) |
+
+**Five most-used shapes:** (1) wikilinks, (2) task checkboxes, (3) hashtags, (4) `query[[from p = index.pages(tag?) where … select …]]` (36, nearly all on `home.md`), (5) `tag.define` frontmatter schemas (8) — tied with `config.set` (8).
+
+**Space composition (what every device syncs and indexes today):**
+
+| Folder | Pages | Body MB | Share |
+|---|---|---|---|
+| `signals/` (agent frictions) | 4,557 | 10.00 | 32% |
+| `captures/` | 407 | 7.29 | 23% |
+| `knowledge/` | 1,570 | 6.22 | 20% |
+| `workspace/` | 313 | 2.54 | 8% |
+| `worklogs/` + `worklog/` | 767 | 2.03 | 7% |
+| everything else | 487 | ≈ 3.1 | 10% |
+| **total** | 8,107 | 31.2 | |
+
+So 62% of the bytes (19.3 MB, 5,731 pages: `signals/`, `captures/`, worklogs) are agent-written logs, and zero live queries read them.
+
+### 8.3 Rebuild estimate (server-rendered, same space folder, parity on features actually used)
+
+Sizes in builder sessions (one agent session ≈ one gated slice), drawn from the audit, not from SilverBullet's full feature set.
+
+| Capability | Needed for | Rebuild approach | Size |
+|---|---|---|---|
+| Folder watcher → SQLite index (pages, frontmatter, tags, links, tasks, FTS5) | everything below | Node `fs.watch` + markdown parse → tables. Server-side, so the "every device indexes" cost disappears. | M |
+| Markdown render: wikilinks, tasks, hashtags, frontmatter, transclusion | 1,447 + 94 + 68 pages | server-side render (a CommonMark lib + custom wikilink/task extensions) | M |
+| Page view + navigation + backlinks | core | Datastar SSE page swap, M3E chrome | S (POC has the transport and view slice) |
+| Editor with safe save (If-Match, 3-way merge) | daily editing | CodeMirror island, PUT through the **existing Rust `/.fs` server**, or reimplement merge | M (reuse) / L (reimplement) |
+| `index.pages(tag) where/select/order by` | 36 queries / 6 pages | not a Lua runtime: either a tiny SLIQ-subset → SQL translator (5 clause shapes seen), or rewrite the 6 pages as named server views | M (translator) / S (views) |
+| Space Lua actually used | 3 pages | replace, don't emulate: `tag.define` → JSON-schema validation in the indexer; `actionButton` → static config; the dining and `homeq` helpers → server views; the related-pages widget → a backlink-style panel | S–M |
+| Full-text search | Silversearch button | SQLite FTS5 | S |
+| Journal (prefix + template) | daily | one route + template file | S |
+| Auth | prod | keep Authelia forward-auth in front; no in-app auth | S |
+| Realtime / collaboration, conflict UI, revisions view | multi-device edits | SSE on file change; conflict copy; git log view | M–L |
+| PWA / offline | phone | read-only cached recent pages at most | M (optional) |
+| Plugs, Library ecosystem, the 17.5k-line `client/space_lua` runtime | — | **dropped**: no live use beyond the above | 0 |
+
+Rough total for parity on used features: **≈ 10–14 sessions** (M ≈ 1–2, L ≈ 3), with editor merge and realtime as the main risk. The POC removes the transport/view-codec risk but not the markdown-render, index or editor work. What is lost: the arbitrary-Lua escape hatch, the SB plug/library ecosystem and upstream fixes; anything new costs Gren code instead of a CONFIG edit.
+
+### 8.4 Recommendation: hybrid, staged — don't rebuild yet
+
+1. **Now (S, fork, no ADR conflict):** add an `index.ignore` filter (gitignore patterns, in the same shape as `sync.ignore`) to the indexer's `file:changed` intake, and set both `sync.ignore` and `index.ignore` to `signals/ captures/ worklog/ worklogs/` in CONFIG. That removes 62% of bytes and 71% of pages from every device's sync *and* index, and no live query reads those folders (audit §8.2). It is the largest burden cut for the smallest diff, it touches only `plugs/index` intake (low churn), and it stacks with the WIP online mode. Those pages stay readable on demand and through MCP.
+2. **Then land the WIP online-first mode** (§2–§7) after e2e + gate. Its upstream conflict surface is small (sync engine and proxy churn 5–17), apart from a few lines in the hot `client.ts` / `client_system.ts`.
+3. **Rebuild only if** (a) merge tax keeps growing (already 471 behind; the hot files are upstream's hottest), or (b) Jack wants the server to own the index (cold-device cost gone, MCP and UI sharing one index). If so, build it as a **read-mostly companion first**: SQLite index + rendered views + FTS over the same folder, editing still through SB. This is the slice where the audit shows SB's runtime buys almost nothing (36 queries, 3 Lua pages), and it de-risks the editor/merge/realtime work (the L items) before committing to a full replacement.
+
+Why not rebuild outright: the measured features Jack uses are small, but the expensive parts of a rebuild (editor with safe merge, realtime, offline) are exactly what the fork already has working. And the load burden Jack names is mostly agent-written log volume, which is fixed for an S-sized change in either world.
+
+## 9. Execution log
+
+* 2026-11-17 — plan written and committed (`173ad9ff`); implementation started autonomously; WIP committed `6ab966b3` (sync_mode, working_set, DirtyQueue prefetch lane, SyncEngine working set + prefetch + mode switch, SpaceSync guard, SW wiring, client prefetch, offline-mode command + kebab item). Unit suite 216 files / 2,815 tests green, `npm run check` green. **Scope changed by Jack mid-execution: stop at the plan.** Not done: e2e (`e2e/flows/online-first.test.ts`, the offline-fixture opt-in), full gate, docs/Sync.md, merge to `m3e-fork`. The branch stays unmerged.
+* 2026-11-17 — §8 cost assessment added; audit script `scripts/audit/space-feature-usage.mjs`.
