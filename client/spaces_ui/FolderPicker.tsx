@@ -148,9 +148,8 @@ export function FolderPicker({
       />
       <div class="sb-folder-picker-status flex items-center gap-3 mt-1">
         {statusLine()}
-        <button
-          type="button"
-          class="sb-link-button bg-transparent border-none shadow-none p-0 underline cursor-pointer hover:bg-transparent focus:outline-none focus:shadow-none focus-visible:outline-offset-2 focus-visible:rounded-sm"
+        <m3e-button
+          variant="text"
           onClick={() => {
             setBrowsing((b) => !b);
             const start = (browseStart ?? value).replace(/\/+$/, "");
@@ -158,7 +157,7 @@ export function FolderPicker({
           }}
         >
           {browsing ? "Close" : "Browse…"}
-        </button>
+        </m3e-button>
       </div>
       {browsing && (
         <div class="sb-folder-browser mt-2 py-2 px-3">

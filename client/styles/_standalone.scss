@@ -288,16 +288,6 @@ body.sb-standalone.sb-page:has(.sb-auth-header) {
   font-size: 0.9em;
 }
 
-.sb-standalone .sb-link-button {
-  color: var(--ui-accent-color);
-  font-size: inherit;
-  font-family: inherit;
-}
-
-.sb-standalone .sb-link-button:focus-visible {
-  outline: 2px solid var(--ui-accent-color);
-}
-
 .sb-standalone .sb-folder-browser {
   border: 1px solid #ddd;
   border-radius: 4px;
