@@ -20,6 +20,9 @@ import type { TabId } from "../types.ts";
 // kit file itself. `Alert` renders `m3e-snackbar` (plug-api/ui/alert.tsx,
 // Task D) — same convention.
 import "@m3e/web/button";
+// `#cfg-close` is an `m3e-icon-button` (48px touch target, state layer,
+// focus ring) instead of a hand-styled `<button>`.
+import "@m3e/web/icon-button";
 import "@m3e/web/snackbar";
 
 const TABS: { id: TabId; label: string }[] = [
@@ -43,9 +46,14 @@ function Header({ tab, setTab }: { tab: TabId; setTab: (t: TabId) => void }) {
   return (
     <div id="cfg-header">
       <h1>Configuration</h1>
-      <button id="cfg-close" title="Close" onClick={close}>
+      <m3e-icon-button
+        id="cfg-close"
+        title="Close"
+        aria-label="Close"
+        onClick={close}
+      >
         <X size={18} />
-      </button>
+      </m3e-icon-button>
       <Tabs
         items={TABS.map((t) => ({
           label: t.label,

@@ -14,15 +14,20 @@ function Control({
   path,
   schema,
   value,
+  label,
 }: {
   path: string;
   schema: any;
   value: any;
+  /** The field's visible label, also its accessible name: the label sits in a
+   * sibling `div`, so the control itself must carry the name. */
+  label: string;
 }) {
   const config = useConfig();
   if (schema.type === "boolean") {
     return (
       <Checkbox
+        aria-label={label}
         checked={!!value}
         onChange={(e) =>
           config.setField(path, (e.currentTarget as HTMLInputElement).checked)
@@ -33,6 +38,7 @@ function Control({
   if (schema.type === "string" && schema.enum) {
     return (
       <Select
+        aria-label={label}
         onChange={(e) =>
           config.setField(path, (e.currentTarget as HTMLSelectElement).value)
         }
@@ -49,6 +55,7 @@ function Control({
     const inputType = schema.ui?.inputType === "password" ? "password" : "text";
     return (
       <Input
+        aria-label={label}
         type={inputType}
         value={value ?? ""}
         onInput={(e) =>
@@ -60,6 +67,7 @@ function Control({
   if (schema.type === "number") {
     return (
       <Input
+        aria-label={label}
         type="number"
         class="cfg-number"
         value={value == null ? "" : String(value)}
@@ -76,10 +84,11 @@ function Control({
 function Field({ path, schema }: { path: string; schema: any }) {
   const config = useConfig();
   const modified = config.isModified(path);
+  const label = schema.ui?.label || path;
   return (
     <div class="cfg-field">
       <div class="cfg-field-info">
-        <div class="cfg-field-label">{schema.ui?.label || path}</div>
+        <div class="cfg-field-label">{label}</div>
         {schema.description && (
           <div class="cfg-field-description">{schema.description}</div>
         )}
@@ -89,6 +98,7 @@ function Field({ path, schema }: { path: string; schema: any }) {
           path={path}
           schema={schema}
           value={config.pendingConfig[path]}
+          label={label}
         />
         <button
           class={cls({ "cfg-field-reset": true, hidden: !modified })}
