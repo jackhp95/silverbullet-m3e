@@ -73,11 +73,18 @@ test.describe("configuration manager: names and close control", () => {
     await expect(sbPage.locator(".sb-modal")).toBeHidden();
   });
 
-  test("the plug panel iframe has a title", async ({ sbPage }) => {
+  test("the plug panel iframe and its document have titles", async ({
+    sbPage,
+  }) => {
     await openConfigurationPanel(sbPage);
     await expect(sbPage.locator(".sb-modal iframe")).toHaveAttribute(
       "title",
       "Plug panel",
     );
+    const frame = sbPage.frameLocator(".sb-modal iframe");
+    await expect(frame.locator("#cfg-header")).toBeVisible();
+    await expect
+      .poll(() => frame.locator("html").evaluate(() => document.title))
+      .toBe("Configuration");
   });
 });

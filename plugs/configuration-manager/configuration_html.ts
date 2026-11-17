@@ -14,7 +14,9 @@ export async function buildConfigurationHtml(
     asset.readAsset(PLUG_NAME, "assets/configuration.js"),
   ]);
 
-  const html = `${await panelStyles()}<style>${css}</style><div id="cfg-root"></div>`;
+  // The `<title>` names the panel document for assistive tech (axe
+  // document-title); a srcdoc iframe has no other title of its own.
+  const html = `<title>Configuration</title>${await panelStyles()}<style>${css}</style><div id="cfg-root"></div>`;
 
   // `var` (not `const`) so the declaration hoists into the eval'd scope and
   // is lexically visible to the IIFE that the bundled script wraps us in.
