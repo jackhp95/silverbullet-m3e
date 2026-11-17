@@ -16,6 +16,7 @@ import {
   type AppChrome,
   type ChromeActions,
 } from "./chrome_model.ts";
+import { pinThemeAttributes } from "./theme_attrs.ts";
 
 // `_tokens.scss`'s own `--ui-accent-color` default -- used only if the
 // computed custom property can't be read at all (e.g. no matching rule).
@@ -50,6 +51,7 @@ function computeBodyText(client: ChromeClient): string {
 export function mountThemeRoot(container: Element): HTMLElement {
   const root = document.createElement("m3e-theme");
   root.setAttribute("data-sb-theme-root", "");
+  pinThemeAttributes(root);
   container.appendChild(root);
   return root;
 }
