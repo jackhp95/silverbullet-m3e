@@ -54,7 +54,14 @@ const runCommand = async (page: Page, name: string) => {
   const input = page.locator(".sb-nav-root-modal input.sb-nav-input");
   await input.waitFor();
   await input.fill(name);
-  await page.locator(".sb-nav-root-modal .sb-nav-row").first().waitFor();
+  // Enter runs the FIRST row: wait until that row is the command asked for.
+  await page.waitForFunction(
+    (n) =>
+      document
+        .querySelector(".sb-nav-root-modal .sb-nav-row .sb-nav-primary")
+        ?.textContent?.includes(n),
+    name,
+  );
   await page.keyboard.press("Enter");
 };
 
