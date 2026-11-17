@@ -410,6 +410,12 @@ html[data-markdown-syntax-rendering="on"] {
 //     nav dock (no grey `#eee` seam under the lavender bar, no white editor)
 //   - links use the theme's primary role instead of an off-palette blue
 m3e-theme {
+  // Secondary text: the role designed for it (the legacy #676767 / #959595
+  // fell to 4.16:1 / 4.43:1 on the selected navigator row, below AA for 12px).
+  --subtle-color: var(--md-sys-color-on-surface-variant);
+  --modal-selected-option-description-color: var(--subtle-color);
+  --modal-description-color: var(--subtle-color);
+
   --link-color: var(--md-sys-color-primary);
   --editor-naked-url-color: var(--link-color);
   --editor-link-color: var(--link-color);

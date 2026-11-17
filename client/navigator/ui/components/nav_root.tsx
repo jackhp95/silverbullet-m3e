@@ -240,6 +240,10 @@ export function NavRoot({
         (showResizer ? " sb-nav-resizable" : "")
       }
       data-slot={slot}
+      // A named landmark, so the panel's content is not "outside any
+      // region": the modal picker is a dialog, a dock is a named region.
+      role={isDock ? "region" : "dialog"}
+      aria-label={view?.meta.label ?? view?.meta.title ?? "Navigator"}
       aria-busy={pending}
       style={mode === undefined ? undefined : { flex: mode }}
       onMouseDownCapture={(e) => {
@@ -406,7 +410,11 @@ export function NavRoot({
           </select>
         )}
       </div>
-      <div className="sb-nav-body" ref={bodyRef}>
+      {/* tabIndex 0: a scrollable region has to be keyboard-reachable
+          (axe scrollable-region-focusable). Clicks never focus it
+          (onMouseDownCapture above prevents default), and Tab from the
+          filter input is intercepted, so only a deliberate Tab lands here. */}
+      <div className="sb-nav-body" ref={bodyRef} tabIndex={0}>
         {error && !fatalError && (
           <div className="sb-nav-error sb-nav-error-inline">{error}</div>
         )}
