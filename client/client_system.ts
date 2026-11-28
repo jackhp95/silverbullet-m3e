@@ -75,6 +75,7 @@ import { systemSyscalls } from "./plugos/syscalls/system.ts";
 import { themeSyscalls } from "./plugos/syscalls/theme.ts";
 import { System } from "./plugos/system.ts";
 import { createServerSearch } from "./search/server_search.ts";
+import { registerPushCommands } from "./push_toggle.ts";
 import { ServiceRegistry } from "./service_registry.ts";
 import type { Space } from "./space.ts";
 import {
@@ -216,6 +217,7 @@ export class ClientSystem {
     );
     registerEditorCommands(client, this.commandHook);
     const { builder } = registerWorkbenchCommands(client, this.commandHook);
+    registerPushCommands(client, this.commandHook);
     const gitAvailable =
       !!this.client.bootConfig.revisions &&
       this.client.bootConfig.revisions !== "disabled";

@@ -2,9 +2,11 @@
 //! `SpacePrimitives` so the whole UI ships inside the single static binary.
 
 use std::marker::PhantomData;
+use std::sync::Arc;
 
 use rust_embed::RustEmbed;
 use silverbullet_server_common::space::layer_perm;
+use silverbullet_server::state::ServerVersion;
 use silverbullet_server_common::{FileMeta, SpaceError, SpacePrimitives};
 
 // Source maps outweigh the code they describe, so release binaries leave them
@@ -23,6 +25,31 @@ pub struct ClientAssets;
 #[folder = "$CARGO_MANIFEST_DIR/../../client_bundle/base_fs"]
 #[cfg_attr(not(debug_assertions), exclude = "*.map")]
 pub struct BaseFsAssets;
+
+/// The `X-Server-Version` reported at `/.ping`. Debug builds serve the client
+/// bundle from disk (no `debug-embed`), so they reread `version.json` on every
+/// ping to stay in step with a client-only `npm run build`; a compile-time
+/// version would keep the client's "new version available" banner looping.
+/// Release builds embed the bundle and report the compiled version.
+pub fn current_version() -> ServerVersion {
+    if cfg!(debug_assertions) {
+        ServerVersion::Dynamic(Arc::new(read_version_from_disk))
+    } else {
+        ServerVersion::Static(crate::VERSION.to_string())
+    }
+}
+
+/// Reads `version` from the workspace-root `version.json` (the file the client
+/// bundles as `publicVersion`), falling back to the compiled `crate::VERSION`.
+fn read_version_from_disk() -> String {
+    let manifest = env!("CARGO_MANIFEST_DIR");
+    let path = std::path::Path::new(manifest).join("../../version.json");
+    std::fs::read_to_string(&path)
+        .ok()
+        .and_then(|contents| serde_json::from_str::<serde_json::Value>(&contents).ok())
+        .and_then(|value| value.get("version")?.as_str().map(str::to_string))
+        .unwrap_or_else(|| crate::VERSION.to_string())
+}
 
 /// A read-only `SpacePrimitives` over a `rust-embed` asset set.
 ///
@@ -161,5 +188,33 @@ mod tests {
         assert!(ClientAssets::iter().all(|p| !p.ends_with(".map")));
         assert!(BaseFsAssets::iter().all(|p| !p.ends_with(".map")));
         assert!(ClientAssets::get(".client/client.js").is_some());
+    }
+
+    #[test]
+    fn current_version_is_dynamic_in_a_debug_build() {
+        assert!(matches!(current_version(), ServerVersion::Dynamic(_)));
+    }
+
+    #[test]
+    fn dynamic_version_matches_the_on_disk_version_json() {
+        let ServerVersion::Dynamic(f) = current_version() else {
+            panic!("expected Dynamic in a debug test build");
+        };
+        assert_eq!(f(), read_version_from_disk());
+        assert_eq!(f(), on_disk_version_json_field());
+    }
+
+    /// Independent re-parse of `version.json`, so a bug in
+    /// `read_version_from_disk` can't hide itself.
+    fn on_disk_version_json_field() -> String {
+        let manifest = env!("CARGO_MANIFEST_DIR");
+        let path = std::path::Path::new(manifest).join("../../version.json");
+        let contents = std::fs::read_to_string(&path).expect("version.json must exist");
+        let value: serde_json::Value =
+            serde_json::from_str(&contents).expect("version.json must be valid JSON");
+        value["version"]
+            .as_str()
+            .expect("version.json must have a string `version` field")
+            .to_string()
     }
 }

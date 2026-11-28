@@ -26,6 +26,61 @@
 @use "workbench_configuration";
 @use "panel_view";
 
+// m3e-icon renders icons as ligatures against a font named exactly
+// "Material Symbols Outlined"; it doesn't ship that font itself. Without
+// this @font-face, icon names render as literal text instead.
+@font-face {
+  font-family: "Material Symbols Outlined";
+  src: url("MaterialSymbolsOutlined.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+// License: client/fonts/LICENSE-Monaspace.txt (SIL OFL 1.1).
+@font-face {
+  font-family: "Monaspace Neon";
+  src: url("MonaspaceNeon-Regular.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Monaspace Neon";
+  src: url("MonaspaceNeon-Bold.woff2") format("woff2");
+  font-weight: bold;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Monaspace Neon";
+  src: url("MonaspaceNeon-Italic.woff2") format("woff2");
+  font-weight: normal;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Monaspace Neon";
+  src: url("MonaspaceNeon-BoldItalic.woff2") format("woff2");
+  font-weight: bold;
+  font-style: italic;
+}
+
+// License: client/fonts/LICENSE-Roboto.txt (Apache License 2.0).
+@font-face {
+  font-family: "Roboto";
+  src: url("Roboto-Regular.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("Roboto-Bold.woff2") format("woff2");
+  font-weight: bold;
+  font-style: normal;
+}
+
 html,
 body {
   margin: 0;
@@ -33,6 +88,11 @@ body {
   padding: 0;
   width: 100%;
   overflow: hidden;
+  // m3e-snackbar appends itself directly to document.body — a sibling of
+  // #sb-root, not a descendant — so it never inherits #sb-root's own
+  // font-family. Fixed at the true document root so any body-appended m3e
+  // surface (menus, dialogs, tooltips) inherits sane theming by default.
+  font-family: var(--chrome-font);
   background-color: var(--top-background-color);
 }
 
@@ -48,25 +108,14 @@ body {
   flex: 1;
 }
 
-.sb-bottom-iframe {
-  width: 100%;
-  margin-top: 10px;
-  border: 1px solid var(--editor-widget-background-color);
-  border-radius: 4px;
-}
-
-.sb-top-iframe {
-  width: 100%;
-  margin-top: 10px;
-  border: 1px solid var(--editor-widget-background-color);
-  border-radius: 4px;
-}
-
 #sb-main {
   display: flex;
   flex-direction: row;
   flex-grow: 1;
   height: 0;
+  // Painted here, not on `#sb-root`: the theme's surface role only resolves
+  // below `<m3e-theme>` (theme.scss).
+  background-color: var(--root-background-color);
 
   .sb-panel {
     flex: 1;
@@ -176,8 +225,14 @@ body {
   }
 }
 
-.sb-hidden {
-  display: none;
+// showPanel("modal")'s future <m3e-dialog> host; inert until editor_ui.tsx
+// renders <m3e-dialog> instead of .sb-modal/.sb-modal-backdrop.
+m3e-dialog .sb-panel {
+  height: 100%;
+
+  iframe {
+    background-color: initial;
+  }
 }
 
 // Keep 600px in step with `MOBILE_MEDIA_QUERY` in `client/lib/mobile.ts`.
@@ -293,13 +348,15 @@ body {
   }
 }
 
+// Content-adjacent chrome (the page-title prefix): carries --chrome-font's
+// editable/read-only cue rather than the static UI font.
 .sb-page-prefix {
   display: flex;
   align-items: baseline;
   flex: 0 0 auto;
   text-align: left;
   padding-top: 3px;
-  font-family: var(--ui-font);
+  font-family: var(--chrome-font);
   white-space: pre-wrap;
   height: 36px;
   line-height: 36px;
@@ -318,32 +375,6 @@ body {
   }
 }
 
-.sb-panel {
-  iframe {
-    display: block;
-    background-color: var(--root-background-color);
-    border: 0;
-    width: 100%;
-    height: 100%;
-    padding: 0;
-    margin: 0;
-  }
-}
-
-.sb-preview {
-  position: relative;
-}
-
-.sb-markdown-toolbar {
-  position: absolute;
-  opacity: 0;
-  transition: opacity 0.2s;
-  width: 100%;
-  display: flex;
-  justify-content: flex-end;
-  box-sizing: border-box;
-}
-
-.sb-markdown-toolbar:hover {
-  opacity: 1;
+.sb-panel iframe {
+  background-color: var(--root-background-color);
 }

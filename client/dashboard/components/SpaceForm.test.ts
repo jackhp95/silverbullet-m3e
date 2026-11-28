@@ -76,7 +76,7 @@ test("new spaces start with managed revisions and shell commands disabled", () =
   );
   expect(html).toMatch(/<option[^>]*selected[^>]*value="managed"[^>]*>/);
   expect(html).toMatch(
-    /<h3>Shell commands<\/h3><label><input(?![^>]*checked)[^>]*type="checkbox"[^>]*>/,
+    /<h3>Shell commands<\/h3><label><m3e-checkbox(?![^>]*checked)[^>]*><\/m3e-checkbox>/,
   );
   expect(html).toContain("Primary hostname — localhost:3000");
   expect(html).toContain("New hostname");
@@ -239,7 +239,8 @@ test("the semantic search box waits, disabled, for the space's search info", () 
     "Choose a search model in Settings → Search to turn on semantic search.",
   );
   expect(html).toMatch(
-    /<input(?=[^>]*\bdisabled)[^>]*type="checkbox"[^>]*>\s*<label[^>]*>Semantic search/,
+    // m3e fork: `Checkbox` renders `<m3e-checkbox>`
+    /<m3e-checkbox(?=[^>]*\bdisabled)[^>]*><\/m3e-checkbox>\s*<label[^>]*>Semantic search/,
   );
 });
 
@@ -268,8 +269,7 @@ test("Remove space offers to delete files, unchecked by default", () => {
   const zone = html.slice(html.indexOf("<h3>Remove space</h3>"));
   expect(zone).toContain("Also delete all my files");
   expect(zone).toContain("cannot be undone");
-  expect(zone).toMatch(/<input type="checkbox"[^>]*>/);
-  expect(zone.match(/<input type="checkbox"[^>]*>/)![0]).not.toContain(
-    "checked",
-  );
+  // m3e fork: `Checkbox` renders `<m3e-checkbox>`
+  expect(zone).toMatch(/<m3e-checkbox[^>]*>/);
+  expect(zone.match(/<m3e-checkbox[^>]*>/)![0]).not.toContain("checked");
 });

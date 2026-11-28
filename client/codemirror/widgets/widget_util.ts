@@ -128,7 +128,10 @@ export function attachWidgetEventHandlers(
       // Ctrl/meta-click navigates in a new window: we can't rely on the
       // browser's native "open in new tab" for the anchor's href, because
       // inside the desktop app's webview that just navigates in place.
-      const link = within(e, "a[data-ref]");
+      // Tag pills render as `m3e-assist-chip[data-ref]` (see
+      // markdown_render.ts's Hashtag case and syntax/hashtag.ts), not a real
+      // `<a>`, so both selectors are needed here.
+      const link = within(e, "a[data-ref], m3e-assist-chip[data-ref]");
       if (link) {
         e.preventDefault();
         e.stopPropagation();

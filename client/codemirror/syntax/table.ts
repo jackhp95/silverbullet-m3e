@@ -57,7 +57,17 @@ export class TableViewWidget extends WidgetType {
     const frame = document.createElement("span");
     frame.className = "sb-table-frame";
     const dom = document.createElement("span");
-    dom.classList.add("sb-table-widget");
+    // Layout lives here as Tailwind utilities (fork audit note in
+    // editor.scss); `sb-table-widget` stays as a stable hook for click
+    // handling and any external selectors.
+    dom.classList.add(
+      "sb-table-widget",
+      "inline-block",
+      "align-top",
+      "w-full",
+      "font-normal",
+      "overflow-auto",
+    );
     frame.appendChild(dom);
     // expandMarkdown is asynchronous. Reserve the widget's height until the
     // table is ready so its insertion does not collapse the scrollable area.

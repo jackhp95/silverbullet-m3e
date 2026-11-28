@@ -19,6 +19,8 @@ function topBar(pageIcon?: string): HTMLElement {
       onDismissNotification: () => {},
       actionButtons: [],
       readOnly: false,
+      // m3e fork: TopBar takes the derived app-bar chrome
+      chrome: { breadcrumbItems: [], bodyText: "", menuItems: [] },
     }),
     root,
   );

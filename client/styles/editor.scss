@@ -124,8 +124,9 @@ $comment-border: 1px;
     font-size: 1em;
   }
 
-  // If a header only contains a tag, it's likely a line containging "#" which may turn into a hashtag, so style it as such instead of a header
-  .sb-line-h1:has(> a.sb-hashtag:only-child) {
+  // A heading that only contains a tag chip is really a hashtag line; style
+  // it as such instead of a heading.
+  .sb-line-h1:has(> m3e-assist-chip[data-tag-name]:only-child) {
     font-size: 1em;
     // Not a heading after all, so none of a heading's breathing room -- and
     // set through the variable, which is also what the line paints against.
@@ -332,10 +333,22 @@ $comment-border: 1px;
     }
   }
 
+  // Sibling tooltip to `.cm-tooltip-autocomplete` (see colors.scss) — same
+  // M3 token reskin, one surface tier up (surface-container-high) so the
+  // docs popover reads as layered above the option list that spawned it.
   .cm-tooltip.cm-completionInfo:has(.sb-completion-documentation) {
     max-width: min(48rem, 70vw);
     padding: 0;
     white-space: normal;
+    background-color: var(--md-sys-color-surface-container-high);
+    color: var(--md-sys-color-on-surface);
+    border: none;
+    border-radius: var(--md-sys-shape-corner-value-small, 8px);
+    box-shadow:
+      0px 1px 2px 0px
+        color-mix(in srgb, var(--md-sys-color-shadow, #000) 30%, transparent),
+      0px 2px 6px 2px
+        color-mix(in srgb, var(--md-sys-color-shadow, #000) 15%, transparent);
   }
 
   .sb-completion-documentation {
@@ -694,7 +707,7 @@ $comment-border: 1px;
 
   @include tables.rules;
 
-  // dont apply background color twice for (fenced) code blocks
+  // Don't apply background color twice for fenced code blocks.
   .sb-line-code .sb-code {
     background-color: transparent;
   }
@@ -1039,20 +1052,19 @@ $comment-border: 1px;
     line-height: 1;
   }
 
-  .sb-markdown-top-widget h1,
-  .sb-markdown-bottom-widget h1 {
-    margin: 0 0 5px 0;
-    padding: 10px !important;
-    background-color: var(--editor-widget-background-color);
-    font-size: 1.2em;
+  // m3e-card supplies its own outline/elevation/header chrome, so the
+  // wrapper div's own box is redundant when a card is present.
+  .sb-lua-top-widget:has(> m3e-card),
+  .sb-lua-bottom-widget:has(> m3e-card) {
+    border: none;
+    min-height: 0;
   }
 
-  .sb-markdown-top-widget:has(*) {
-    margin-bottom: 10px;
-  }
-
-  .sb-markdown-bottom-widget {
-    margin-top: 10px;
+  // No padding of our own: m3e-card's content slot already applies
+  // --m3e-card-padding. [hidden] stays defensive against the slot's own
+  // styling overriding the native hidden-attribute default.
+  .sb-lua-card-content[hidden] {
+    display: none;
   }
 
   .sb-lua-top-widget .content,
@@ -1080,22 +1092,10 @@ $comment-border: 1px;
     border-top: 1px solid var(--editor-widget-background-color);
   }
 
-  .sb-markdown-top-widget:has(*) .content {
-    max-height: 500px;
-  }
-
-  @media screen and (max-height: 1000px) {
-    .sb-markdown-top-widget:has(*) .content {
-      max-height: 300px;
-    }
-  }
-
-  // Navigator page widgets provide their own frame; share only the typography.
-  .sb-markdown-widget,
+  // The nested .content body styles arbitrary rendered-markdown children
+  // this file's consumer doesn't control per-node.
   .sb-lua-directive-block,
-  .sb-lua-directive-inline,
-  .sb-markdown-top-widget:has(*),
-  .sb-markdown-bottom-widget:has(*) {
+  .sb-lua-directive-inline {
     border: 1px solid var(--editor-widget-background-color);
     border-radius: 5px;
     white-space: normal;
@@ -1265,14 +1265,27 @@ $comment-border: 1px;
 
   @include conflict.rules;
 
+  // Irreducible: `>div>.content>*` reaches into the generic widget-content
+  // renderer shared across every `sb-*-widget` type (lua_widget.ts's
+  // `.content` div convention, same shared pipeline as the TOP/BOTTOM
+  // widget block below) — the grandchildren aren't per-instance authored
+  // markup this file's own consumer controls.
   .sb-inline-content>div>.content>* {
     max-width: 100%;
     display: block;
   }
 
-  .sb-inline-content {
-    margin: 0;
-    overflow: hidden;
+  // Targets widget_sandbox_iframe.ts's createWidgetSandboxIFrame, a creator
+  // shared with lua_widget.ts for a differently-styled iframe context —
+  // can't move onto the shared function without affecting that other widget.
+  .sb-fenced-code-iframe iframe {
+    border: 0;
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+    margin: 0 0 -2ch 0;
+    border: 1px solid var(--editor-widget-background-color);
+    border-radius: 5px;
   }
 
   // Embeds (![[Page]], ![](image.png)): an image hugs its own size with
@@ -1327,12 +1340,13 @@ $comment-border: 1px;
     }
   }
 
+  // admonition.ts's Tailwind pl-[5px] is a flat value; this superset adds
+  // the nested-indent-aware calc() plus the quote-indent/spacer overrides
+  // Tailwind can't express.
   .sb-admonition {
-    // Override the inline quote indent: the admonition border replaces its marker.
     --sb-quote-indent: 0px !important;
     border-left-width: 4px !important;
     border-left-style: solid;
-    // Add the border gap without losing a nested admonition’s list indent.
     padding-left: calc(var(--sb-indent) + 5px);
     padding-right: 14px;
     background-image: none;
@@ -1342,8 +1356,6 @@ $comment-border: 1px;
     background-color: color-mix(in srgb, var(--admonition-color) 8%, transparent);
     color: var(--root-color);
 
-    // The border replaces the quote spacer. Keep its inline box for posAtCoords,
-    // but remove its width so the first row stays aligned.
     >.sb-quote-spacer {
       padding-left: 0 !important;
     }
@@ -1384,9 +1396,6 @@ $comment-border: 1px;
     border-right-width: $comment-border;
     border-left-style: solid;
     border-right-style: solid;
-    // Bleed the box into content padding, then inset the text by the same amount
-    // to leave room for the caret. Subtract the border from that padding so the
-    // text stays aligned with surrounding lines.
     margin-left: -$comment-inset;
     margin-right: -$comment-inset;
     padding-left: calc(var(--sb-indent) + #{$comment-inset - $comment-border});
@@ -1408,12 +1417,8 @@ $comment-border: 1px;
   }
 
   .sb-comment-resolve {
-    // Floated rather than right-aligning the line, so the button sits right in
-    // both states without dragging a revealed `-->` across with it.
     float: right;
     font-size: 80%;
-    // line-height 1 on an 80% font keeps the inline box well inside the line
-    // box, so neither the padding nor the border can grow the line.
     line-height: 1;
     padding: 1px 8px;
     margin-right: 7px;
@@ -1427,7 +1432,6 @@ $comment-border: 1px;
     float: right;
     font-size: 80%;
     padding-right: 7px;
-    // Safari still drops the unprefixed property.
     -webkit-user-select: none;
     user-select: none;
   }

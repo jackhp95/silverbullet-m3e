@@ -1,13 +1,17 @@
 import { syntaxTree } from "@codemirror/language";
 import type { EditorState } from "@codemirror/state";
 import { Decoration } from "@codemirror/view";
-import { encodePageURI } from "@silverbulletmd/silverbullet/lib/ref";
 import { extractHashtag } from "../../../plug-api/lib/tags.ts";
-import * as Constants from "../../../plugs/index/constants.ts";
-import type { Client } from "../../client.ts";
 import { decoratorStateField } from "../util.ts";
+// NOTE: no `import "@m3e/web/chips"` here on purpose — this module (and
+// frontmatter_block.ts, markdown_render.ts) is imported by plain-Node
+// vitest unit tests with no DOM. `@m3e/web/chips` defines a `class ...
+// extends LitElement` at import time, which throws immediately without a
+// global `HTMLElement`. The registration instead lives in editor_ui.tsx (the
+// browser-only app root) — custom-element registration is global, so one
+// import there covers every module that renders `<m3e-assist-chip>`.
 
-export function hashtagPlugin(client: Client) {
+export function hashtagPlugin() {
   return decoratorStateField((state: EditorState, _tr, range) => {
     const widgets: any[] = [];
 
@@ -27,19 +31,18 @@ export function hashtagPlugin(client: Client) {
         }
 
         const tagName = extractHashtag(tag);
-        const tagPage = client.config.get<string | null>(
-          ["tags", tagName, "tagPage"],
-          null,
-        );
-        const target = tagPage ?? Constants.tagPrefix + tagName;
 
+        // m3e-assist-chip WITHOUT `href`: an href makes the chip navigate
+        // itself (full page load) and swallow the mousedown CodeMirror's
+        // click handler needs. Unlinked, the click reaches editor_state.ts's
+        // `[data-tag-name]` intercept -> `page:click` -> navigate.ts's Hashtag
+        // case (which honours `tags.<name>.tagPage`), like main's old `<a>`.
+        // Decoration.mark re-parents the raw `#tagname`, so it stays editable.
         widgets.push(
           Decoration.mark({
-            tagName: "a",
-            class: "sb-hashtag",
+            tagName: "m3e-assist-chip",
             attributes: {
-              href: `/${encodePageURI(target)}`,
-              rel: "tag",
+              variant: "outlined",
               "data-tag-name": tagName,
             },
           }).range(from, to),

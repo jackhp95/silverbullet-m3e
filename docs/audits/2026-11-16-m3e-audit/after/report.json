@@ -1,0 +1,3594 @@
+{
+  "page-411-light": {
+    "theme": {
+      "variant": "neutral",
+      "motion": "standard",
+      "scheme": "auto",
+      "count": 1
+    },
+    "a11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 91,
+          "h": 40,
+          "name": "Space"
+        },
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 101,
+          "h": 40,
+          "name": "CHANGELOG"
+        },
+        {
+          "el": "textarea.sb-input.sb-page-name-editor",
+          "w": 391,
+          "h": 38,
+          "name": "Page name"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 155,
+          "h": 21,
+          "name": "Space Manager"
+        }
+      ]
+    },
+    "axe": [
+      {
+        "id": "page-has-heading-one",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["html"]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["m3e-toolbar"]
+      }
+    ]
+  },
+  "picker-411-light": {
+    "theme": {
+      "variant": "neutral",
+      "motion": "standard",
+      "scheme": "auto",
+      "count": 1
+    },
+    "a11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 91,
+          "h": 40,
+          "name": "Space"
+        },
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 126,
+          "h": 40,
+          "name": "Architecture"
+        },
+        {
+          "el": "textarea.sb-input.sb-page-name-editor",
+          "w": 391,
+          "h": 38,
+          "name": "Page name"
+        },
+        {
+          "el": "m3e-assist-chip",
+          "w": 137,
+          "h": 32,
+          "name": "#development"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "#Components"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 77,
+          "h": 21,
+          "name": "Client"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 77,
+          "h": 21,
+          "name": "editor"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 110,
+          "h": 21,
+          "name": "Space Lua"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 66,
+          "h": 21,
+          "name": "plugs"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 99,
+          "h": 21,
+          "name": "syscalls"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 110,
+          "h": 21,
+          "name": "datastore"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 166,
+          "h": 21,
+          "name": "Service Worker"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 55,
+          "h": 21,
+          "name": "Sync"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 77,
+          "h": 21,
+          "name": "Server"
+        },
+        {
+          "el": "input.sb-nav-input",
+          "w": 177,
+          "h": 24,
+          "name": "Page"
+        },
+        {
+          "el": "m3e-icon-button.sb-dock-button",
+          "w": 32,
+          "h": 40,
+          "name": "Shown as: Modal only. Change p"
+        },
+        {
+          "el": "m3e-icon-button.sb-nav-close",
+          "w": 40,
+          "h": 40,
+          "name": "Close"
+        },
+        {
+          "el": "button.sb-segment.sb-segment-iconed",
+          "w": 71,
+          "h": 22,
+          "name": "Pages"
+        },
+        {
+          "el": "button.sb-segment.sb-segment-iconed",
+          "w": 64,
+          "h": 22,
+          "name": "Meta"
+        },
+        {
+          "el": "button.sb-segment.sb-segment-iconed",
+          "w": 100,
+          "h": 22,
+          "name": "Documents"
+        },
+        {
+          "el": "button.sb-segment.sb-segment-iconed",
+          "w": 57,
+          "h": 22,
+          "name": "All"
+        }
+      ]
+    },
+    "axe": [
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["m3e-toolbar"]
+      }
+    ]
+  },
+  "palette-411-light": {
+    "theme": {
+      "variant": "neutral",
+      "motion": "standard",
+      "scheme": "auto",
+      "count": 1
+    },
+    "a11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 91,
+          "h": 40,
+          "name": "Space"
+        },
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 126,
+          "h": 40,
+          "name": "Architecture"
+        },
+        {
+          "el": "textarea.sb-input.sb-page-name-editor",
+          "w": 391,
+          "h": 38,
+          "name": "Page name"
+        },
+        {
+          "el": "m3e-assist-chip",
+          "w": 137,
+          "h": 32,
+          "name": "#development"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "#Components"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 77,
+          "h": 21,
+          "name": "Client"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 77,
+          "h": 21,
+          "name": "editor"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 110,
+          "h": 21,
+          "name": "Space Lua"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 66,
+          "h": 21,
+          "name": "plugs"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 99,
+          "h": 21,
+          "name": "syscalls"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 110,
+          "h": 21,
+          "name": "datastore"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 166,
+          "h": 21,
+          "name": "Service Worker"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 55,
+          "h": 21,
+          "name": "Sync"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 77,
+          "h": 21,
+          "name": "Server"
+        },
+        {
+          "el": "input.sb-nav-input",
+          "w": 224,
+          "h": 24,
+          "name": "Command"
+        },
+        {
+          "el": "m3e-icon-button.sb-nav-close",
+          "w": 40,
+          "h": 40,
+          "name": "Close"
+        }
+      ]
+    },
+    "axe": [
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["m3e-toolbar"]
+      }
+    ]
+  },
+  "sidebar-411-light": {
+    "theme": {
+      "variant": "neutral",
+      "motion": "standard",
+      "scheme": "auto",
+      "count": 1
+    },
+    "a11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 91,
+          "h": 40,
+          "name": "Space"
+        },
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 126,
+          "h": 40,
+          "name": "Architecture"
+        },
+        {
+          "el": "textarea.sb-input.sb-page-name-editor",
+          "w": 391,
+          "h": 38,
+          "name": "Page name"
+        },
+        {
+          "el": "input.sb-nav-input",
+          "w": 195,
+          "h": 24,
+          "name": "Page or document"
+        },
+        {
+          "el": "m3e-icon-button.sb-dock-button",
+          "w": 32,
+          "h": 40,
+          "name": "Shown as: Left sidebar. Change"
+        },
+        {
+          "el": "m3e-icon-button.sb-nav-close",
+          "w": 40,
+          "h": 40,
+          "name": "Close"
+        },
+        {
+          "el": "button.sb-segment.sb-segment-iconed",
+          "w": 57,
+          "h": 22,
+          "name": "All"
+        },
+        {
+          "el": "button.sb-segment.sb-segment-iconed",
+          "w": 71,
+          "h": 22,
+          "name": "Pages"
+        },
+        {
+          "el": "button.sb-segment.sb-segment-iconed",
+          "w": 100,
+          "h": 22,
+          "name": "Documents"
+        },
+        {
+          "el": "button.sb-segment.sb-segment-iconed",
+          "w": 64,
+          "h": 22,
+          "name": "Meta"
+        },
+        {
+          "el": "button.sb-row-action",
+          "w": 22,
+          "h": 22,
+          "name": "New page here"
+        },
+        {
+          "el": "button.sb-row-action",
+          "w": 22,
+          "h": 22,
+          "name": "Rename"
+        },
+        {
+          "el": "button.sb-row-action",
+          "w": 22,
+          "h": 22,
+          "name": "Delete"
+        },
+        {
+          "el": "m3e-assist-chip",
+          "w": 137,
+          "h": 32,
+          "name": "#development"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "#Components"
+        },
+        {
+          "el": "button",
+          "w": 31,
+          "h": 45,
+          "name": "Reload"
+        },
+        {
+          "el": "button",
+          "w": 31,
+          "h": 45,
+          "name": "Copy"
+        },
+        {
+          "el": "button",
+          "w": 31,
+          "h": 45,
+          "name": "Bake"
+        },
+        {
+          "el": "button",
+          "w": 31,
+          "h": 45,
+          "name": "Edit"
+        }
+      ]
+    },
+    "axe": [
+      {
+        "id": "page-has-heading-one",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["html"]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["m3e-toolbar"]
+      }
+    ]
+  },
+  "kebab-411-light": {
+    "theme": {
+      "variant": "neutral",
+      "motion": "standard",
+      "scheme": "auto",
+      "count": 1
+    },
+    "a11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 91,
+          "h": 40,
+          "name": "Space"
+        },
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 126,
+          "h": 40,
+          "name": "Architecture"
+        },
+        {
+          "el": "textarea.sb-input.sb-page-name-editor",
+          "w": 391,
+          "h": 38,
+          "name": "Page name"
+        },
+        {
+          "el": "m3e-menu-item",
+          "w": 214,
+          "h": 44,
+          "name": "Push not configured"
+        },
+        {
+          "el": "m3e-menu-item",
+          "w": 214,
+          "h": 44,
+          "name": "Open Config"
+        },
+        {
+          "el": "m3e-menu-item",
+          "w": 214,
+          "h": 44,
+          "name": "What's new"
+        },
+        {
+          "el": "m3e-menu-item",
+          "w": 214,
+          "h": 44,
+          "name": "Community"
+        },
+        {
+          "el": "m3e-menu-item",
+          "w": 214,
+          "h": 44,
+          "name": "Github"
+        },
+        {
+          "el": "m3e-menu-item",
+          "w": 214,
+          "h": 44,
+          "name": "Funding"
+        },
+        {
+          "el": "m3e-menu-item",
+          "w": 214,
+          "h": 44,
+          "name": "Search"
+        },
+        {
+          "el": "m3e-menu-item",
+          "w": 214,
+          "h": 44,
+          "name": "Run command (⌘/)"
+        },
+        {
+          "el": "m3e-assist-chip",
+          "w": 137,
+          "h": 32,
+          "name": "#development"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "#Components"
+        },
+        {
+          "el": "button",
+          "w": 31,
+          "h": 45,
+          "name": "Reload"
+        },
+        {
+          "el": "button",
+          "w": 31,
+          "h": 45,
+          "name": "Copy"
+        },
+        {
+          "el": "button",
+          "w": 31,
+          "h": 45,
+          "name": "Bake"
+        },
+        {
+          "el": "button",
+          "w": 31,
+          "h": 45,
+          "name": "Edit"
+        }
+      ]
+    },
+    "axe": [
+      {
+        "id": "page-has-heading-one",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["html"]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 9,
+        "sample": [
+          "m3e-menu-item[data-key=\"push\"],.content",
+          "m3e-menu-item[data-key=\"open-config\"],.content",
+          "m3e-menu-item:nth-child(3),.content"
+        ]
+      }
+    ]
+  },
+  "dialog-411-light": {
+    "theme": {
+      "variant": "neutral",
+      "motion": "standard",
+      "scheme": "auto",
+      "count": 1
+    },
+    "a11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "m3e-button",
+          "w": 91,
+          "h": 40,
+          "name": "Cancel"
+        },
+        {
+          "el": "m3e-button",
+          "w": 57,
+          "h": 40,
+          "name": "Ok"
+        },
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 91,
+          "h": 40,
+          "name": "Space"
+        },
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 126,
+          "h": 40,
+          "name": "Architecture"
+        },
+        {
+          "el": "textarea.sb-input.sb-page-name-editor",
+          "w": 391,
+          "h": 38,
+          "name": "Page name"
+        },
+        {
+          "el": "m3e-assist-chip",
+          "w": 137,
+          "h": 32,
+          "name": "#development"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "#Components"
+        },
+        {
+          "el": "button",
+          "w": 31,
+          "h": 45,
+          "name": "Reload"
+        },
+        {
+          "el": "button",
+          "w": 31,
+          "h": 45,
+          "name": "Copy"
+        },
+        {
+          "el": "button",
+          "w": 31,
+          "h": 45,
+          "name": "Bake"
+        },
+        {
+          "el": "button",
+          "w": 31,
+          "h": 45,
+          "name": "Edit"
+        }
+      ]
+    },
+    "axe": [
+      {
+        "id": "aria-dialog-name",
+        "impact": "serious",
+        "nodes": 1,
+        "sample": ["m3e-dialog,dialog"]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["m3e-toolbar"]
+      }
+    ]
+  },
+  "settings-411-light": {
+    "theme": {
+      "variant": "neutral",
+      "motion": "standard",
+      "scheme": "auto",
+      "count": 1
+    },
+    "a11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 91,
+          "h": 40,
+          "name": "Space"
+        },
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 126,
+          "h": 40,
+          "name": "Architecture"
+        },
+        {
+          "el": "textarea.sb-input.sb-page-name-editor",
+          "w": 391,
+          "h": 38,
+          "name": "Page name"
+        },
+        {
+          "el": "m3e-assist-chip",
+          "w": 137,
+          "h": 32,
+          "name": "#development"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "#Components"
+        },
+        {
+          "el": "button",
+          "w": 31,
+          "h": 45,
+          "name": "Reload"
+        },
+        {
+          "el": "button",
+          "w": 31,
+          "h": 45,
+          "name": "Copy"
+        },
+        {
+          "el": "button",
+          "w": 31,
+          "h": 45,
+          "name": "Bake"
+        },
+        {
+          "el": "button",
+          "w": 31,
+          "h": 45,
+          "name": "Edit"
+        }
+      ]
+    },
+    "axe": [
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["m3e-toolbar"]
+      }
+    ],
+    "frameA11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "m3e-icon-button#cfg-close",
+          "w": 40,
+          "h": 40,
+          "name": "Close"
+        },
+        {
+          "el": "input",
+          "w": 103,
+          "h": 24,
+          "name": "Filter configuration options.."
+        },
+        {
+          "el": "m3e-button#cfg-cancel.sb-button",
+          "w": 119,
+          "h": 40,
+          "name": "Cancelesc"
+        },
+        {
+          "el": "m3e-button#cfg-save.sb-button.sb-button-primary",
+          "w": 142,
+          "h": 40,
+          "name": "Save & Apply"
+        }
+      ]
+    },
+    "frameAxe": [
+      {
+        "id": "landmark-one-main",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["html"]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 67,
+        "sample": ["h1", ".sb-active,.wrapper", "m3e-tab:nth-child(2),.wrapper"]
+      }
+    ]
+  },
+  "page-411-dark": {
+    "theme": {
+      "variant": "neutral",
+      "motion": "standard",
+      "scheme": "auto",
+      "count": 1
+    },
+    "a11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 91,
+          "h": 40,
+          "name": "Space"
+        },
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 101,
+          "h": 40,
+          "name": "CHANGELOG"
+        },
+        {
+          "el": "textarea.sb-input.sb-page-name-editor",
+          "w": 391,
+          "h": 38,
+          "name": "Page name"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 155,
+          "h": 21,
+          "name": "Space Manager"
+        }
+      ]
+    },
+    "axe": [
+      {
+        "id": "page-has-heading-one",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["html"]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["m3e-toolbar"]
+      }
+    ]
+  },
+  "picker-411-dark": {
+    "theme": {
+      "variant": "neutral",
+      "motion": "standard",
+      "scheme": "auto",
+      "count": 1
+    },
+    "a11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 91,
+          "h": 40,
+          "name": "Space"
+        },
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 126,
+          "h": 40,
+          "name": "Architecture"
+        },
+        {
+          "el": "textarea.sb-input.sb-page-name-editor",
+          "w": 391,
+          "h": 38,
+          "name": "Page name"
+        },
+        {
+          "el": "m3e-assist-chip",
+          "w": 137,
+          "h": 32,
+          "name": "#development"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "#Components"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 99,
+          "h": 21,
+          "name": "Client"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 99,
+          "h": 21,
+          "name": "editor"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "Space Lua"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 88,
+          "h": 21,
+          "name": "plugs"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 122,
+          "h": 21,
+          "name": "syscalls"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 257,
+          "h": 46,
+          "name": "datastore"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 189,
+          "h": 21,
+          "name": "Service Worker"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 55,
+          "h": 21,
+          "name": "Sync"
+        },
+        {
+          "el": "input.sb-nav-input",
+          "w": 177,
+          "h": 24,
+          "name": "Page"
+        },
+        {
+          "el": "m3e-icon-button.sb-dock-button",
+          "w": 32,
+          "h": 40,
+          "name": "Shown as: Modal only. Change p"
+        },
+        {
+          "el": "m3e-icon-button.sb-nav-close",
+          "w": 40,
+          "h": 40,
+          "name": "Close"
+        },
+        {
+          "el": "button.sb-segment.sb-segment-iconed",
+          "w": 71,
+          "h": 22,
+          "name": "Pages"
+        },
+        {
+          "el": "button.sb-segment.sb-segment-iconed",
+          "w": 64,
+          "h": 22,
+          "name": "Meta"
+        },
+        {
+          "el": "button.sb-segment.sb-segment-iconed",
+          "w": 100,
+          "h": 22,
+          "name": "Documents"
+        },
+        {
+          "el": "button.sb-segment.sb-segment-iconed",
+          "w": 57,
+          "h": 22,
+          "name": "All"
+        }
+      ]
+    },
+    "axe": [
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["m3e-toolbar"]
+      }
+    ]
+  },
+  "palette-411-dark": {
+    "theme": {
+      "variant": "neutral",
+      "motion": "standard",
+      "scheme": "auto",
+      "count": 1
+    },
+    "a11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 91,
+          "h": 40,
+          "name": "Space"
+        },
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 126,
+          "h": 40,
+          "name": "Architecture"
+        },
+        {
+          "el": "textarea.sb-input.sb-page-name-editor",
+          "w": 391,
+          "h": 38,
+          "name": "Page name"
+        },
+        {
+          "el": "m3e-assist-chip",
+          "w": 137,
+          "h": 32,
+          "name": "#development"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "#Components"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 77,
+          "h": 21,
+          "name": "Client"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 77,
+          "h": 21,
+          "name": "editor"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 110,
+          "h": 21,
+          "name": "Space Lua"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 66,
+          "h": 21,
+          "name": "plugs"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 99,
+          "h": 21,
+          "name": "syscalls"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 110,
+          "h": 21,
+          "name": "datastore"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 166,
+          "h": 21,
+          "name": "Service Worker"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 55,
+          "h": 21,
+          "name": "Sync"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 77,
+          "h": 21,
+          "name": "Server"
+        },
+        {
+          "el": "input.sb-nav-input",
+          "w": 224,
+          "h": 24,
+          "name": "Command"
+        },
+        {
+          "el": "m3e-icon-button.sb-nav-close",
+          "w": 40,
+          "h": 40,
+          "name": "Close"
+        }
+      ]
+    },
+    "axe": [
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["m3e-toolbar"]
+      }
+    ]
+  },
+  "sidebar-411-dark": {
+    "theme": {
+      "variant": "neutral",
+      "motion": "standard",
+      "scheme": "auto",
+      "count": 1
+    },
+    "a11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 91,
+          "h": 40,
+          "name": "Space"
+        },
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 126,
+          "h": 40,
+          "name": "Architecture"
+        },
+        {
+          "el": "textarea.sb-input.sb-page-name-editor",
+          "w": 391,
+          "h": 38,
+          "name": "Page name"
+        },
+        {
+          "el": "input.sb-nav-input",
+          "w": 195,
+          "h": 24,
+          "name": "Page or document"
+        },
+        {
+          "el": "m3e-icon-button.sb-dock-button",
+          "w": 32,
+          "h": 40,
+          "name": "Shown as: Left sidebar. Change"
+        },
+        {
+          "el": "m3e-icon-button.sb-nav-close",
+          "w": 40,
+          "h": 40,
+          "name": "Close"
+        },
+        {
+          "el": "button.sb-segment.sb-segment-iconed",
+          "w": 57,
+          "h": 22,
+          "name": "All"
+        },
+        {
+          "el": "button.sb-segment.sb-segment-iconed",
+          "w": 71,
+          "h": 22,
+          "name": "Pages"
+        },
+        {
+          "el": "button.sb-segment.sb-segment-iconed",
+          "w": 100,
+          "h": 22,
+          "name": "Documents"
+        },
+        {
+          "el": "button.sb-segment.sb-segment-iconed",
+          "w": 64,
+          "h": 22,
+          "name": "Meta"
+        },
+        {
+          "el": "button.sb-row-action",
+          "w": 22,
+          "h": 22,
+          "name": "New page here"
+        },
+        {
+          "el": "button.sb-row-action",
+          "w": 22,
+          "h": 22,
+          "name": "Rename"
+        },
+        {
+          "el": "button.sb-row-action",
+          "w": 22,
+          "h": 22,
+          "name": "Delete"
+        },
+        {
+          "el": "m3e-assist-chip",
+          "w": 137,
+          "h": 32,
+          "name": "#development"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "#Components"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 77,
+          "h": 21,
+          "name": "Client"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 77,
+          "h": 21,
+          "name": "editor"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 110,
+          "h": 21,
+          "name": "Space Lua"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 66,
+          "h": 21,
+          "name": "plugs"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 99,
+          "h": 21,
+          "name": "syscalls"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 110,
+          "h": 21,
+          "name": "datastore"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 166,
+          "h": 21,
+          "name": "Service Worker"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 55,
+          "h": 21,
+          "name": "Sync"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 77,
+          "h": 21,
+          "name": "Server"
+        }
+      ]
+    },
+    "axe": [
+      {
+        "id": "page-has-heading-one",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["html"]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["m3e-toolbar"]
+      }
+    ]
+  },
+  "kebab-411-dark": {
+    "theme": {
+      "variant": "neutral",
+      "motion": "standard",
+      "scheme": "auto",
+      "count": 1
+    },
+    "a11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 91,
+          "h": 40,
+          "name": "Space"
+        },
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 126,
+          "h": 40,
+          "name": "Architecture"
+        },
+        {
+          "el": "textarea.sb-input.sb-page-name-editor",
+          "w": 391,
+          "h": 38,
+          "name": "Page name"
+        },
+        {
+          "el": "m3e-menu-item",
+          "w": 214,
+          "h": 44,
+          "name": "Push not configured"
+        },
+        {
+          "el": "m3e-menu-item",
+          "w": 214,
+          "h": 44,
+          "name": "Open Config"
+        },
+        {
+          "el": "m3e-menu-item",
+          "w": 214,
+          "h": 44,
+          "name": "What's new"
+        },
+        {
+          "el": "m3e-menu-item",
+          "w": 214,
+          "h": 44,
+          "name": "Community"
+        },
+        {
+          "el": "m3e-menu-item",
+          "w": 214,
+          "h": 44,
+          "name": "Github"
+        },
+        {
+          "el": "m3e-menu-item",
+          "w": 214,
+          "h": 44,
+          "name": "Funding"
+        },
+        {
+          "el": "m3e-menu-item",
+          "w": 214,
+          "h": 44,
+          "name": "Search"
+        },
+        {
+          "el": "m3e-menu-item",
+          "w": 214,
+          "h": 44,
+          "name": "Run command (⌘/)"
+        },
+        {
+          "el": "m3e-assist-chip",
+          "w": 137,
+          "h": 32,
+          "name": "#development"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "#Components"
+        },
+        {
+          "el": "button",
+          "w": 31,
+          "h": 45,
+          "name": "Reload"
+        },
+        {
+          "el": "button",
+          "w": 31,
+          "h": 45,
+          "name": "Copy"
+        },
+        {
+          "el": "button",
+          "w": 31,
+          "h": 45,
+          "name": "Bake"
+        },
+        {
+          "el": "button",
+          "w": 31,
+          "h": 45,
+          "name": "Edit"
+        }
+      ]
+    },
+    "axe": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 7,
+        "sample": [
+          "g[transform=\"translate(342.53125, 481)\"] > .label[transform=\"translate(-39.671875, -12)\"] > foreignobject[width=\"79.34375\"] > .labelBkg > .edgeLabel > p",
+          "g[transform=\"translate(224.40625, 70)\"] > .label[transform=\"translate(-39.671875, -12)\"] > foreignobject[width=\"79.34375\"] > .labelBkg > .edgeLabel > p",
+          "g[transform=\"translate(224.40625, 226)\"] > .label[transform=\"translate(-39.671875, -12)\"] > foreignobject[width=\"79.34375\"] > .labelBkg > .edgeLabel > p"
+        ]
+      },
+      {
+        "id": "page-has-heading-one",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["html"]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 9,
+        "sample": [
+          "m3e-menu-item[data-key=\"push\"],.content",
+          "m3e-menu-item[data-key=\"open-config\"],.content",
+          "m3e-menu-item:nth-child(3),.content"
+        ]
+      }
+    ]
+  },
+  "dialog-411-dark": {
+    "theme": {
+      "variant": "neutral",
+      "motion": "standard",
+      "scheme": "auto",
+      "count": 1
+    },
+    "a11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "m3e-button",
+          "w": 91,
+          "h": 40,
+          "name": "Cancel"
+        },
+        {
+          "el": "m3e-button",
+          "w": 57,
+          "h": 40,
+          "name": "Ok"
+        },
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 91,
+          "h": 40,
+          "name": "Space"
+        },
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 126,
+          "h": 40,
+          "name": "Architecture"
+        },
+        {
+          "el": "textarea.sb-input.sb-page-name-editor",
+          "w": 391,
+          "h": 38,
+          "name": "Page name"
+        },
+        {
+          "el": "m3e-assist-chip",
+          "w": 137,
+          "h": 32,
+          "name": "#development"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "#Components"
+        },
+        {
+          "el": "button",
+          "w": 31,
+          "h": 45,
+          "name": "Reload"
+        },
+        {
+          "el": "button",
+          "w": 31,
+          "h": 45,
+          "name": "Copy"
+        },
+        {
+          "el": "button",
+          "w": 31,
+          "h": 45,
+          "name": "Bake"
+        },
+        {
+          "el": "button",
+          "w": 31,
+          "h": 45,
+          "name": "Edit"
+        }
+      ]
+    },
+    "axe": [
+      {
+        "id": "aria-dialog-name",
+        "impact": "serious",
+        "nodes": 1,
+        "sample": ["m3e-dialog,dialog"]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 7,
+        "sample": [
+          "g[transform=\"translate(342.53125, 481)\"] > .label[transform=\"translate(-39.671875, -12)\"] > foreignobject[width=\"79.34375\"] > .labelBkg > .edgeLabel > p",
+          "g[transform=\"translate(224.40625, 70)\"] > .label[transform=\"translate(-39.671875, -12)\"] > foreignobject[width=\"79.34375\"] > .labelBkg > .edgeLabel > p",
+          "g[transform=\"translate(224.40625, 226)\"] > .label[transform=\"translate(-39.671875, -12)\"] > foreignobject[width=\"79.34375\"] > .labelBkg > .edgeLabel > p"
+        ]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["m3e-toolbar"]
+      }
+    ]
+  },
+  "settings-411-dark": {
+    "theme": {
+      "variant": "neutral",
+      "motion": "standard",
+      "scheme": "auto",
+      "count": 1
+    },
+    "a11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 91,
+          "h": 40,
+          "name": "Space"
+        },
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 126,
+          "h": 40,
+          "name": "Architecture"
+        },
+        {
+          "el": "textarea.sb-input.sb-page-name-editor",
+          "w": 391,
+          "h": 38,
+          "name": "Page name"
+        },
+        {
+          "el": "m3e-assist-chip",
+          "w": 137,
+          "h": 32,
+          "name": "#development"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "#Components"
+        },
+        {
+          "el": "button",
+          "w": 31,
+          "h": 45,
+          "name": "Reload"
+        },
+        {
+          "el": "button",
+          "w": 31,
+          "h": 45,
+          "name": "Copy"
+        },
+        {
+          "el": "button",
+          "w": 31,
+          "h": 45,
+          "name": "Bake"
+        },
+        {
+          "el": "button",
+          "w": 31,
+          "h": 45,
+          "name": "Edit"
+        }
+      ]
+    },
+    "axe": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 7,
+        "sample": [
+          "g[transform=\"translate(342.53125, 481)\"] > .label[transform=\"translate(-39.671875, -12)\"] > foreignobject[width=\"79.34375\"] > .labelBkg > .edgeLabel > p",
+          "g[transform=\"translate(224.40625, 70)\"] > .label[transform=\"translate(-39.671875, -12)\"] > foreignobject[width=\"79.34375\"] > .labelBkg > .edgeLabel > p",
+          "g[transform=\"translate(224.40625, 226)\"] > .label[transform=\"translate(-39.671875, -12)\"] > foreignobject[width=\"79.34375\"] > .labelBkg > .edgeLabel > p"
+        ]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["m3e-toolbar"]
+      }
+    ],
+    "frameA11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "m3e-icon-button#cfg-close",
+          "w": 40,
+          "h": 40,
+          "name": "Close"
+        },
+        {
+          "el": "input",
+          "w": 103,
+          "h": 24,
+          "name": "Filter configuration options.."
+        },
+        {
+          "el": "m3e-button#cfg-cancel.sb-button",
+          "w": 119,
+          "h": 40,
+          "name": "Cancelesc"
+        },
+        {
+          "el": "m3e-button#cfg-save.sb-button.sb-button-primary",
+          "w": 142,
+          "h": 40,
+          "name": "Save & Apply"
+        }
+      ]
+    },
+    "frameAxe": [
+      {
+        "id": "landmark-one-main",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["html"]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 67,
+        "sample": ["h1", ".sb-active,.wrapper", "m3e-tab:nth-child(2),.wrapper"]
+      }
+    ]
+  },
+  "page-1280-light": {
+    "theme": {
+      "variant": "neutral",
+      "motion": "standard",
+      "scheme": "auto",
+      "count": 1
+    },
+    "a11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 91,
+          "h": 40,
+          "name": "Space"
+        },
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 101,
+          "h": 40,
+          "name": "CHANGELOG"
+        },
+        {
+          "el": "textarea.sb-input.sb-page-name-editor",
+          "w": 985,
+          "h": 38,
+          "name": "Page name"
+        },
+        {
+          "el": "input.sb-nav-input",
+          "w": 171,
+          "h": 24,
+          "name": "Filter pages..."
+        },
+        {
+          "el": "m3e-icon-button.sb-dock-button",
+          "w": 32,
+          "h": 40,
+          "name": "Shown as: Left sidebar. Change"
+        },
+        {
+          "el": "m3e-icon-button.sb-nav-close",
+          "w": 40,
+          "h": 40,
+          "name": "Close"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 155,
+          "h": 21,
+          "name": "Space Manager"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 166,
+          "h": 21,
+          "name": "Single Sign-On"
+        }
+      ]
+    },
+    "axe": [
+      {
+        "id": "page-has-heading-one",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["html"]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["m3e-toolbar"]
+      }
+    ]
+  },
+  "picker-1280-light": {
+    "theme": {
+      "variant": "neutral",
+      "motion": "standard",
+      "scheme": "auto",
+      "count": 1
+    },
+    "a11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 91,
+          "h": 40,
+          "name": "Space"
+        },
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 126,
+          "h": 40,
+          "name": "Architecture"
+        },
+        {
+          "el": "textarea.sb-input.sb-page-name-editor",
+          "w": 985,
+          "h": 38,
+          "name": "Page name"
+        },
+        {
+          "el": "input.sb-nav-input",
+          "w": 171,
+          "h": 24,
+          "name": "Filter pages..."
+        },
+        {
+          "el": "m3e-icon-button.sb-dock-button",
+          "w": 32,
+          "h": 40,
+          "name": "Shown as: Left sidebar. Change"
+        },
+        {
+          "el": "m3e-icon-button.sb-nav-close",
+          "w": 40,
+          "h": 40,
+          "name": "Close"
+        },
+        {
+          "el": "m3e-assist-chip",
+          "w": 137,
+          "h": 32,
+          "name": "#development"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "#Components"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 99,
+          "h": 21,
+          "name": "Client"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 737,
+          "h": 46,
+          "name": "editor"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "Space Lua"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 88,
+          "h": 21,
+          "name": "plugs"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 122,
+          "h": 21,
+          "name": "syscalls"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "datastore"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 189,
+          "h": 21,
+          "name": "Service Worker"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 55,
+          "h": 21,
+          "name": "Sync"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 99,
+          "h": 21,
+          "name": "Server"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 737,
+          "h": 46,
+          "name": "HTTP API"
+        },
+        {
+          "el": "a.wiki-link",
+          "w": 99,
+          "h": 21,
+          "name": "Client"
+        },
+        {
+          "el": "input.sb-nav-input",
+          "w": 482,
+          "h": 24,
+          "name": "Page"
+        },
+        {
+          "el": "m3e-icon-button.sb-dock-button",
+          "w": 32,
+          "h": 40,
+          "name": "Shown as: Modal only. Change p"
+        },
+        {
+          "el": "m3e-icon-button.sb-nav-close",
+          "w": 40,
+          "h": 40,
+          "name": "Close"
+        },
+        {
+          "el": "button.sb-segment.sb-segment-iconed",
+          "w": 71,
+          "h": 22,
+          "name": "Pages"
+        },
+        {
+          "el": "button.sb-segment.sb-segment-iconed",
+          "w": 64,
+          "h": 22,
+          "name": "Meta"
+        },
+        {
+          "el": "button.sb-segment.sb-segment-iconed",
+          "w": 100,
+          "h": 22,
+          "name": "Documents"
+        },
+        {
+          "el": "button.sb-segment.sb-segment-iconed",
+          "w": 57,
+          "h": 22,
+          "name": "All"
+        }
+      ]
+    },
+    "axe": [
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["m3e-toolbar"]
+      }
+    ]
+  },
+  "palette-1280-light": {
+    "theme": {
+      "variant": "neutral",
+      "motion": "standard",
+      "scheme": "auto",
+      "count": 1
+    },
+    "a11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 91,
+          "h": 40,
+          "name": "Space"
+        },
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 126,
+          "h": 40,
+          "name": "Architecture"
+        },
+        {
+          "el": "textarea.sb-input.sb-page-name-editor",
+          "w": 985,
+          "h": 38,
+          "name": "Page name"
+        },
+        {
+          "el": "input.sb-nav-input",
+          "w": 171,
+          "h": 24,
+          "name": "Filter pages..."
+        },
+        {
+          "el": "m3e-icon-button.sb-dock-button",
+          "w": 32,
+          "h": 40,
+          "name": "Shown as: Left sidebar. Change"
+        },
+        {
+          "el": "m3e-icon-button.sb-nav-close",
+          "w": 40,
+          "h": 40,
+          "name": "Close"
+        },
+        {
+          "el": "m3e-assist-chip",
+          "w": 137,
+          "h": 32,
+          "name": "#development"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "#Components"
+        },
+        {
+          "el": "input.sb-nav-input",
+          "w": 529,
+          "h": 24,
+          "name": "Command"
+        },
+        {
+          "el": "m3e-icon-button.sb-nav-close",
+          "w": 40,
+          "h": 40,
+          "name": "Close"
+        }
+      ]
+    },
+    "axe": [
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["m3e-toolbar"]
+      }
+    ]
+  },
+  "sidebar-1280-light": {
+    "theme": {
+      "variant": "neutral",
+      "motion": "standard",
+      "scheme": "auto",
+      "count": 1
+    },
+    "a11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 91,
+          "h": 40,
+          "name": "Space"
+        },
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 126,
+          "h": 40,
+          "name": "Architecture"
+        },
+        {
+          "el": "textarea.sb-input.sb-page-name-editor",
+          "w": 985,
+          "h": 38,
+          "name": "Page name"
+        },
+        {
+          "el": "input.sb-nav-input",
+          "w": 171,
+          "h": 24,
+          "name": "Page or document"
+        },
+        {
+          "el": "m3e-icon-button.sb-dock-button",
+          "w": 32,
+          "h": 40,
+          "name": "Shown as: Left sidebar. Change"
+        },
+        {
+          "el": "m3e-icon-button.sb-nav-close",
+          "w": 40,
+          "h": 40,
+          "name": "Close"
+        },
+        {
+          "el": "button.sb-segment.sb-segment-iconed",
+          "w": 30,
+          "h": 20,
+          "name": "All"
+        },
+        {
+          "el": "button.sb-segment.sb-segment-iconed",
+          "w": 30,
+          "h": 20,
+          "name": "Pages"
+        },
+        {
+          "el": "button.sb-segment.sb-segment-iconed",
+          "w": 30,
+          "h": 20,
+          "name": "Documents"
+        },
+        {
+          "el": "button.sb-segment.sb-segment-iconed",
+          "w": 30,
+          "h": 20,
+          "name": "Meta"
+        },
+        {
+          "el": "button.sb-row-action",
+          "w": 22,
+          "h": 22,
+          "name": "New page here"
+        },
+        {
+          "el": "button.sb-row-action",
+          "w": 22,
+          "h": 22,
+          "name": "Rename"
+        },
+        {
+          "el": "button.sb-row-action",
+          "w": 22,
+          "h": 22,
+          "name": "Delete"
+        },
+        {
+          "el": "m3e-assist-chip",
+          "w": 137,
+          "h": 32,
+          "name": "#development"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "#Components"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 99,
+          "h": 21,
+          "name": "Client"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 737,
+          "h": 46,
+          "name": "editor"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "Space Lua"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 88,
+          "h": 21,
+          "name": "plugs"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 122,
+          "h": 21,
+          "name": "syscalls"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "datastore"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 189,
+          "h": 21,
+          "name": "Service Worker"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 55,
+          "h": 21,
+          "name": "Sync"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 99,
+          "h": 21,
+          "name": "Server"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 737,
+          "h": 46,
+          "name": "HTTP API"
+        },
+        {
+          "el": "a.wiki-link",
+          "w": 99,
+          "h": 21,
+          "name": "Client"
+        }
+      ]
+    },
+    "axe": [
+      {
+        "id": "page-has-heading-one",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["html"]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["m3e-toolbar"]
+      }
+    ]
+  },
+  "kebab-1280-light": {
+    "theme": {
+      "variant": "neutral",
+      "motion": "standard",
+      "scheme": "auto",
+      "count": 1
+    },
+    "a11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 91,
+          "h": 40,
+          "name": "Space"
+        },
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 126,
+          "h": 40,
+          "name": "Architecture"
+        },
+        {
+          "el": "textarea.sb-input.sb-page-name-editor",
+          "w": 985,
+          "h": 38,
+          "name": "Page name"
+        },
+        {
+          "el": "m3e-menu-item",
+          "w": 214,
+          "h": 44,
+          "name": "Push not configured"
+        },
+        {
+          "el": "m3e-menu-item",
+          "w": 214,
+          "h": 44,
+          "name": "Open Config"
+        },
+        {
+          "el": "input.sb-nav-input",
+          "w": 171,
+          "h": 24,
+          "name": "Filter pages..."
+        },
+        {
+          "el": "m3e-icon-button.sb-dock-button",
+          "w": 32,
+          "h": 40,
+          "name": "Shown as: Left sidebar. Change"
+        },
+        {
+          "el": "m3e-icon-button.sb-nav-close",
+          "w": 40,
+          "h": 40,
+          "name": "Close"
+        },
+        {
+          "el": "m3e-assist-chip",
+          "w": 137,
+          "h": 32,
+          "name": "#development"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "#Components"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 99,
+          "h": 21,
+          "name": "Client"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 737,
+          "h": 46,
+          "name": "editor"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "Space Lua"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 88,
+          "h": 21,
+          "name": "plugs"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 122,
+          "h": 21,
+          "name": "syscalls"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "datastore"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 189,
+          "h": 21,
+          "name": "Service Worker"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 55,
+          "h": 21,
+          "name": "Sync"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 99,
+          "h": 21,
+          "name": "Server"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 737,
+          "h": 46,
+          "name": "HTTP API"
+        },
+        {
+          "el": "a.wiki-link",
+          "w": 99,
+          "h": 21,
+          "name": "Client"
+        }
+      ]
+    },
+    "axe": [
+      {
+        "id": "page-has-heading-one",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["html"]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 3,
+        "sample": [
+          "m3e-menu-item[data-key=\"push\"],.content",
+          "m3e-menu-item[data-key=\"open-config\"],.content",
+          "m3e-toolbar"
+        ]
+      }
+    ]
+  },
+  "dialog-1280-light": {
+    "theme": {
+      "variant": "neutral",
+      "motion": "standard",
+      "scheme": "auto",
+      "count": 1
+    },
+    "a11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "m3e-button",
+          "w": 91,
+          "h": 40,
+          "name": "Cancel"
+        },
+        {
+          "el": "m3e-button",
+          "w": 57,
+          "h": 40,
+          "name": "Ok"
+        },
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 91,
+          "h": 40,
+          "name": "Space"
+        },
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 126,
+          "h": 40,
+          "name": "Architecture"
+        },
+        {
+          "el": "textarea.sb-input.sb-page-name-editor",
+          "w": 985,
+          "h": 38,
+          "name": "Page name"
+        },
+        {
+          "el": "input.sb-nav-input",
+          "w": 171,
+          "h": 24,
+          "name": "Filter pages..."
+        },
+        {
+          "el": "m3e-icon-button.sb-dock-button",
+          "w": 32,
+          "h": 40,
+          "name": "Shown as: Left sidebar. Change"
+        },
+        {
+          "el": "m3e-icon-button.sb-nav-close",
+          "w": 40,
+          "h": 40,
+          "name": "Close"
+        },
+        {
+          "el": "m3e-assist-chip",
+          "w": 137,
+          "h": 32,
+          "name": "#development"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "#Components"
+        }
+      ]
+    },
+    "axe": [
+      {
+        "id": "aria-dialog-name",
+        "impact": "serious",
+        "nodes": 1,
+        "sample": ["m3e-dialog,dialog"]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["m3e-toolbar"]
+      }
+    ]
+  },
+  "settings-1280-light": {
+    "theme": {
+      "variant": "neutral",
+      "motion": "standard",
+      "scheme": "auto",
+      "count": 1
+    },
+    "a11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 91,
+          "h": 40,
+          "name": "Space"
+        },
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 126,
+          "h": 40,
+          "name": "Architecture"
+        },
+        {
+          "el": "textarea.sb-input.sb-page-name-editor",
+          "w": 985,
+          "h": 38,
+          "name": "Page name"
+        },
+        {
+          "el": "input.sb-nav-input",
+          "w": 171,
+          "h": 24,
+          "name": "Filter pages..."
+        },
+        {
+          "el": "m3e-icon-button.sb-dock-button",
+          "w": 32,
+          "h": 40,
+          "name": "Shown as: Left sidebar. Change"
+        },
+        {
+          "el": "m3e-icon-button.sb-nav-close",
+          "w": 40,
+          "h": 40,
+          "name": "Close"
+        },
+        {
+          "el": "m3e-assist-chip",
+          "w": 137,
+          "h": 32,
+          "name": "#development"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "#Components"
+        }
+      ]
+    },
+    "axe": [
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["m3e-toolbar"]
+      }
+    ],
+    "frameA11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "m3e-icon-button#cfg-close",
+          "w": 40,
+          "h": 40,
+          "name": "Close"
+        },
+        {
+          "el": "input",
+          "w": 952,
+          "h": 24,
+          "name": "Filter configuration options.."
+        },
+        {
+          "el": "select.sb-select",
+          "w": 162,
+          "h": 36,
+          "name": "Link write format"
+        },
+        {
+          "el": "button.cfg-field-reset",
+          "w": 70,
+          "h": 21,
+          "name": "Reset"
+        },
+        {
+          "el": "m3e-checkbox.m3e-checkbox",
+          "w": 40,
+          "h": 40,
+          "name": "Short wiki links"
+        },
+        {
+          "el": "a#cfg-edit-config",
+          "w": 296,
+          "h": 20,
+          "name": "Changes will be reflected in C"
+        },
+        {
+          "el": "m3e-button#cfg-cancel.sb-button",
+          "w": 119,
+          "h": 40,
+          "name": "Cancelesc"
+        },
+        {
+          "el": "m3e-button#cfg-save.sb-button.sb-button-primary",
+          "w": 142,
+          "h": 40,
+          "name": "Save & Apply"
+        }
+      ]
+    },
+    "frameAxe": [
+      {
+        "id": "landmark-one-main",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["html"]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 67,
+        "sample": ["h1", ".sb-active,.wrapper", "m3e-tab:nth-child(2),.wrapper"]
+      }
+    ]
+  },
+  "page-1280-dark": {
+    "theme": {
+      "variant": "neutral",
+      "motion": "standard",
+      "scheme": "auto",
+      "count": 1
+    },
+    "a11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 91,
+          "h": 40,
+          "name": "Space"
+        },
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 101,
+          "h": 40,
+          "name": "CHANGELOG"
+        },
+        {
+          "el": "textarea.sb-input.sb-page-name-editor",
+          "w": 985,
+          "h": 38,
+          "name": "Page name"
+        },
+        {
+          "el": "input.sb-nav-input",
+          "w": 171,
+          "h": 24,
+          "name": "Filter pages..."
+        },
+        {
+          "el": "m3e-icon-button.sb-dock-button",
+          "w": 32,
+          "h": 40,
+          "name": "Shown as: Left sidebar. Change"
+        },
+        {
+          "el": "m3e-icon-button.sb-nav-close",
+          "w": 40,
+          "h": 40,
+          "name": "Close"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 155,
+          "h": 21,
+          "name": "Space Manager"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 166,
+          "h": 21,
+          "name": "Single Sign-On"
+        }
+      ]
+    },
+    "axe": [
+      {
+        "id": "page-has-heading-one",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["html"]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["m3e-toolbar"]
+      }
+    ]
+  },
+  "picker-1280-dark": {
+    "theme": {
+      "variant": "neutral",
+      "motion": "standard",
+      "scheme": "auto",
+      "count": 1
+    },
+    "a11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 91,
+          "h": 40,
+          "name": "Space"
+        },
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 126,
+          "h": 40,
+          "name": "Architecture"
+        },
+        {
+          "el": "textarea.sb-input.sb-page-name-editor",
+          "w": 985,
+          "h": 38,
+          "name": "Page name"
+        },
+        {
+          "el": "input.sb-nav-input",
+          "w": 171,
+          "h": 24,
+          "name": "Filter pages..."
+        },
+        {
+          "el": "m3e-icon-button.sb-dock-button",
+          "w": 32,
+          "h": 40,
+          "name": "Shown as: Left sidebar. Change"
+        },
+        {
+          "el": "m3e-icon-button.sb-nav-close",
+          "w": 40,
+          "h": 40,
+          "name": "Close"
+        },
+        {
+          "el": "m3e-assist-chip",
+          "w": 137,
+          "h": 32,
+          "name": "#development"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "#Components"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 99,
+          "h": 21,
+          "name": "Client"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 737,
+          "h": 46,
+          "name": "editor"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "Space Lua"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 88,
+          "h": 21,
+          "name": "plugs"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 122,
+          "h": 21,
+          "name": "syscalls"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "datastore"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 189,
+          "h": 21,
+          "name": "Service Worker"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 55,
+          "h": 21,
+          "name": "Sync"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 99,
+          "h": 21,
+          "name": "Server"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 737,
+          "h": 46,
+          "name": "HTTP API"
+        },
+        {
+          "el": "a.wiki-link",
+          "w": 99,
+          "h": 21,
+          "name": "Client"
+        },
+        {
+          "el": "input.sb-nav-input",
+          "w": 482,
+          "h": 24,
+          "name": "Page"
+        },
+        {
+          "el": "m3e-icon-button.sb-dock-button",
+          "w": 32,
+          "h": 40,
+          "name": "Shown as: Modal only. Change p"
+        },
+        {
+          "el": "m3e-icon-button.sb-nav-close",
+          "w": 40,
+          "h": 40,
+          "name": "Close"
+        },
+        {
+          "el": "button.sb-segment.sb-segment-iconed",
+          "w": 71,
+          "h": 22,
+          "name": "Pages"
+        },
+        {
+          "el": "button.sb-segment.sb-segment-iconed",
+          "w": 64,
+          "h": 22,
+          "name": "Meta"
+        },
+        {
+          "el": "button.sb-segment.sb-segment-iconed",
+          "w": 100,
+          "h": 22,
+          "name": "Documents"
+        },
+        {
+          "el": "button.sb-segment.sb-segment-iconed",
+          "w": 57,
+          "h": 22,
+          "name": "All"
+        }
+      ]
+    },
+    "axe": [
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["m3e-toolbar"]
+      }
+    ]
+  },
+  "palette-1280-dark": {
+    "theme": {
+      "variant": "neutral",
+      "motion": "standard",
+      "scheme": "auto",
+      "count": 1
+    },
+    "a11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 91,
+          "h": 40,
+          "name": "Space"
+        },
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 126,
+          "h": 40,
+          "name": "Architecture"
+        },
+        {
+          "el": "textarea.sb-input.sb-page-name-editor",
+          "w": 985,
+          "h": 38,
+          "name": "Page name"
+        },
+        {
+          "el": "input.sb-nav-input",
+          "w": 171,
+          "h": 24,
+          "name": "Filter pages..."
+        },
+        {
+          "el": "m3e-icon-button.sb-dock-button",
+          "w": 32,
+          "h": 40,
+          "name": "Shown as: Left sidebar. Change"
+        },
+        {
+          "el": "m3e-icon-button.sb-nav-close",
+          "w": 40,
+          "h": 40,
+          "name": "Close"
+        },
+        {
+          "el": "m3e-assist-chip",
+          "w": 137,
+          "h": 32,
+          "name": "#development"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "#Components"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 99,
+          "h": 21,
+          "name": "Client"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 737,
+          "h": 46,
+          "name": "editor"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "Space Lua"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 88,
+          "h": 21,
+          "name": "plugs"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 122,
+          "h": 21,
+          "name": "syscalls"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "datastore"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 189,
+          "h": 21,
+          "name": "Service Worker"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 55,
+          "h": 21,
+          "name": "Sync"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 99,
+          "h": 21,
+          "name": "Server"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 737,
+          "h": 46,
+          "name": "HTTP API"
+        },
+        {
+          "el": "a.wiki-link",
+          "w": 99,
+          "h": 21,
+          "name": "Client"
+        },
+        {
+          "el": "input.sb-nav-input",
+          "w": 529,
+          "h": 24,
+          "name": "Command"
+        },
+        {
+          "el": "m3e-icon-button.sb-nav-close",
+          "w": 40,
+          "h": 40,
+          "name": "Close"
+        }
+      ]
+    },
+    "axe": [
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["m3e-toolbar"]
+      }
+    ]
+  },
+  "sidebar-1280-dark": {
+    "theme": {
+      "variant": "neutral",
+      "motion": "standard",
+      "scheme": "auto",
+      "count": 1
+    },
+    "a11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 91,
+          "h": 40,
+          "name": "Space"
+        },
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 126,
+          "h": 40,
+          "name": "Architecture"
+        },
+        {
+          "el": "textarea.sb-input.sb-page-name-editor",
+          "w": 985,
+          "h": 38,
+          "name": "Page name"
+        },
+        {
+          "el": "input.sb-nav-input",
+          "w": 171,
+          "h": 24,
+          "name": "Page or document"
+        },
+        {
+          "el": "m3e-icon-button.sb-dock-button",
+          "w": 32,
+          "h": 40,
+          "name": "Shown as: Left sidebar. Change"
+        },
+        {
+          "el": "m3e-icon-button.sb-nav-close",
+          "w": 40,
+          "h": 40,
+          "name": "Close"
+        },
+        {
+          "el": "button.sb-segment.sb-segment-iconed",
+          "w": 30,
+          "h": 20,
+          "name": "All"
+        },
+        {
+          "el": "button.sb-segment.sb-segment-iconed",
+          "w": 30,
+          "h": 20,
+          "name": "Pages"
+        },
+        {
+          "el": "button.sb-segment.sb-segment-iconed",
+          "w": 30,
+          "h": 20,
+          "name": "Documents"
+        },
+        {
+          "el": "button.sb-segment.sb-segment-iconed",
+          "w": 30,
+          "h": 20,
+          "name": "Meta"
+        },
+        {
+          "el": "button.sb-row-action",
+          "w": 22,
+          "h": 22,
+          "name": "New page here"
+        },
+        {
+          "el": "button.sb-row-action",
+          "w": 22,
+          "h": 22,
+          "name": "Rename"
+        },
+        {
+          "el": "button.sb-row-action",
+          "w": 22,
+          "h": 22,
+          "name": "Delete"
+        },
+        {
+          "el": "m3e-assist-chip",
+          "w": 137,
+          "h": 32,
+          "name": "#development"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "#Components"
+        }
+      ]
+    },
+    "axe": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 4,
+        "sample": [
+          "g[transform=\"translate(224.40625, 70)\"] > .label[transform=\"translate(-39.671875, -12)\"] > foreignobject[width=\"79.34375\"] > .labelBkg > .edgeLabel > p",
+          "g[transform=\"translate(224.40625, 226)\"] > .label[transform=\"translate(-39.671875, -12)\"] > foreignobject[width=\"79.34375\"] > .labelBkg > .edgeLabel > p",
+          "g[transform=\"translate(463.0625, 226)\"] > .label[transform=\"translate(-39.671875, -12)\"] > foreignobject[width=\"79.34375\"] > .labelBkg > .edgeLabel > p"
+        ]
+      },
+      {
+        "id": "page-has-heading-one",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["html"]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["m3e-toolbar"]
+      }
+    ]
+  },
+  "kebab-1280-dark": {
+    "theme": {
+      "variant": "neutral",
+      "motion": "standard",
+      "scheme": "auto",
+      "count": 1
+    },
+    "a11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 91,
+          "h": 40,
+          "name": "Space"
+        },
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 126,
+          "h": 40,
+          "name": "Architecture"
+        },
+        {
+          "el": "textarea.sb-input.sb-page-name-editor",
+          "w": 985,
+          "h": 38,
+          "name": "Page name"
+        },
+        {
+          "el": "m3e-menu-item",
+          "w": 214,
+          "h": 44,
+          "name": "Push not configured"
+        },
+        {
+          "el": "m3e-menu-item",
+          "w": 214,
+          "h": 44,
+          "name": "Open Config"
+        },
+        {
+          "el": "input.sb-nav-input",
+          "w": 171,
+          "h": 24,
+          "name": "Filter pages..."
+        },
+        {
+          "el": "m3e-icon-button.sb-dock-button",
+          "w": 32,
+          "h": 40,
+          "name": "Shown as: Left sidebar. Change"
+        },
+        {
+          "el": "m3e-icon-button.sb-nav-close",
+          "w": 40,
+          "h": 40,
+          "name": "Close"
+        },
+        {
+          "el": "m3e-assist-chip",
+          "w": 137,
+          "h": 32,
+          "name": "#development"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "#Components"
+        }
+      ]
+    },
+    "axe": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 4,
+        "sample": [
+          "g[transform=\"translate(224.40625, 70)\"] > .label[transform=\"translate(-39.671875, -12)\"] > foreignobject[width=\"79.34375\"] > .labelBkg > .edgeLabel > p",
+          "g[transform=\"translate(224.40625, 226)\"] > .label[transform=\"translate(-39.671875, -12)\"] > foreignobject[width=\"79.34375\"] > .labelBkg > .edgeLabel > p",
+          "g[transform=\"translate(463.0625, 226)\"] > .label[transform=\"translate(-39.671875, -12)\"] > foreignobject[width=\"79.34375\"] > .labelBkg > .edgeLabel > p"
+        ]
+      },
+      {
+        "id": "page-has-heading-one",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["html"]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 3,
+        "sample": [
+          "m3e-menu-item[data-key=\"push\"],.content",
+          "m3e-menu-item[data-key=\"open-config\"],.content",
+          "m3e-toolbar"
+        ]
+      }
+    ]
+  },
+  "dialog-1280-dark": {
+    "theme": {
+      "variant": "neutral",
+      "motion": "standard",
+      "scheme": "auto",
+      "count": 1
+    },
+    "a11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "m3e-button",
+          "w": 91,
+          "h": 40,
+          "name": "Cancel"
+        },
+        {
+          "el": "m3e-button",
+          "w": 57,
+          "h": 40,
+          "name": "Ok"
+        },
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 91,
+          "h": 40,
+          "name": "Space"
+        },
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 126,
+          "h": 40,
+          "name": "Architecture"
+        },
+        {
+          "el": "textarea.sb-input.sb-page-name-editor",
+          "w": 985,
+          "h": 38,
+          "name": "Page name"
+        },
+        {
+          "el": "input.sb-nav-input",
+          "w": 171,
+          "h": 24,
+          "name": "Filter pages..."
+        },
+        {
+          "el": "m3e-icon-button.sb-dock-button",
+          "w": 32,
+          "h": 40,
+          "name": "Shown as: Left sidebar. Change"
+        },
+        {
+          "el": "m3e-icon-button.sb-nav-close",
+          "w": 40,
+          "h": 40,
+          "name": "Close"
+        },
+        {
+          "el": "m3e-assist-chip",
+          "w": 137,
+          "h": 32,
+          "name": "#development"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "#Components"
+        }
+      ]
+    },
+    "axe": [
+      {
+        "id": "aria-dialog-name",
+        "impact": "serious",
+        "nodes": 1,
+        "sample": ["m3e-dialog,dialog"]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 4,
+        "sample": [
+          "g[transform=\"translate(224.40625, 70)\"] > .label[transform=\"translate(-39.671875, -12)\"] > foreignobject[width=\"79.34375\"] > .labelBkg > .edgeLabel > p",
+          "g[transform=\"translate(224.40625, 226)\"] > .label[transform=\"translate(-39.671875, -12)\"] > foreignobject[width=\"79.34375\"] > .labelBkg > .edgeLabel > p",
+          "g[transform=\"translate(463.0625, 226)\"] > .label[transform=\"translate(-39.671875, -12)\"] > foreignobject[width=\"79.34375\"] > .labelBkg > .edgeLabel > p"
+        ]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["m3e-toolbar"]
+      }
+    ]
+  },
+  "settings-1280-dark": {
+    "theme": {
+      "variant": "neutral",
+      "motion": "standard",
+      "scheme": "auto",
+      "count": 1
+    },
+    "a11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 91,
+          "h": 40,
+          "name": "Space"
+        },
+        {
+          "el": "m3e-breadcrumb-item",
+          "w": 126,
+          "h": 40,
+          "name": "Architecture"
+        },
+        {
+          "el": "textarea.sb-input.sb-page-name-editor",
+          "w": 985,
+          "h": 38,
+          "name": "Page name"
+        },
+        {
+          "el": "input.sb-nav-input",
+          "w": 171,
+          "h": 24,
+          "name": "Filter pages..."
+        },
+        {
+          "el": "m3e-icon-button.sb-dock-button",
+          "w": 32,
+          "h": 40,
+          "name": "Shown as: Left sidebar. Change"
+        },
+        {
+          "el": "m3e-icon-button.sb-nav-close",
+          "w": 40,
+          "h": 40,
+          "name": "Close"
+        },
+        {
+          "el": "m3e-assist-chip",
+          "w": 137,
+          "h": 32,
+          "name": "#development"
+        },
+        {
+          "el": "a.sb-wiki-link",
+          "w": 133,
+          "h": 21,
+          "name": "#Components"
+        }
+      ]
+    },
+    "axe": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 4,
+        "sample": [
+          "g[transform=\"translate(224.40625, 70)\"] > .label[transform=\"translate(-39.671875, -12)\"] > foreignobject[width=\"79.34375\"] > .labelBkg > .edgeLabel > p",
+          "g[transform=\"translate(224.40625, 226)\"] > .label[transform=\"translate(-39.671875, -12)\"] > foreignobject[width=\"79.34375\"] > .labelBkg > .edgeLabel > p",
+          "g[transform=\"translate(463.0625, 226)\"] > .label[transform=\"translate(-39.671875, -12)\"] > foreignobject[width=\"79.34375\"] > .labelBkg > .edgeLabel > p"
+        ]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["m3e-toolbar"]
+      }
+    ],
+    "frameA11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "m3e-icon-button#cfg-close",
+          "w": 40,
+          "h": 40,
+          "name": "Close"
+        },
+        {
+          "el": "input",
+          "w": 952,
+          "h": 24,
+          "name": "Filter configuration options.."
+        },
+        {
+          "el": "select.sb-select",
+          "w": 162,
+          "h": 36,
+          "name": "Link write format"
+        },
+        {
+          "el": "button.cfg-field-reset",
+          "w": 70,
+          "h": 21,
+          "name": "Reset"
+        },
+        {
+          "el": "m3e-checkbox.m3e-checkbox",
+          "w": 40,
+          "h": 40,
+          "name": "Short wiki links"
+        },
+        {
+          "el": "a#cfg-edit-config",
+          "w": 296,
+          "h": 20,
+          "name": "Changes will be reflected in C"
+        },
+        {
+          "el": "m3e-button#cfg-cancel.sb-button",
+          "w": 119,
+          "h": 40,
+          "name": "Cancelesc"
+        },
+        {
+          "el": "m3e-button#cfg-save.sb-button.sb-button-primary",
+          "w": 142,
+          "h": 40,
+          "name": "Save & Apply"
+        }
+      ]
+    },
+    "frameAxe": [
+      {
+        "id": "landmark-one-main",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["html"]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 67,
+        "sample": ["h1", ".sb-active,.wrapper", "m3e-tab:nth-child(2),.wrapper"]
+      }
+    ]
+  },
+  "setup-411-light": {
+    "theme": {
+      "count": 1,
+      "variant": "neutral"
+    },
+    "a11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "input#setup-username",
+          "w": 331,
+          "h": 24,
+          "name": "Username"
+        },
+        {
+          "el": "input#setup-password",
+          "w": 331,
+          "h": 24,
+          "name": "Password"
+        },
+        {
+          "el": "input#setup-password2",
+          "w": 331,
+          "h": 24,
+          "name": "Repeat password"
+        }
+      ]
+    },
+    "axe": [
+      {
+        "id": "landmark-one-main",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["html"]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 15,
+        "sample": ["h1", ".sb-help-text:nth-child(2)", "p:nth-child(3)"]
+      }
+    ]
+  },
+  "setup-411-dark": {
+    "theme": {
+      "count": 1,
+      "variant": "neutral"
+    },
+    "a11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "input#setup-username",
+          "w": 331,
+          "h": 24,
+          "name": "Username"
+        },
+        {
+          "el": "input#setup-password",
+          "w": 331,
+          "h": 24,
+          "name": "Password"
+        },
+        {
+          "el": "input#setup-password2",
+          "w": 331,
+          "h": 24,
+          "name": "Repeat password"
+        }
+      ]
+    },
+    "axe": [
+      {
+        "id": "landmark-one-main",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["html"]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 15,
+        "sample": ["h1", ".sb-help-text:nth-child(2)", "p:nth-child(3)"]
+      }
+    ]
+  },
+  "setup-1280-light": {
+    "theme": {
+      "count": 1,
+      "variant": "neutral"
+    },
+    "a11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "input#setup-username",
+          "w": 608,
+          "h": 24,
+          "name": "Username"
+        },
+        {
+          "el": "input#setup-password",
+          "w": 608,
+          "h": 24,
+          "name": "Password"
+        },
+        {
+          "el": "input#setup-password2",
+          "w": 608,
+          "h": 24,
+          "name": "Repeat password"
+        }
+      ]
+    },
+    "axe": [
+      {
+        "id": "landmark-one-main",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["html"]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 15,
+        "sample": ["h1", ".sb-help-text:nth-child(2)", "p:nth-child(3)"]
+      }
+    ]
+  },
+  "setup-1280-dark": {
+    "theme": {
+      "count": 1,
+      "variant": "neutral"
+    },
+    "a11y": {
+      "unnamed": [],
+      "small": [
+        {
+          "el": "input#setup-username",
+          "w": 608,
+          "h": 24,
+          "name": "Username"
+        },
+        {
+          "el": "input#setup-password",
+          "w": 608,
+          "h": 24,
+          "name": "Password"
+        },
+        {
+          "el": "input#setup-password2",
+          "w": 608,
+          "h": 24,
+          "name": "Repeat password"
+        }
+      ]
+    },
+    "axe": [
+      {
+        "id": "landmark-one-main",
+        "impact": "moderate",
+        "nodes": 1,
+        "sample": ["html"]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "nodes": 15,
+        "sample": ["h1", ".sb-help-text:nth-child(2)", "p:nth-child(3)"]
+      }
+    ]
+  }
+}

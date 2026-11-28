@@ -1,6 +1,10 @@
 import { Icon } from "@silverbulletmd/silverbullet/ui";
 import { syscall } from "@silverbulletmd/silverbullet/syscall";
 import { Button, Input } from "@silverbulletmd/silverbullet/ui";
+// `Button`/`Input` render `m3e-button`/`m3e-form-field` — see
+// plug-api/ui/button.tsx and input.tsx doc comments.
+import "@m3e/web/button";
+import "@m3e/web/form-field";
 import { useEffect, useMemo, useState } from "preact/hooks";
 import {
   defaultForceSettings,

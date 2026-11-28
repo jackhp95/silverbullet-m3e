@@ -251,6 +251,12 @@ export type BootConfig = {
   spacePrefixes?: string[];
   /** Repository pages (names without .md) the server ships, e.g. "Library/Repository/Std". */
   bundledRepositories?: string[];
+
+  // Web Push config (spec §5.1), populated at build time by
+  // `build/build_client.ts`'s `patchPushConfig()` — see `augmentBootConfig`
+  // in `client/boot.ts`. Empty string means "not configured".
+  vapidPublicKey?: string;
+  pushSidecarUrl?: string;
 };
 
 /**

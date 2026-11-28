@@ -126,14 +126,18 @@
     "js-yaml": "^4.3.2",
     "mime": "4.1.0",
     "preact": "^10.25.0",
+    "preact-feather": "4.2.1",
+    "react-icons": "5.5.0",
     "sass": "^1.105.0",
     "style-mod": "4.1.4",
-    "turndown": "7.2.4"
+    "turndown": "7.2.4",
+    "@m3e/web": "2.12.1"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.14",
     "@playwright/test": "1.58.2",
     "@preact/preset-vite": "^2.10.6",
+    "@tailwindcss/cli": "^4.3.2",
     "@types/d3-force": "^3.0.10",
     "@types/gitignore-parser": "^0.0.3",
     "@types/node": "^26.6.2",
@@ -143,6 +147,7 @@
     "happy-dom": "^20.14.5",
     "lucide-static": "1.76.0",
     "preact-render-to-string": "^6.7.0",
+    "tailwindcss": "^4.3.2",
     "tsx": "^4.23.15",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vite": "^8.3.1",

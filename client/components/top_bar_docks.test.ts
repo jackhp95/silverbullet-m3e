@@ -15,6 +15,8 @@ test("mobile dock controls flank the page title and actions on their matching si
       onDismissNotification: () => {},
       actionButtons: [],
       readOnly: false,
+      // m3e fork: TopBar takes the derived app-bar chrome
+      chrome: { breadcrumbItems: [], bodyText: "", menuItems: [] },
       leftDock: { label: "Space", expanded: false, onClick: () => {} },
       rightDock: { label: "Page history", expanded: true, onClick: () => {} },
     }),

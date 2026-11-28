@@ -14,9 +14,13 @@ textarea,
   font-family: var(--ui-font);
 }
 
-/* Button base (so panels linking components.css get it) */
-.sb-button,
-.sb-button-primary {
+// `.sb-button[-primary]` is shared by plain `<a>` ButtonLinks (styled below)
+// and `<m3e-button>` (which paints its own box via shadow DOM and would
+// double-paint if this box-model applied). `:not(m3e-button)` scopes this
+// block to the `<a>` case; m3e-button gets `--m3e-*-button-*` overrides
+// instead (see modals.scss's `.sb-button-error`).
+.sb-button:not(m3e-button),
+.sb-button-primary:not(m3e-button) {
   --sb-button-color: var(--button-color);
   --sb-button-background-color: var(--button-background-color);
   --sb-button-hover-background-color: var(--button-hover-background-color);
@@ -53,7 +57,24 @@ textarea,
   --sb-button-border-color: var(--ui-surface-border-color);
 }
 
+.sb-button-primary {
+  --m3e-filled-button-container-color: var(--primary-button-background-color);
+  --m3e-filled-button-label-text-color: var(--primary-button-color);
+}
+
 .sb-button-danger {
+  --m3e-filled-button-container-color: var(--danger-color);
+  --m3e-filled-button-label-text-color: var(--danger-contrast-color);
+  --m3e-filled-button-hover-label-text-color: var(--danger-contrast-color);
+  --m3e-filled-button-hover-state-layer-color: var(--danger-contrast-color);
+  --m3e-filled-button-focus-label-text-color: var(--danger-contrast-color);
+  --m3e-filled-button-focus-state-layer-color: var(--danger-contrast-color);
+  --m3e-filled-button-pressed-label-text-color: var(--danger-contrast-color);
+  --m3e-filled-button-pressed-state-layer-color: var(--danger-contrast-color);
+}
+
+// 3.0 ButtonLink (<a>) danger buttons; m3e-button gets the tokens above.
+.sb-button-danger:not(m3e-button) {
   background-color: var(--danger-color);
   color: var(--danger-contrast-color);
   border: 1px solid var(--danger-color);
@@ -139,6 +160,12 @@ textarea,
   height: 16px;
   accent-color: var(--ui-accent-color);
   cursor: pointer;
+}
+
+// Let m3e-checkbox size itself via its own tokens; only lay it out inline
+// with its label.
+.m3e-checkbox {
+  vertical-align: middle;
 }
 
 /* One drawn checkbox everywhere (editor, Server pages, Workbench, find bar):
@@ -265,16 +292,19 @@ textarea,
   border-color: var(--alert-info-border-color);
 }
 
+// m3e-chip paints its own label via shadow DOM; use its per-instance token
+// overrides instead of a box-model.
 .sb-badge {
   flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 8px;
-  font-size: 11px;
-  font-weight: 500;
+  --m3e-chip-container-height: 18px;
+  --m3e-chip-padding-start: 6px;
+  --m3e-chip-padding-end: 6px;
+  --m3e-chip-label-text-font-size: 10px;
+  --m3e-chip-label-text-font-weight: 500;
+  --m3e-chip-label-text-color: var(--badge-color);
+  --m3e-outlined-chip-outline-color: transparent;
   background-color: var(--badge-background-color);
-  color: var(--badge-color);
-  border-radius: var(--ui-radius-pill);
+  border-radius: 4px;
 }
 
 .sb-progress {

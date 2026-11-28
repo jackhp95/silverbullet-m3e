@@ -3,11 +3,23 @@ import { render } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { dashboardUrl } from "../dashboard_navigation.ts";
 import { AuthHeader } from "./components/AuthHeader.tsx";
+// Global custom-element registration for the shared UI kit's m3e-backed
+// components — see client/dashboard/dashboard.tsx's matching comment. This is
+// the separate "central" admin-unlock browser entry point (built from its
+// own esbuild entry alongside auth.tsx, sharing no runtime registration with
+// dashboard.tsx/setup.tsx's bundles), and its own tree (this file directly,
+// plus SignedOut.tsx, LoginForm.tsx incl. its CheckboxField uses, and
+// CentralUnlock.tsx) reaches Button/Input/Checkbox. No `@m3e/web/snackbar`
+// here — `Alert`'s own swap is DEFERRED, see plug-api/ui/alert.tsx's header.
+import "@m3e/web/button";
+import "@m3e/web/form-field";
+import "@m3e/web/checkbox";
 import { CentralUnlock } from "./components/CentralUnlock.tsx";
 import { LoginForm, type LoginValues } from "./components/LoginForm.tsx";
 import { SignedOut } from "./components/SignedOut.tsx";
 import { base64Decode, deriveEncryptionKey } from "./encryption.ts";
 import { useServerName } from "./server_name.ts";
+import { mountStandaloneTheme } from "./theme_root.ts";
 
 const prefix = "/.auth/central";
 async function request(path: string, body?: unknown) {
@@ -249,5 +261,5 @@ render(
       </div>
     </div>
   </>,
-  document.getElementById("root")!,
+  mountStandaloneTheme(document.getElementById("root")!),
 );

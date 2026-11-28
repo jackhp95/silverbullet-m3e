@@ -4,7 +4,11 @@ import { highlightLua } from "./highlight_lua.ts";
 test("splits code into classed segments with the editor's token classes", () => {
   const segments = highlightLua('local x = "hi" -- note');
   expect(segments.map((s) => s.text).join("")).toBe('local x = "hi" -- note');
-  expect(segments).toContainEqual({ text: "local", cls: "sb-keyword" });
+  // m3e fork: client/style.ts carries keyword weight as a Tailwind utility
+  expect(segments).toContainEqual({
+    text: "local",
+    cls: "sb-keyword font-bold",
+  });
   expect(segments).toContainEqual({ text: '"hi"', cls: "sb-string" });
   expect(segments).toContainEqual({ text: "-- note", cls: "sb-comment" });
 });

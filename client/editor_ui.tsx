@@ -60,6 +60,9 @@ import {
   type AppViewState,
   initialViewState,
 } from "./types/ui.ts";
+import { FloatingToolbar } from "./components/floating_toolbar.tsx";
+import "./m3e_chrome/register.ts";
+import { mountThemeRoot, PlugModal, useAppChrome } from "./m3e_chrome/index.ts";
 
 export class MainUI {
   viewState: AppViewState = initialViewState;
@@ -410,6 +413,11 @@ export class MainUI {
       undefined,
     );
 
+    // The whole app-bar/floating-toolbar/theme chrome, derived by
+    // `m3e_chrome`'s `useAppChrome` from this view state + the client edge
+    // (push state, computed accent, body text) it owns.
+    const chrome = useAppChrome(client, viewState);
+
     const navSlots = {
       lhs: useNavigatorSlot("lhs"),
       rhs: useNavigatorSlot("rhs"),
@@ -501,7 +509,7 @@ export class MainUI {
       }
     }, [navSlots.modal, plugModalMode]);
     const modalVisible = plugModalMode !== undefined && !navSlots.modal;
-    const modalInset = plugModalMode;
+    const modalInset = plugModalMode!;
 
     const bhsVisible = viewState.panels.bhs.mode !== undefined;
     const plugBhsMode = viewState.panels.bhs.mode;
@@ -573,6 +581,7 @@ export class MainUI {
           />
         )}
         <TopBar
+          chrome={chrome.appBar}
           pageName={
             !viewState.current ? "" : getNameFromPath(viewState.current.path)
           }
@@ -636,6 +645,7 @@ export class MainUI {
               isStandalone: viewState.isStandalone,
               accountManaged: !!client.bootConfig.accountManaged,
               readOnly: !!client.bootConfig.readOnly,
+              readOnlyToggleShown: chrome.readOnlyToggleShown,
             })
               // Until the profile request settles we do not know who the
               // visitor is, and offering "Log in" to someone who is signed in
@@ -665,6 +675,7 @@ export class MainUI {
                     : iconComponent(button.icon),
                   description,
                   dropdown: button.dropdown,
+                  native: isProfileButton,
                   hasPopup: isProfileButton ? true : undefined,
                   expanded: isProfileButton
                     ? menuTrigger !== undefined
@@ -730,7 +741,8 @@ export class MainUI {
             onClose={() => setMenuTrigger(undefined)}
           />
         )}
-        <div id="sb-main">
+        <FloatingToolbar {...chrome.floatingToolbar} />
+        <main id="sb-main">
           <NavigatorDock slot="lhs" state={navSlots.lhs} client={client} />
           {viewState.panels.lhs.mode !== undefined && (
             <Panel config={viewState.panels.lhs} editor={client} slot="lhs" />
@@ -740,7 +752,7 @@ export class MainUI {
             <Panel config={viewState.panels.rhs} editor={client} slot="rhs" />
           )}
           <NavigatorDock slot="rhs" state={navSlots.rhs} client={client} />
-        </div>
+        </main>
         <NavigatorModal state={navSlots.modal} client={client} />
         <RevisionPreviewModal />
         <CaptureController
@@ -748,23 +760,16 @@ export class MainUI {
           initialId={globalThis.sbRuntime.captureId}
         />
         {modalVisible && (
-          <div className="sb-modal-backdrop">
-            <div
-              className="sb-modal"
-              style={{
-                inset:
-                  typeof modalInset === "number"
-                    ? `${modalInset}px`
-                    : modalInset,
-              }}
-            >
-              <Panel
-                config={viewState.panels.modal}
-                editor={client}
-                slot="modal"
-              />
-            </div>
-          </div>
+          <PlugModal
+            inset={modalInset}
+            onClose={() => dispatch({ type: "hide-panel", id: "modal" })}
+          >
+            <Panel
+              config={viewState.panels.modal}
+              editor={client}
+              slot="modal"
+            />
+          </PlugModal>
         )}
         {navSlots.bhs ? (
           <div
@@ -793,7 +798,10 @@ export class MainUI {
 
   render(container: Element) {
     container.innerHTML = "";
-    preactRender(h(this.ViewComponent.bind(this), {}), container);
+    preactRender(
+      h(this.ViewComponent.bind(this), {}),
+      mountThemeRoot(container),
+    );
   }
 }
 

@@ -24,7 +24,7 @@ import {
 import type { RowSummary } from "../../../../plug-api/ui/tree_types.ts";
 import { TreeView } from "../../../../plug-api/ui/tree_view.tsx";
 import type { Client } from "../../../client.ts";
-import { CloseIcon } from "../../../components/chrome_icons.tsx";
+import { CloseIcon, SearchIcon } from "../../../components/chrome_icons.tsx";
 import { shouldFocusModalFilter } from "../../../lib/mobile.ts";
 import { resize } from "../../navigator.ts";
 import { inferColumns } from "../../table_model.ts";
@@ -327,6 +327,10 @@ export function NavRoot({
         (showResizer ? " sb-nav-resizable" : "")
       }
       data-slot={slot}
+      // A named landmark, so the panel's content is not "outside any
+      // region": the modal picker is a dialog, a dock is a named region.
+      role={isDock ? "region" : "dialog"}
+      aria-label={view?.meta.label ?? view?.meta.title ?? "Navigator"}
       aria-busy={pending}
       style={mode === undefined ? undefined : { flex: mode }}
       onKeyDownCapture={(event) => {
@@ -376,65 +380,90 @@ export function NavRoot({
               ariaLabel="Tabs"
             />
           )}
-          <input
-            ref={inputRef}
-            className="sb-nav-input"
-            type="text"
-            autofocus={slot === "modal" && shouldFocusModalFilter()}
-            autocapitalize="off"
-            autocorrect="off"
-            spellcheck={false}
-            placeholder={noFilter ? undefined : placeholder}
-            // A filterless view's input only holds focus for the panel's
-            // keys; it takes no typing, so it needs no on-screen keyboard
-            inputMode={noFilter ? "none" : undefined}
-            aria-label={
-              noFilter ? (view?.meta.label ?? view?.meta.title) : undefined
-            }
-            value={phrase}
-            onInput={(e) => {
-              // Whatever slipped past the keydown swallow (paste, IME) would
-              // invisibly filter the rows of a filterless view.
-              if (noFilter) {
-                e.currentTarget.value = "";
-                return;
-              }
-              interaction.current = "typing";
-              const value = e.currentTarget.value;
-              const routed = resolvePrefix(view?.meta, phrase, value);
-              if (routed) {
-                e.currentTarget.value = routed.rest;
-                setPhrase(routed.rest);
-                setSelectedIndex(0);
-                setSelectedPath(undefined);
-                if (routed.kind === "view") {
-                  cmd.routeToView(routed.view, routed.rest, view?.name);
-                } else {
-                  cmd.pickSegment(routed.index);
+          {(() => {
+            // m3e reskin: built once and either rendered bare (a filterless
+            // view: the input stays in the DOM as the panel's focus home but
+            // is invisible, see .sb-nav-no-filter) or slotted into
+            // `m3e-search-bar`'s `input` slot for every search-style filter.
+            // Either way it is the same `<input>` node -- same ref, class and
+            // handlers -- which e2e/fixtures/actions.ts's `input.sb-nav-input`
+            // locators depend on. `slot="input"` is inert without a shadow
+            // host, so it is set unconditionally.
+            const filterInput = (
+              <input
+                ref={inputRef}
+                className="sb-nav-input"
+                slot="input"
+                type="text"
+                autofocus={slot === "modal" && shouldFocusModalFilter()}
+                autocapitalize="off"
+                autocorrect="off"
+                spellcheck={false}
+                placeholder={noFilter ? undefined : placeholder}
+                // A filterless view's input only holds focus for the panel's
+                // keys; it takes no typing, so it needs no on-screen keyboard
+                inputMode={noFilter ? "none" : undefined}
+                aria-label={
+                  noFilter
+                    ? (view?.meta.label ?? view?.meta.title)
+                    : placeholder
                 }
-                return;
-              }
-              setPhrase(value);
-              setSelectedIndex(0);
-              setSelectedPath(undefined);
-            }}
-            onKeyDown={(e) =>
-              handleKeyDown(e, {
-                view,
-                phrase,
-                segmentIndex,
-                interaction,
-                derived,
-                cmd,
-                set,
-                openRowMenu: () => {
-                  const row =
-                    bodyRef.current?.querySelector(".sb-nav-selected");
-                  return !!row && openRowMenu(row);
-                },
-              })
-            }
-          />
+                value={phrase}
+                onInput={(e) => {
+                  // Whatever slipped past the keydown swallow (paste, IME) would
+                  // invisibly filter the rows of a filterless view.
+                  if (noFilter) {
+                    e.currentTarget.value = "";
+                    return;
+                  }
+                  interaction.current = "typing";
+                  const value = e.currentTarget.value;
+                  const routed = resolvePrefix(view?.meta, phrase, value);
+                  if (routed) {
+                    e.currentTarget.value = routed.rest;
+                    setPhrase(routed.rest);
+                    setSelectedIndex(0);
+                    setSelectedPath(undefined);
+                    if (routed.kind === "view") {
+                      cmd.routeToView(routed.view, routed.rest, view?.name);
+                    } else {
+                      cmd.pickSegment(routed.index);
+                    }
+                    return;
+                  }
+                  setPhrase(value);
+                  setSelectedIndex(0);
+                  setSelectedPath(undefined);
+                }}
+                onKeyDown={(e) =>
+                  handleKeyDown(e, {
+                    view,
+                    phrase,
+                    segmentIndex,
+                    interaction,
+                    derived,
+                    cmd,
+                    set,
+                    openRowMenu: () => {
+                      const row =
+                        bodyRef.current?.querySelector(".sb-nav-selected");
+                      return !!row && openRowMenu(row);
+                    },
+                  })
+                }
+              />
+            );
+            return noFilter ? (
+              filterInput
+            ) : (
+              <m3e-search-bar class="sb-nav-search-bar">
+                <span slot="leading" aria-hidden="true">
+                  <SearchIcon />
+                </span>
+                {filterInput}
+              </m3e-search-bar>
+            );
+          })()}
           {loading && <LoadingIndicator />}
           {/* The same ⋯ menu page-docked views and `${…}` widgets have; only
               for Copy here, so a row view's header stays filter, dock and × */}
@@ -449,15 +478,16 @@ export function NavRoot({
               supported={view.meta.supportedDocks ?? [slot]}
             />
           )}
-          <button
+          <m3e-icon-button
             type="button"
-            className="sb-nav-close"
+            class="sb-nav-close"
+            size="small"
             title="Close"
             aria-label="Close"
             onClick={() => void cmd.close()}
           >
             <CloseIcon />
-          </button>
+          </m3e-icon-button>
         </div>
         {segments && !NativeBody && (
           <div
@@ -521,7 +551,11 @@ export function NavRoot({
         {!segments && dropdown}
       </div>
       {helpText && <div className="sb-nav-help">{helpText}</div>}
-      <div className="sb-nav-body" ref={bodyRef}>
+      {/* tabIndex 0: a scrollable region has to be keyboard-reachable
+          (axe scrollable-region-focusable). Clicks never focus it
+          (onMouseDownCapture prevents default), and Tab from the filter
+          input is intercepted, so only a deliberate Tab lands here. */}
+      <div className="sb-nav-body" ref={bodyRef} tabIndex={0}>
         {error && !fatalError && (
           <div className="sb-nav-error sb-nav-error-inline">{error}</div>
         )}

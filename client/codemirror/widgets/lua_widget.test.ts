@@ -100,7 +100,12 @@ async function show(
 }
 
 function menuButtons(root: HTMLElement): HTMLButtonElement[] {
-  return [...root.querySelectorAll<HTMLButtonElement>("button[data-button]")];
+  // m3e fork: panel widgets' card header uses an m3e-icon-button
+  return [
+    ...root.querySelectorAll<HTMLButtonElement>(
+      "button[data-button], m3e-icon-button[data-button]",
+    ),
+  ];
 }
 
 /** Opens the widget's ⋯ menu and returns its action ids, in order. */

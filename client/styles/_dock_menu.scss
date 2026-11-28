@@ -29,7 +29,7 @@
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
 }
 
-.sb-dock-menu-item {
+.sb-dock-menu-item:not(m3e-menu-item-radio) {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -64,16 +64,16 @@
   background: var(--subtle-background-color);
 }
 
-.sb-dock-menu-item:hover {
+.sb-dock-menu-item:not(m3e-menu-item-radio):hover {
   background: var(--subtle-background-color);
 }
 
-.sb-dock-menu-item[aria-disabled="true"] {
+.sb-dock-menu-item:not(m3e-menu-item-radio)[aria-disabled="true"] {
   color: var(--subtle-color);
   cursor: default;
 }
 
-.sb-dock-menu-item[aria-disabled="true"]:hover {
+.sb-dock-menu-item:not(m3e-menu-item-radio)[aria-disabled="true"]:hover {
   background: transparent;
 }
 
@@ -84,11 +84,11 @@
   border-radius: 0;
 }
 
-.sb-dock-menu-item.sb-dock-menu-current:hover {
+.sb-dock-menu-item:not(m3e-menu-item-radio).sb-dock-menu-current:hover {
   background: var(--subtle-background-color);
 }
 
-.sb-dock-menu-item:focus-visible {
+.sb-dock-menu-item:not(m3e-menu-item-radio):focus-visible {
   outline: none;
   background: var(--modal-selected-option-background-color);
   color: var(--modal-selected-option-color);
@@ -109,3 +109,10 @@
   background: var(--modal-border-color);
   margin: 4px 2px;
 }
+
+// m3e reskin (client/navigator/ui/components/dock_menu.tsx): the dock picker
+// itself is `m3e-menu` + `m3e-menu-item-radio`, which own their positioning,
+// light-dismiss and Material styling. Its items keep the `.sb-dock-menu-item`
+// class for e2e selectors only, so the popup-menu rules above skip them
+// (`:not(m3e-menu-item-radio)`); 3.0's shared popup menu (popup_menu.ts,
+// widget ⋯ menus) keeps every rule above.

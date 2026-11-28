@@ -1,10 +1,6 @@
 import type { JSX } from "preact";
-import { useEffect, useRef } from "preact/hooks";
-import {
-  CHROME_ICON_PROPS,
-  iconElement,
-} from "../../../components/chrome_icons.tsx";
-import { togglePopupMenu } from "../../../components/popup_menu.ts";
+import { useId } from "preact/hooks";
+import { CHROME_ICON_PROPS } from "../../../components/chrome_icons.tsx";
 import { moveDock } from "../../navigator.ts";
 
 const LABELS: Record<string, string> = {
@@ -41,6 +37,31 @@ function dockIcon(dock: string) {
   );
 }
 
+/**
+ * m3e reskin: the hand-rolled positioned popup (mousedown-outside-to-close,
+ * viewport-edge-aware placement, scroll/resize-to-close) is replaced
+ * wholesale by `m3e-menu` -- a real anchored-menu component that already
+ * owns positioning, dismissal (Popover-API light-dismiss: outside click,
+ * scroll, Escape) and keyboard navigation, none of which the old
+ * implementation had (it only closed on outside mousedown; there was no
+ * keyboard support at all). The "current selection has a distinct
+ * indicator" requirement maps directly onto `m3e-menu-item-radio`'s
+ * `checked` state -- this is exactly a mutually-exclusive, single-choice
+ * menu (one dock at a time), the textbook radio-group use case.
+ *
+ * `.sb-dock-button` and `.sb-dock-menu-item` are kept as literal class names
+ * (alongside the new m3e tags/attributes) because e2e/flows/docking.test.ts
+ * selects on them directly (`.locator(".sb-dock-button")`,
+ * `.locator(".sb-dock-menu-item", { hasText: ... })`) -- see
+ * client/navigator/keyboard.ts's own note on the panel's keyboard pipeline:
+ * it only ever binds to the filter `<input>`, so it has no opinion about
+ * this menu at all, and nothing here can shadow it.
+ *
+ * `useId()` (already used elsewhere -- see plug-api/ui/field.tsx,
+ * plug-api/ui/section_nav.tsx) gives each mounted instance its own
+ * `m3e-menu` id: a page can host several page-top/page-bottom nav widgets
+ * at once, each needing its own trigger/menu pairing.
+ */
 export function DockMenu({
   name,
   current,
@@ -50,38 +71,35 @@ export function DockMenu({
   current: string;
   supported: string[];
 }) {
-  const close = useRef<() => void>();
-  useEffect(() => () => close.current?.(), []);
+  const menuId = useId();
   if (supported.length < 2) return null;
+  const label = `Shown as: ${LABELS[current]}. Change placement`;
   return (
-    <div className="sb-dock-menu-anchor">
-      <button
+    <>
+      <m3e-icon-button
         type="button"
-        className="sb-dock-button"
-        title={`Shown as: ${LABELS[current]}. Change placement`}
-        aria-label={`Shown as: ${LABELS[current]}. Change placement`}
-        aria-haspopup="menu"
-        onClick={(e) => {
-          const button = e.currentTarget;
-          close.current = togglePopupMenu(
-            button,
-            supported.map((dock) => ({
-              kind: "item" as const,
-              id: dock,
-              label: LABELS[dock],
-              icon: iconElement(dockIcon(dock)),
-              current: dock === current,
-            })),
-            {
-              onPick: (dock) => {
-                if (dock !== current) void moveDock(name, dock);
-              },
-            },
-          );
-        }}
+        class="sb-dock-button"
+        size="small"
+        title={label}
+        aria-label={label}
       >
-        {dockIcon(current)}
-      </button>
-    </div>
+        <m3e-menu-trigger for={menuId}>{dockIcon(current)}</m3e-menu-trigger>
+      </m3e-icon-button>
+      <m3e-menu id={menuId}>
+        {supported.map((dock) => (
+          <m3e-menu-item-radio
+            key={dock}
+            class="sb-dock-menu-item"
+            checked={dock === current}
+            onClick={() => {
+              if (dock !== current) void moveDock(name, dock);
+            }}
+          >
+            <span slot="icon">{dockIcon(dock)}</span>
+            {LABELS[dock]}
+          </m3e-menu-item-radio>
+        ))}
+      </m3e-menu>
+    </>
   );
 }

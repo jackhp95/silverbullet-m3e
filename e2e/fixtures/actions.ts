@@ -94,7 +94,20 @@ export async function openLineMenu(page: Page, lineText: string, line: number) {
 }
 
 export function currentPage(page: Page) {
-  return page.locator("#sb-current-page input.sb-input");
+  return page.locator("#sb-current-page textarea.sb-input");
+}
+
+/**
+ * Proves an `<m3e-*>` element is a live, hydrated custom element -- not
+ * inert, unregistered HTML (the exact failure mode when a `@m3e/web/*`
+ * side-effect import is missing from `client/editor_ui.tsx`; see
+ * `scripts/reconcile/builder-common.md` hazard 2).
+ */
+export function isUpgraded(page: Page, selector: string): Promise<boolean> {
+  return page
+    .locator(selector)
+    .first()
+    .evaluate((el) => !!customElements.get(el.localName) && !!el.shadowRoot);
 }
 
 export async function openPicker(
@@ -189,6 +202,30 @@ export async function createPageViaPagePicker(page: Page, name: string) {
   await page.keyboard.press("Shift+Enter");
   await expect(page.locator(".sb-modal")).toBeHidden();
   await expect(currentPage(page)).toHaveValue(name);
+}
+
+/**
+ * Ported from fork `e2e/visual-verification.test.ts` (`4cfc3763`) — asserts
+ * two elements' bounding boxes don't intersect, e.g. the floating toolbar
+ * against `#sb-top` or `.sb-notifications`.
+ */
+export async function assertNoOverlap(
+  page: Page,
+  selectorA: string,
+  selectorB: string,
+) {
+  const boxA = await page.locator(selectorA).first().boundingBox();
+  const boxB = await page.locator(selectorB).first().boundingBox();
+  expect(boxA).not.toBeNull();
+  expect(boxB).not.toBeNull();
+  const a = boxA!;
+  const b = boxB!;
+  const intersects =
+    a.x < b.x + b.width &&
+    a.x + a.width > b.x &&
+    a.y < b.y + b.height &&
+    a.y + a.height > b.y;
+  expect(intersects).toBe(false);
 }
 
 export async function runCommandViaPalette(page: Page, command: string) {

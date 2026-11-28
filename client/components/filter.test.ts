@@ -29,14 +29,15 @@ function render(props: Partial<Parameters<typeof FilterList>[0]> = {}) {
 }
 
 function classFirst(html: string): string {
-  return html.replace(/<(\w+)([^>]*?) (class="[^"]*")/g, "<$1 $3$2");
+  return html.replace(/<([\w-]+)([^>]*?) (class="[^"]*")/g, "<$1 $3$2");
 }
 
 test("filter box uses the page picker's (navigator) structure", () => {
   const html = render();
   expect(html).toContain('class="sb-nav-root sb-nav-root-modal sb-filter-box"');
   expect(html).toMatch(
-    /<div class="sb-nav-header"><div class="sb-nav-header-row"><label class="sb-nav-title">SilverBullet space<\/label><input/,
+    // m3e fork: the input sits in the navigator's m3e-search-bar
+    /<div class="sb-nav-header"><div class="sb-nav-header-row"><label class="sb-nav-title">SilverBullet space<\/label><m3e-search-bar class="sb-nav-search-bar">.*?<input/,
   );
   // A borderless navigator input, not the bordered form `.sb-input`
   expect(html).toMatch(/<input[^>]*class="sb-nav-input"/);

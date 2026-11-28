@@ -1,8 +1,16 @@
 import type { Notification } from "@silverbulletmd/silverbullet/type/client";
-import { Icon, Input } from "@silverbulletmd/silverbullet/ui";
+import { Icon } from "@silverbulletmd/silverbullet/ui";
 import type { ComponentChildren, FunctionalComponent } from "preact";
 import { createPortal } from "preact/compat";
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
+import {
+  AppBarMenu,
+  Breadcrumb,
+  KebabTrigger,
+  ReadOnlyToggleButton,
+  Subtitle,
+  type AppBarChrome,
+} from "../m3e_chrome/app_bar_parts.tsx";
 
 export type ActionButton = {
   icon: FunctionalComponent<any>;
@@ -14,6 +22,10 @@ export type ActionButton = {
   dropdown?: boolean;
   hasPopup?: boolean;
   expanded?: boolean;
+  /** Render as a native `<button>` instead of `m3e-icon-button` — reserved
+   * for the profile avatar (`accounts.test.ts:38`, `http.test.ts:156,163`
+   * select it as `#sb-top button:has(.sb-profile-avatar)`). */
+  native?: boolean;
 };
 
 export type MobileDockButton = {
@@ -31,15 +43,15 @@ function DockButton({
 }) {
   if (!dock) return null;
   return (
-    <button
-      type="button"
-      className={`sb-mobile-dock-button sb-mobile-dock-${side}`}
+    // m3e reskin: the app bar's other icon controls are m3e-icon-buttons too.
+    <m3e-icon-button
+      class={`sb-mobile-dock-button sb-mobile-dock-${side}`}
       aria-label={`${dock.expanded ? "Close" : "Open"} ${dock.label}`}
       aria-expanded={dock.expanded}
       onClick={dock.onClick}
     >
       <Icon name="panel-left" size={20} />
-    </button>
+    </m3e-icon-button>
   );
 }
 
@@ -154,34 +166,41 @@ function SyncProgressIndicator({
   percentage,
   type,
   withLabel,
+  slot,
 }: {
   percentage?: number;
   type?: string;
   withLabel?: boolean;
+  /** Forwarded onto the root element so the caller can slot it directly. */
+  slot?: string;
 }) {
   if (percentage === undefined) return null;
-  const color =
-    type === "sync"
-      ? "var(--progress-sync-color)"
-      : "var(--progress-index-color)";
   // "sync" → "Syncing", "rename" → "Renaming": a trailing "e" drops before "ing"
   const label = type
     ? `${type[0].toUpperCase()}${type.slice(1).replace(/e$/, "")}ing`
     : "";
+  // `filesProcessed / totalFiles` (plugs/sync/sync.ts) is NaN when
+  // totalFiles is 0 — fall back to the component's own `indeterminate`
+  // mode ("something is happening") rather than feeding NaN to `value`.
+  const indeterminate = Number.isNaN(percentage);
   return (
-    <div className="sb-sync-progress">
+    <div className="sb-sync-progress" slot={slot}>
       <div
-        className="progress-wrapper"
-        title={`${type} progress: ${percentage}%`}
+        className={`progress-wrapper progress-${type}`}
+        title={
+          indeterminate
+            ? `${type} in progress`
+            : `${type} progress: ${percentage}%`
+        }
       >
         {withLabel && <span className="progress-label">{label}</span>}
-        <div className="progress-bar">
-          <div
-            className="progress-ring"
-            style={`background: conic-gradient(${color} ${percentage}%, var(--progress-background-color) 0);`}
-          />
-          <div className="progress-hole">{percentage}</div>
-        </div>
+        <m3e-circular-progress-indicator
+          aria-label={label}
+          indeterminate={indeterminate}
+          value={indeterminate ? undefined : percentage}
+        >
+          {indeterminate ? null : percentage}
+        </m3e-circular-progress-indicator>
       </div>
     </div>
   );
@@ -195,67 +214,79 @@ function ActionButtons({
   mobileMenuStyle?: string;
 }) {
   return (
-    <div className={`sb-actions ${mobileMenuStyle ?? ""}`}>
-      {buttons.map((actionButton) => {
-        const btn = (
-          <button
-            type="button"
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              actionButton.callback(e.currentTarget as HTMLElement);
-            }}
-            onBlur={() => {
-              if (mobileMenuStyle === "hamburger") {
-                document
-                  .querySelector("#sb-top .sb-actions.hamburger")
-                  ?.classList.remove("open");
+    <span slot="trailing" className={`sb-actions ${mobileMenuStyle ?? ""}`}>
+      {buttons.map((actionButton, i) => {
+        const key = `${actionButton.description}-${i}`;
+        const onClick = (e: MouseEvent) => {
+          e.preventDefault();
+          e.stopPropagation();
+          actionButton.callback(e.currentTarget as HTMLElement);
+        };
+        // The profile avatar stays a native <button> — e2e selects it as
+        // `#sb-top button:has(.sb-profile-avatar)` (accounts.test.ts,
+        // http.test.ts). Every other action button becomes m3e-icon-button.
+        if (actionButton.native) {
+          const btn = (
+            <button
+              type="button"
+              key={key}
+              onClick={onClick}
+              title={actionButton.description}
+              className={actionButton.class}
+              aria-haspopup={actionButton.hasPopup ? "menu" : undefined}
+              aria-expanded={
+                actionButton.hasPopup ? !!actionButton.expanded : undefined
               }
-            }}
+            >
+              <actionButton.icon size={18} />
+            </button>
+          );
+          return actionButton.href ? (
+            <a href={actionButton.href} key={key}>
+              {btn}
+            </a>
+          ) : (
+            btn
+          );
+        }
+        return (
+          <m3e-icon-button
+            key={key}
+            href={actionButton.href || undefined}
             title={actionButton.description}
+            aria-label={actionButton.description}
             className={actionButton.class}
-            aria-haspopup={actionButton.hasPopup ? "menu" : undefined}
-            aria-expanded={
-              actionButton.hasPopup ? !!actionButton.expanded : undefined
-            }
+            onClick={onClick}
           >
             <actionButton.icon size={18} />
-          </button>
-        );
-        return actionButton.href ? (
-          <a href={actionButton.href} key={actionButton.href}>
-            {btn}
-          </a>
-        ) : (
-          btn
+          </m3e-icon-button>
         );
       })}
-    </div>
+    </span>
   );
+}
+
+/** Hamburger-style mobile menus (D2) move every `dropdown !== false` action
+ * button into the kebab; the profile avatar (`native`) always stays a
+ * trailing button. Any other style keeps main's trailing split. */
+function isHamburger(mobileMenuStyle?: string): boolean {
+  return !!mobileMenuStyle?.includes("hamburger");
+}
+
+function overflowsIntoKebab(button: ActionButton): boolean {
+  return button.dropdown !== false && !button.native;
 }
 
 function PageNameEditor({
   pageName,
   readOnly,
   onRename,
-  onExpandedChange,
 }: {
   pageName?: string;
   readOnly: boolean;
   onRename: (newName?: string) => Promise<void>;
-  onExpandedChange: (expanded: boolean) => void;
 }) {
   const [name, setName] = useState(pageName ?? "");
-  const [focused, setFocused] = useState(false);
-  // Once the actions are hidden the field widens and stops overflowing, so
-  // this latches until blur rather than tracking overflow, to avoid flicker.
-  const expanded = useRef(false);
-  const expandIfOverflowing = (input: HTMLInputElement) => {
-    if (!expanded.current && input.scrollWidth > input.clientWidth) {
-      expanded.current = true;
-      onExpandedChange(true);
-    }
-  };
   // Guards against the blur that fires when a successful rename refocuses the
   // editor, which would otherwise trigger a second (same-name) commit.
   const committing = useRef(false);
@@ -277,46 +308,30 @@ function PageNameEditor({
     }
   };
 
-  // An <input> can't color parts of its text, so while it isn't focused a
-  // copy on top shows the folder and the last segment apart
-  const slash = name.lastIndexOf("/");
   return (
-    <span
-      class={focused ? "sb-page-name sb-page-name-focused" : "sb-page-name"}
-    >
-      <Input
-        class="sb-page-name-editor"
-        value={name}
-        readOnly={readOnly}
-        onInput={(e) => {
-          setName(e.currentTarget.value);
-          expandIfOverflowing(e.currentTarget);
-        }}
-        onConfirm={(value) => commit(value)}
-        onFocus={(e) => {
-          setFocused(true);
-          expandIfOverflowing(e.currentTarget);
-        }}
-        onBlur={(e) => {
-          setFocused(false);
-          if (expanded.current) {
-            expanded.current = false;
-            onExpandedChange(false);
-          }
+    // `<textarea>` so long titles wrap (D5); height auto-grows via
+    // `field-sizing: content` in top.scss, capped at 2 lines.
+    <textarea
+      class="sb-input sb-page-name-editor"
+      aria-label="Page name"
+      rows={1}
+      value={name}
+      readOnly={readOnly}
+      onInput={(e) => setName(e.currentTarget.value)}
+      onKeyDown={(e) => {
+        // IME guard, as in plug-api/ui/input.tsx.
+        if (e.isComposing) {
+          return;
+        }
+        // Enter commits (the title is one logical line), never a newline.
+        if (e.key === "Enter") {
+          e.preventDefault();
           commit(e.currentTarget.value);
-        }}
-      />
-      {!focused && (
-        <span class="sb-page-name-display" aria-hidden="true">
-          {slash >= 0 && (
-            <span class="sb-page-name-folder">
-              <bdi>{name.slice(0, slash + 1)}</bdi>
-            </span>
-          )}
-          <span class="sb-page-name-leaf">{name.slice(slash + 1)}</span>
-        </span>
-      )}
-    </span>
+          e.currentTarget.blur();
+        }
+      }}
+      onBlur={(e) => commit(e.currentTarget.value)}
+    />
   );
 }
 
@@ -328,7 +343,7 @@ export function TopBar({
   notifications,
   onRename,
   onDismissNotification,
-  actionButtons,
+  actionButtons: actionButtonsProp,
   progressPercentage,
   progressType,
   progressWithLabel,
@@ -341,6 +356,7 @@ export function TopBar({
   readOnly,
   leftDock,
   rightDock,
+  chrome,
 }: {
   pageName?: string;
   unsavedChanges: boolean;
@@ -362,59 +378,102 @@ export function TopBar({
   readOnly: boolean;
   leftDock?: MobileDockButton;
   rightDock?: MobileDockButton;
+  /** Breadcrumb, subtitle, read-only toggle and kebab-menu items, derived
+   * upstream by `m3e_chrome/chrome_model.ts`'s `deriveChrome`. */
+  chrome: AppBarChrome;
 }) {
-  const [nameExpanded, setNameExpanded] = useState(false);
+  // The fork's kebab (below) supersedes upstream's hamburger "Open Menu"
+  // expander action button (restored verbatim in editor_ui.tsx for
+  // merge-tree parity) -- it never renders, in the bar or in the kebab.
+  const actionButtons = actionButtonsProp.filter((b) => b.class !== "expander");
+  const hamburger = isHamburger(mobileMenuStyle);
+  const kebabActionButtons = hamburger
+    ? actionButtons.filter(overflowsIntoKebab)
+    : [];
   return (
     <div id="sb-top" className={isOnline ? undefined : "sb-sync-error"}>
       <DockButton side="left" dock={leftDock} />
       {lhs}
-      <div className="main">
-        <div className="inner">
-          <div
-            className={
-              nameExpanded ? "wrapper sb-page-name-expanded" : "wrapper"
-            }
+      {/* D4: pinned `medium` — a pinned `large` bar costs too much of a
+          phone screen now that the bar can't scroll away with the page. */}
+      <m3e-app-bar className="main" size="medium">
+        <Breadcrumb items={chrome.breadcrumbItems} />
+        <span slot="title" className="sb-page-title">
+          <span className="sb-page-prefix">
+            <Icon name={pageIcon} class="sb-page-decoration-icon" />
+            {pageNamePrefix}
+          </span>
+          <span
+            id="sb-current-page"
+            className={pageNameClass(isLoading, unsavedChanges, cssClass)}
           >
-            <div className="sb-page-prefix">
-              <Icon name={pageIcon} class="sb-page-decoration-icon" />
-              {pageNamePrefix}
-            </div>
-            <span
-              id="sb-current-page"
-              className={pageNameClass(isLoading, unsavedChanges, cssClass)}
-            >
-              <PageNameEditor
-                pageName={pageName}
-                readOnly={readOnly}
-                onRename={onRename}
-                onExpandedChange={setNameExpanded}
-              />
-            </span>
-            <NotificationPanel
-              notifications={notifications}
-              onDismiss={onDismissNotification}
+            <PageNameEditor
+              pageName={pageName}
+              readOnly={readOnly}
+              onRename={onRename}
             />
-            <SyncProgressIndicator
-              percentage={progressPercentage}
-              type={progressType}
-              withLabel={progressWithLabel}
+          </span>
+        </span>
+        <Subtitle
+          lastModified={chrome.lastModified}
+          bodyText={chrome.bodyText}
+        />
+        <SyncProgressIndicator
+          slot="trailing"
+          percentage={progressPercentage}
+          type={progressType}
+          withLabel={progressWithLabel}
+        />
+        {chrome.readOnlyToggle && (
+          <ReadOnlyToggleButton toggle={chrome.readOnlyToggle} />
+        )}
+        {/* Sustained-state indicator, additive to the whole-bar
+            `#sb-top.sb-sync-error` tint above. `m3e-chip` is the
+            non-interactive chip variant (ChipElement — "a non-interactive
+            chip used to convey small pieces of information"); it carries no
+            color-role attribute (verified against the m3e skill's chips
+            card: `variant` is only "outlined"|"elevated"), so the error
+            treatment is the two chip setters pointed at the theme's error
+            role in `.sb-offline-chip` (top.scss) — the same pattern
+            colors.scss uses for the chip error roles, and not an inline
+            style. (Generated token classes cannot carry a color role in this
+            app: Tailwind's `--color-*` bridge resolves at `:root`, where
+            `<m3e-theme>`'s roles are not published.) The online/offline M3eSnackbar
+            toast (fork V11) is deferred — main's notifications stay. */}
+        {!isOnline && (
+          <m3e-chip
+            slot="trailing"
+            className="sb-offline-chip"
+            title="Offline — changes will sync once reconnected"
+            aria-label="Offline"
+          >
+            Offline
+          </m3e-chip>
+        )}
+        {hamburger ? (
+          <ActionButtons
+            buttons={actionButtons.filter((b) => !overflowsIntoKebab(b))}
+          />
+        ) : mobileMenuStyle ? (
+          <>
+            <ActionButtons
+              buttons={actionButtons.filter((b) => b.dropdown === false)}
             />
-            {mobileMenuStyle ? (
-              <>
-                <ActionButtons
-                  buttons={actionButtons.filter((b) => b.dropdown === false)}
-                />
-                <ActionButtons
-                  buttons={actionButtons.filter((b) => b.dropdown !== false)}
-                  mobileMenuStyle={mobileMenuStyle}
-                />
-              </>
-            ) : (
-              <ActionButtons buttons={actionButtons} />
-            )}
-          </div>
-        </div>
-      </div>
+            <ActionButtons
+              buttons={actionButtons.filter((b) => b.dropdown !== false)}
+              mobileMenuStyle={mobileMenuStyle}
+            />
+          </>
+        ) : (
+          <ActionButtons buttons={actionButtons} />
+        )}
+        <KebabTrigger />
+      </m3e-app-bar>
+      <AppBarMenu items={chrome.menuItems} actionButtons={kebabActionButtons} />
+      <NotificationPanel
+        notifications={notifications}
+        onDismiss={onDismissNotification}
+      />
       {rhs}
       <DockButton side="right" dock={rightDock} />
     </div>

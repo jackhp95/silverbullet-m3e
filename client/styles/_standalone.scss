@@ -90,6 +90,7 @@ body.sb-standalone {
   }
 
   form .sb-input,
+  form m3e-form-field,
   form .sb-select {
     width: 100%;
   }
@@ -258,6 +259,9 @@ body.sb-standalone.sb-page:has(.sb-auth-header) {
   justify-content: flex-start;
 }
 
+// .flow stays on the element (even though its own layout is Tailwind) so
+// the child-spacing rules below keep matching — no utility equivalent for
+// the `> * + *` combinator.
 .sb-standalone .flow>* {
   margin-block: 0;
 }
@@ -269,32 +273,6 @@ body.sb-standalone.sb-page:has(.sb-auth-header) {
 .sb-standalone .error-message {
   color: var(--danger-color);
 }
-
-.sb-standalone .checkbox-wrapper {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex-direction: row;
-}
-
-// Undo form-label layout for checkbox labels, which sit beside the control.
-.sb-standalone .checkbox-wrapper label,
-.sb-standalone form .checkbox-wrapper label {
-  display: inline;
-  margin: 0;
-  font-weight: normal;
-}
-
-.sb-standalone .password-field {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-}
-
-.sb-standalone .password-field .sb-input {
-  flex: 1;
-}
-
 
 /* Header: wordmark (+ admin tab bar) on the left, quiet log-out link on the
    right.
@@ -346,12 +324,6 @@ body.sb-standalone.sb-page:has(.sb-auth-header) {
 /* Aligned columns: name | binding link | status | edit action. Each row is a
    subgrid so cells line up across rows while rows keep their borders.
    Non-admin rows simply leave the last column empty. */
-.sb-standalone .sb-space-list {
-  list-style: none;
-  display: grid;
-  grid-template-columns: 1fr max-content max-content max-content;
-}
-
 .sb-standalone .sb-space-list li {
   display: grid;
   grid-template-columns: subgrid;
@@ -384,10 +356,6 @@ body.sb-standalone.sb-page:has(.sb-auth-header) {
 
 /* Server-side folder picker (client/dashboard/FolderPicker.tsx). */
 .sb-standalone .sb-folder-picker-status {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-top: 0.25rem;
   font-size: 0.9em;
 }
 
@@ -531,6 +499,8 @@ body.sb-standalone.sb-page:has(.sb-auth-header) {
   font-weight: normal;
 }
 
+// m3e-list-item owns its own row layout; only the list's own container
+// chrome is this class's job now.
 .sb-standalone .sb-token-list {
   padding: 0.5rem 0.75rem;
   background: var(--panel-background-color);

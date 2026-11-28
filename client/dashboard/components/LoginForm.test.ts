@@ -26,13 +26,22 @@ function mount(props: Partial<Parameters<typeof LoginForm>[0]> = {}) {
   return onSubmit;
 }
 
-function checkbox(label: string): HTMLInputElement | null {
+// m3e fork: `Checkbox` renders `<m3e-checkbox>`, which happy-dom can't
+// upgrade (no ElementInternals), so these helpers read and drive its
+// `checked` state the way the upgraded element exposes it.
+type Box = HTMLElement & { checked?: boolean };
+
+function isChecked(box: Box): boolean {
+  return box.checked ?? box.hasAttribute("checked");
+}
+
+function checkbox(label: string): Box | null {
   const found = [...root.querySelectorAll("label")].find((l) =>
     l.textContent?.includes(label),
   );
   if (!found) return null;
   return (found.querySelector("input") ??
-    root.querySelector(`#${found.htmlFor}`)) as HTMLInputElement;
+    root.querySelector(`#${found.htmlFor}`)) as Box;
 }
 
 function type(id: string, value: string) {
@@ -43,9 +52,14 @@ function type(id: string, value: string) {
   });
 }
 
-function tick(box: HTMLInputElement) {
+function tick(box: Box) {
   void act(() => {
-    box.click();
+    if (box instanceof HTMLInputElement) {
+      box.click();
+      return;
+    }
+    box.checked = !isChecked(box);
+    box.dispatchEvent(new Event("change", { bubbles: true }));
   });
 }
 
@@ -79,7 +93,7 @@ test("submits sharedComputer when the box is ticked", () => {
 
 test("shared computer is off by default", () => {
   const onSubmit = mount();
-  expect(checkbox(SHARED_LABEL)!.checked).toBe(false);
+  expect(isChecked(checkbox(SHARED_LABEL)!)).toBe(false);
   submit();
   expect(onSubmit.mock.calls[0][0].sharedComputer).toBe(false);
 });

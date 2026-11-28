@@ -32,7 +32,7 @@ export function cleanModePlugins(client: Client) {
   const pluginsNeededEvenWhenRenderingSyntax = [
     luaDirectivePlugin(client),
     cleanWikiLinkPlugin(client),
-    hashtagPlugin(client),
+    hashtagPlugin(),
     atMentionPlugin(),
     attributePlugin(client),
     frontmatterPlugin(client),

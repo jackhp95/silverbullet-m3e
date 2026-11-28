@@ -1,4 +1,6 @@
 import { Button, Input } from "@silverbulletmd/silverbullet/ui";
+// `Button`/`Input` render `m3e-button`/`m3e-form-field` — registered once at
+// this wizard's browser entry point (client/dashboard/setup.tsx), not here.
 import { splitFieldErrors } from "../../field_errors.ts";
 import { FieldErrors, InlineError } from "../../space_fields.tsx";
 import type { FieldError } from "../../types.ts";

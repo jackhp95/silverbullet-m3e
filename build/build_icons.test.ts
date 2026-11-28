@@ -85,6 +85,9 @@ const NOT_ICON_NAMES = new Set([
   "revert",
   // A CSS class (plug-api/ui/button.tsx)
   "sb-button-icon",
+  // m3e fork: Material Symbols names for `<m3e-icon>` in the app-bar kebab
+  // menu (client/m3e_chrome/chrome_model.ts), not Lucide icons
+  "settings",
 ]);
 
 test("core icons cover every built-in icon name", () => {

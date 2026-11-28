@@ -90,14 +90,44 @@ async function mount(
   await tick(0);
 }
 
-function checkbox(): HTMLInputElement {
-  return root.querySelector('input[type="checkbox"]')!;
+// m3e fork: `Checkbox`/`Button` render `<m3e-checkbox>`/`<m3e-button>`, which
+// happy-dom can't upgrade (no ElementInternals). These helpers read and drive
+// them the way the upgraded elements behave.
+type M3eElement = HTMLElement & { checked?: boolean; disabled?: boolean };
+
+const isDisabled = (el: M3eElement) =>
+  el.disabled === true || el.hasAttribute("disabled");
+
+function checkbox() {
+  const el = root.querySelector<M3eElement>("m3e-checkbox")!;
+  return {
+    get checked() {
+      return el.checked ?? el.hasAttribute("checked");
+    },
+    get disabled() {
+      return isDisabled(el);
+    },
+    click() {
+      if (isDisabled(el)) return;
+      el.checked = !this.checked;
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+    },
+  };
 }
 
-function button(): HTMLButtonElement | undefined {
-  return [...root.querySelectorAll("button")].find(
+function button() {
+  const el = [...root.querySelectorAll<M3eElement>("m3e-button")].find(
     (b) => b.textContent === "Rebuild search index",
   );
+  if (!el) return undefined;
+  return {
+    get disabled() {
+      return isDisabled(el);
+    },
+    click() {
+      if (!isDisabled(el)) el.click();
+    },
+  };
 }
 
 test("shows each index and rebuilds after confirming", async () => {

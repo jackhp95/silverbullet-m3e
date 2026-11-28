@@ -593,6 +593,9 @@ export class LuaWidget extends WidgetType {
         ? wrapInline(node, host.wrappers)
         : node;
     }
+    // m3e reskin: TOP/BOTTOM panel widgets (Linked Mentions, TOC, Linked
+    // Tasks, …) get m3e-card chrome; in-page widgets keep 3.0's menu bar.
+    if (host.kind === "panel") return this.wrapAsCard(node, shown);
     const container = document.createElement("div");
     const content = document.createElement("div");
     content.className = "content";
@@ -626,6 +629,85 @@ export class LuaWidget extends WidgetType {
     container.appendChild(buttonBar);
     container.appendChild(content);
     return container;
+  }
+
+  /**
+   * m3e reskin: panel-widget chrome — `m3e-card variant="outlined"` with a
+   * small `m3e-app-bar` header (leading collapse toggle, the rendered
+   * markdown's leading `<h1>` hoisted as the title, trailing ⋯ opening the
+   * widget's own menu) instead of 3.0's bare menu bar.
+   */
+  private wrapAsCard(node: HTMLElement, shown: ShownValue): HTMLElement {
+    let title: string | undefined;
+    const leading = node.firstElementChild;
+    if (leading?.tagName === "H1") {
+      title = leading.textContent?.trim() || undefined;
+      leading.remove();
+    }
+
+    const card = document.createElement("m3e-card");
+    card.setAttribute("variant", "outlined");
+    card.className = "sb-lua-card";
+
+    const appBar = document.createElement("m3e-app-bar");
+    appBar.slot = "header";
+    appBar.setAttribute("size", "small");
+
+    const content = document.createElement("div");
+    content.slot = "content";
+    // Not the in-page `.content` class: its padding/max-height rules would
+    // double up with m3e-card's own padded `content` slot.
+    content.className = "sb-lua-card-content max-h-[500px] overflow-y-auto";
+    content.appendChild(node);
+
+    const collapseButton = document.createElement("m3e-icon-button");
+    collapseButton.slot = "leading";
+    const collapseIcon = document.createElement("m3e-icon");
+    collapseButton.appendChild(collapseIcon);
+    const setCollapsed = (collapsed: boolean) => {
+      content.toggleAttribute("hidden", collapsed);
+      collapseIcon.setAttribute(
+        "name",
+        collapsed ? "expand_more" : "expand_less",
+      );
+      const label = collapsed ? "Expand" : "Collapse";
+      collapseButton.setAttribute("title", label);
+      collapseButton.setAttribute("aria-label", label);
+    };
+    setCollapsed(false);
+    collapseButton.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setCollapsed(!content.hasAttribute("hidden"));
+    });
+    appBar.appendChild(collapseButton);
+
+    if (title) {
+      const titleEl = document.createElement("span");
+      titleEl.slot = "title";
+      titleEl.textContent = title;
+      appBar.appendChild(titleEl);
+    }
+
+    const menuButton = document.createElement("m3e-icon-button");
+    menuButton.slot = "trailing";
+    menuButton.className = "sb-widget-menu-button";
+    menuButton.setAttribute("data-button", "menu");
+    menuButton.setAttribute("title", "Widget actions");
+    menuButton.setAttribute("aria-label", "Widget actions");
+    menuButton.setAttribute("aria-haspopup", "menu");
+    menuButton.innerHTML = moreIcon;
+    let closeMenu: (() => void) | undefined;
+    this.scope.add(() => closeMenu?.());
+    menuButton.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeMenu = togglePopupMenu(menuButton, this.cornerMenuEntries(shown), {
+        className: "sb-widget-menu",
+      });
+    });
+    appBar.appendChild(menuButton);
+
+    card.append(appBar, content);
+    return card;
   }
 
   /**

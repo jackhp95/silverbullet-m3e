@@ -17,12 +17,14 @@
   flex-direction: row;
   z-index: 20;
 
-  height: var(--sb-top-height);
+  // Height is intrinsic to content now — the `m3e-app-bar` inside `.main`
+  // below is `size="medium"` (D4, client/components/top_bar.tsx), whose own
+  // `--m3e-app-bar-medium-container-height` token sizes it, not a hardcoded
+  // number here. `#sb-main` (main.scss, `flex-grow: 1; height: 0`) absorbs
+  // whatever height #sb-top ends up with, same as before.
 
-  // iOS 27 paints a progressive blur over the top ~35px of a home-screen web app's content, which smears the page title and the action icons. 
-  // selector(:heading) shipped in Safari 27 and is the closest available proxy for "this WebKit draws the band", the
-  // `-webkit-touch-callout` half pins it to iOS. The blur fades out, so 20px is
-  // enough to put every glyph row at full contrast; clearing all 35px buys nothing.
+  // iOS 27 blurs the top ~35px of a home-screen web app; 20px of padding is
+  // enough to clear the smear without wasting the rest of the band.
   @media (display-mode: standalone) {
     @supports (-webkit-touch-callout: none) and selector(:heading) {
       padding-top: var(--sb-standalone-top-offset);
@@ -36,113 +38,65 @@
     overflow: hidden;
     scrollbar-gutter: stable;
 
-    .inner {
-      // Hack to not have SCSS precompile this value but use proper CSS variables
-      max-width: var(--#{"editor-width"});
-      margin: auto;
-      font-size: 28px;
-      padding: 8px 0;
-      display: flex;
-      flex-direction: row;
+    // Match the horizontal breathing room the old hand-rolled
+    // `.wrapper { padding: 0 20px }` gave the bar's content.
+    --m3e-app-bar-padding-left: 20px;
+    --m3e-app-bar-padding-right: 20px;
 
-      .wrapper {
-        width: env(titlebar-area-width, 100%);
-        padding: 0 20px;
-        display: flex;
-        box-sizing: border-box;
-        position: relative;
+    // Narrow the bar's own content so it doesn't sit under a PWA's window
+    // controls overlay (falls back to full width when unsupported/unset).
+    // Hack to not have SCSS precompile this value but use proper CSS variables
+    width: env(titlebar-area-width, 100%);
+    margin: auto;
+  }
 
-        // Lines up with the editor's wider left gutter with a mouse (the ⋮
-        // line handle's room, see .cm-content in editor.scss)
-        @media (hover: hover) and (pointer: fine) {
-          padding-left: 28px;
-        }
+  .sb-page-title {
+    display: flex;
+    // Keep the prefix on the title's first line when it wraps (D5).
+    align-items: flex-start;
+    min-width: 0;
+    width: 100%;
+  }
 
-      }
-    }
+  #sb-current-page {
+    flex: 1;
+    min-width: 0;
 
-    #sb-current-page {
-      flex: 1;
+    text-align: left;
+    display: block;
 
+    -webkit-app-region: drag;
+
+    // The title editor is a wrapping `<textarea>` (D5), capped at 2 lines.
+    .sb-input {
+      font-family: var(--ui-font);
+      font-size: inherit;
+      font-weight: bold;
+      line-height: 1.35;
+      color: inherit;
+      background-color: transparent;
+      padding: 0;
+      width: 100%;
+      border: 0;
+      border-radius: 0;
+      outline: none;
+      resize: none;
       overflow: hidden;
-      white-space: nowrap;
-      text-align: left;
-      display: block;
+      caret-color: var(--editor-caret-color);
 
-      -webkit-app-region: drag;
+      // Grow block-size with wrapped lines; unsupported browsers get a
+      // fixed 2-line box that scrolls.
+      field-sizing: content;
+      min-block-size: 1lh;
+      max-block-size: 2lh;
 
-      .sb-page-name {
-        position: relative;
-        display: block;
+      @supports not (field-sizing: content) {
+        height: 2lh;
+        overflow-y: auto;
       }
 
-      .sb-page-name:not(.sb-page-name-focused) .sb-input {
-        color: transparent;
-      }
-
-      .sb-page-name-display {
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-        // It inherits the drag region from #sb-current-page and sits on top of
-        // the input; native drag regions ignore pointer-events, so a drag here
-        // would swallow clicks on the title in Electron and window-controls PWAs
-        -webkit-app-region: no-drag;
-        font-family: var(--ui-font);
-        font-size: inherit;
-        font-weight: bold;
-        letter-spacing: -0.02em;
-        line-height: 1.35;
-        white-space: pre;
-        overflow: hidden;
-        display: flex;
-      }
-
-      // A long name gives up its folder first, cut from the left
-      // ("…Features/Workbench/Scripts"), so the page's own name stays whole.
-      // The ellipsis lands on the left because the folder box is right-to-left;
-      // the <bdi> inside keeps the path itself reading left to right.
-      .sb-page-name-folder {
-        color: var(--top-page-folder-color);
-        flex: 0 1 auto;
-        min-width: 0;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        direction: rtl;
-
-        > bdi {
-          direction: ltr;
-          unicode-bidi: isolate;
-        }
-      }
-
-      .sb-page-name-leaf {
-        flex: 0 0 auto;
-        max-width: 100%;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-
-      .sb-input {
-        font-family: var(--ui-font);
-        font-size: inherit;
-        font-weight: bold;
-        letter-spacing: -0.02em;
-        line-height: 1.35;
-        color: inherit;
-        background-color: transparent;
-        padding: 0;
-        width: 100%;
-        border: 0;
-        border-radius: 0;
-        outline: none;
-        overflow-x: hidden;
-        text-overflow: ellipsis;
-        caret-color: var(--editor-caret-color);
-
-        &:focus {
-          box-shadow: none;
-        }
+      &:focus {
+        box-shadow: none;
       }
     }
   }
@@ -152,17 +106,21 @@
     flex: 0 0 auto;
     text-align: right;
 
-    &.hamburger button.expander {
+    // Non-profile action buttons are `m3e-icon-button`; the profile avatar
+    // stays a native `<button>` (top_bar.tsx's `ActionButton.native`) — both
+    // need the same hamburger-collapse treatment below.
+    &.hamburger :is(button, m3e-icon-button).expander {
       display: none;
     }
   }
 
-  // Make room for a long page name while it is being edited; the bottom bar
-  // sits outside the row, so it stays
-  .sb-page-name-expanded .sb-actions:not(.bottom-bar) {
-    display: none;
-  }
-
+  // m3e-circular-progress-indicator (top_bar.tsx's SyncProgressIndicator)
+  // replaces the old hand-rolled conic-gradient/radial-gradient circle.
+  // Diameter/thickness shrunk from the component's own defaults
+  // (40px/4px, progress-indicator.md) back down to this app bar's original
+  // 24px footprint; foreground color picked per sync-vs-index type via the
+  // wrapper's `.progress-${type}` class (top_bar.tsx), same
+  // --progress-*-color tokens (theme.scss) the old conic-gradient used.
   .progress-wrapper {
     position: relative;
     display: flex;
@@ -172,6 +130,28 @@
     margin-right: 6px;
     padding: 4px;
     background-color: var(--top-background-color);
+
+    m3e-circular-progress-indicator {
+      --m3e-circular-flat-progress-indicator-diameter: 24px;
+      --m3e-circular-progress-indicator-thickness: 3px;
+      --m3e-progress-indicator-track-color: var(--progress-background-color);
+      font-size: 8px;
+    }
+
+    &.progress-sync m3e-circular-progress-indicator {
+      --m3e-progress-indicator-color: var(--progress-sync-color);
+    }
+
+    &.progress-index m3e-circular-progress-indicator {
+      --m3e-progress-indicator-color: var(--progress-index-color);
+    }
+  }
+
+  // Sustained-offline chip (top_bar.tsx): the chip has no color-role
+  // attribute, so its two setters take the theme's error role.
+  .sb-offline-chip {
+    --m3e-outlined-chip-outline-color: var(--md-sys-color-error);
+    --m3e-chip-label-text-color: var(--md-sys-color-error);
   }
 
   // Shown next to the ring during the first boot only, while the space is
@@ -180,33 +160,6 @@
     font-size: 12px;
     color: var(--subtle-color);
     white-space: nowrap;
-  }
-
-  .progress-bar {
-    position: relative;
-    width: 24px;
-    height: 24px;
-    font-size: 8px;
-  }
-
-  .progress-ring {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-  }
-
-  .progress-hole {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 19px;
-    height: 19px;
-    border-radius: 50%;
-    background-color: var(--top-background-color);
-    display: flex;
-    justify-content: center;
-    align-items: center;
   }
 }
 
@@ -312,7 +265,9 @@
 
     max-height: 2.2rem;
 
-    button {
+    // Non-profile action buttons are `m3e-icon-button`; the profile avatar
+    // stays a native `<button>` — both need this same collapse styling.
+    :is(button, m3e-icon-button) {
       &.expander {
         display: initial;
       }
@@ -338,7 +293,7 @@
     &.open:hover {
       max-height: calc(100vh - 24px);
 
-      button {
+      :is(button, m3e-icon-button) {
         opacity: 1;
         transform: translateY(0) translateX(0);
       }
@@ -355,7 +310,7 @@
     box-shadow: 0px 4px 8px black;
     justify-content: space-around;
 
-    button {
+    :is(button, m3e-icon-button) {
       padding: 1em;
       margin: 0;
       height: unset;
@@ -421,3 +376,50 @@
     }
   }
 }
+
+// Live since CS-6 (client/editor_ui.tsx renders FloatingToolbar). Bottom
+// offset padded for the safe-area inset; kept clear of `.sb-notifications`
+// (top: 60px, growing down) and `.sb-resizer-bhs` via z-index + its own
+// bottom-right anchor.
+.sb-floating-toolbar {
+  position: fixed;
+  right: 24px;
+  bottom: max(24px, env(safe-area-inset-bottom, 0px) + 24px);
+  z-index: 30;
+}
+
+// Narrow screens: the toolbar lies horizontal (chrome_model's `vertical`),
+// and `#sb-main` stops above it instead of text scrolling underneath it.
+// Same breakpoint as MOBILE_MEDIA_QUERY (client/lib/mobile.ts).
+@media only screen and (max-width: 600px) {
+  #sb-main {
+    padding-bottom: calc(
+      var(--sb-floating-toolbar-height, 64px) + 8px +
+        max(24px, env(safe-area-inset-bottom, 0px) + 24px)
+    );
+  }
+}
+
+// App-bar kebab menu (#sb-app-bar-menu): m3e-menu-item's shadow `.wrapper`
+// is missing `min-width: 0` (upstream @m3e/web v2.7.3 bug), so a long label
+// floors the menu's width instead of shrinking into it and its own
+// ellipsis never fires. Capping the label's own max-width (rather than
+// zeroing it) caps what it contributes to that floor, letting short labels
+// stay tight and long ones ellipsize.
+
+#sb-app-bar-menu {
+  --m3e-menu-container-max-width: min(280px, calc(100vw - 32px));
+
+  .sb-app-bar-menu-label {
+    display: block;
+    min-width: 100%;
+    // The cap: shorter than the container's own max-width so a genuinely
+    // long label still has room to hit `text-overflow: ellipsis` before
+    // running into the container ceiling above.
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+

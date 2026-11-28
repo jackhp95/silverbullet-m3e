@@ -29,6 +29,10 @@ export const LOCAL_VARIABLES: ReadonlySet<string> = new Set([
   "--admonition-*",
   "--heat-*",
   "--gv-*",
+  // m3e fork: Material roles and component tokens published by <m3e-theme>
+  // and @m3e/web, not by theme.scss
+  "--md-sys-*",
+  "--m3e-*",
 ]);
 
 /**

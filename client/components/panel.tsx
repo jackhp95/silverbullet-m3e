@@ -145,6 +145,8 @@ function IFramePanel({
   return (
     <div className="sb-panel" style={{ flex: config.mode }}>
       <iframe
+        className="border-0 w-full h-full p-0 m-0"
+        title="Plug panel"
         srcDoc={html}
         ref={iFrameRef}
         data-slot={slot}

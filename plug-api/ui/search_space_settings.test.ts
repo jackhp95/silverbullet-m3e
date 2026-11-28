@@ -63,9 +63,10 @@ function view(
   );
 }
 
-const rebuildButton = /<button[^>]*>Rebuild search index/;
-const disabledRebuild = /<button[^>]*disabled[^>]*>Rebuild search index/;
-const disabledBox = /<input(?=[^>]*\bdisabled)[^>]*type="checkbox"/;
+// m3e fork: `Button`/`Checkbox` render `<m3e-button>`/`<m3e-checkbox>`
+const rebuildButton = /<m3e-button[^>]*>Rebuild search index/;
+const disabledRebuild = /<m3e-button[^>]*disabled[^>]*>Rebuild search index/;
+const disabledBox = /<m3e-checkbox(?=[^>]*\bdisabled)/;
 
 test("while loading the box is disabled with the host's loading help", () => {
   const html = view({ info: undefined });

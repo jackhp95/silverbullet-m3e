@@ -1,0 +1,384 @@
+{
+  "A1": {
+    "resolved": "2.12.1",
+    "range": "2.12.1",
+    "target": "2.12.1"
+  },
+  "A2": {
+    "unregistered": [],
+    "importedModules": [
+      "app-bar",
+      "breadcrumb",
+      "button",
+      "card",
+      "checkbox",
+      "chips",
+      "dialog",
+      "form-field",
+      "icon",
+      "icon-button",
+      "list",
+      "menu",
+      "progress-indicator",
+      "search",
+      "snackbar",
+      "tabs",
+      "textarea-autosize",
+      "theme",
+      "toolbar"
+    ]
+  },
+  "A3": [
+    {
+      "file": "client/components/basic_modals.tsx",
+      "line": 150,
+      "tag": "m3e-button",
+      "issue": "attribute \"return-value\" not on CEM declaration"
+    },
+    {
+      "file": "client/components/basic_modals.tsx",
+      "line": 150,
+      "tag": "m3e-button",
+      "issue": "attribute \"children:\" not on CEM declaration"
+    }
+  ],
+  "tagsUsed": {
+    "m3e-form-field": 2,
+    "m3e-button": 8,
+    "m3e-dialog-action": 6,
+    "m3e-dialog": 3,
+    "m3e-search-view": 1,
+    "m3e-list": 3,
+    "m3e-list-item": 2,
+    "m3e-toolbar": 1,
+    "m3e-icon-button": 9,
+    "m3e-icon": 6,
+    "m3e-textarea-autosize": 1,
+    "m3e-circular-progress-indicator": 2,
+    "m3e-app-bar": 1,
+    "m3e-theme": 1,
+    "m3e-chip": 2,
+    "m3e-breadcrumb": 2,
+    "m3e-breadcrumb-item": 2,
+    "m3e-menu-trigger": 2,
+    "m3e-menu-item": 2,
+    "m3e-menu": 2,
+    "m3e-menu-item-radio": 1,
+    "m3e-search-bar": 1,
+    "m3e-list-action": 1,
+    "m3e-checkbox": 1,
+    "m3e-linear-progress-indicator": 1,
+    "m3e-tabs": 1,
+    "m3e-tab": 1
+  },
+  "C": [
+    {
+      "id": "C8",
+      "file": "client/codemirror/admonition.ts",
+      "line": 128,
+      "text": "class: \"sb-admonition border-l-4! border-solid pl-[5px]\","
+    },
+    {
+      "id": "C7",
+      "file": "client/codemirror/code_copy.ts",
+      "line": 44,
+      "text": "\"sb-code-copy-button size-7 border-0 m-0.5 mt-1.5 p-[5px] cursor-pointer\";"
+    },
+    {
+      "id": "C8",
+      "file": "client/codemirror/code_copy.ts",
+      "line": 44,
+      "text": "\"sb-code-copy-button size-7 border-0 m-0.5 mt-1.5 p-[5px] cursor-pointer\";"
+    },
+    {
+      "id": "C7",
+      "file": "client/codemirror/footnote.ts",
+      "line": 44,
+      "text": "\"sb-footnote-ref border rounded-[3px] px-0.5 text-[0.75em] inline-flex items-center align-middle cursor-pointer\";"
+    },
+    {
+      "id": "C8",
+      "file": "client/codemirror/footnote.ts",
+      "line": 44,
+      "text": "\"sb-footnote-ref border rounded-[3px] px-0.5 text-[0.75em] inline-flex items-center align-middle cursor-pointer\";"
+    },
+    {
+      "id": "C7",
+      "file": "client/codemirror/inline_content.ts",
+      "line": 156,
+      "text": "cssClasses: [\"sb-inline-content\", \"m-0\", \"overflow-hidden\"],"
+    },
+    {
+      "id": "C7",
+      "file": "client/codemirror/inline_content.ts",
+      "line": 165,
+      "text": "cssClasses: [\"sb-inline-content\", \"m-0\", \"overflow-hidden\"],"
+    },
+    {
+      "id": "C8",
+      "file": "client/codemirror/list.ts",
+      "line": 59,
+      "text": "\"cm-list-bullet text-[color:var(--editor-list-bullet-color,inherit)] whitespace-nowrap\";"
+    },
+    {
+      "id": "C8",
+      "file": "client/codemirror/loading_widget.ts",
+      "line": 26,
+      "text": "\"sb-loading-widget items-center gap-[0.4em] opacity-70 align-middle \" +"
+    },
+    {
+      "id": "C4",
+      "file": "client/codemirror/loading_widget.ts",
+      "line": 27,
+      "text": "\"text-[color:var(--top-loading-color,#888)] \" +"
+    },
+    {
+      "id": "C8",
+      "file": "client/codemirror/loading_widget.ts",
+      "line": 27,
+      "text": "\"text-[color:var(--top-loading-color,#888)] \" +"
+    },
+    {
+      "id": "C8",
+      "file": "client/codemirror/loading_widget.ts",
+      "line": 29,
+      "text": "? \"sb-loading-widget-block flex py-[0.2em]\""
+    },
+    {
+      "id": "C8",
+      "file": "client/codemirror/loading_widget.ts",
+      "line": 42,
+      "text": "\"sb-loading-spinner inline-block size-[0.9em] border-2 border-solid \" +"
+    },
+    {
+      "id": "C7",
+      "file": "client/codemirror/loading_widget.ts",
+      "line": 44,
+      "text": "\"rounded-full animate-[spin_0.8s_linear_infinite] box-border\";"
+    },
+    {
+      "id": "C8",
+      "file": "client/codemirror/loading_widget.ts",
+      "line": 44,
+      "text": "\"rounded-full animate-[spin_0.8s_linear_infinite] box-border\";"
+    },
+    {
+      "id": "C8",
+      "file": "client/codemirror/lua_widget.ts",
+      "line": 284,
+      "text": "div.className += \" sb-lua-directive-inline inline p-[2px]\";"
+    },
+    {
+      "id": "C8",
+      "file": "client/codemirror/lua_widget.ts",
+      "line": 328,
+      "text": "div.className += \" sb-lua-directive-inline inline p-[2px]\";"
+    },
+    {
+      "id": "C8",
+      "file": "client/codemirror/lua_widget.ts",
+      "line": 567,
+      "text": "content.className = \"sb-lua-card-content max-h-[500px] overflow-y-auto\";"
+    },
+    {
+      "id": "C8",
+      "file": "client/codemirror/task.ts",
+      "line": 36,
+      "text": "\"w-[3ch]\","
+    },
+    {
+      "id": "C2",
+      "file": "client/codemirror/top_bottom_panels.ts",
+      "line": 251,
+      "text": "div.style.minHeight = `${cachedHeight}px`;"
+    },
+    {
+      "id": "C2",
+      "file": "client/codemirror/top_bottom_panels.ts",
+      "line": 276,
+      "text": "div.style.minHeight = \"\";"
+    },
+    {
+      "id": "C7",
+      "file": "client/components/panel.tsx",
+      "line": 137,
+      "text": "className=\"border-0 w-full h-full p-0 m-0\""
+    },
+    {
+      "id": "C8",
+      "file": "client/html/setup.html",
+      "line": 11,
+      "text": "<body class=\"sb-standalone sb-page max-w-[720px] mx-auto py-8 px-4\">"
+    },
+    {
+      "id": "C8",
+      "file": "client/html/spaces.html",
+      "line": 11,
+      "text": "<body class=\"sb-standalone sb-page max-w-[720px] mx-auto py-8 px-4\">"
+    },
+    {
+      "id": "C2",
+      "file": "client/m3e_chrome/plug_modal.tsx",
+      "line": 23,
+      "text": "style={{"
+    },
+    {
+      "id": "C2",
+      "file": "client/m3e_chrome/plug_modal.tsx",
+      "line": 32,
+      "text": "style={{"
+    },
+    {
+      "id": "C4",
+      "file": "client/m3e_chrome/use_app_chrome.ts",
+      "line": 23,
+      "text": "const FALLBACK_ACCENT = \"#3569b8\";"
+    },
+    {
+      "id": "C4",
+      "file": "client/spaces_ui/theme_root.ts",
+      "line": 15,
+      "text": "const STANDALONE_SEED = \"#3569b8\";"
+    },
+    {
+      "id": "C8",
+      "file": "client/style.ts",
+      "line": 62,
+      "text": "{ tag: ct.SubscriptTag, class: \"sb-sub align-sub text-[smaller]\" },"
+    },
+    {
+      "id": "C8",
+      "file": "client/style.ts",
+      "line": 63,
+      "text": "{ tag: ct.SuperscriptTag, class: \"sb-sup align-super text-[smaller]\" },"
+    },
+    {
+      "id": "C5",
+      "file": "client/styles/colors.scss",
+      "line": 190,
+      "text": "border-radius: var(--md-sys-shape-corner-value-small, 8px);"
+    },
+    {
+      "id": "C4",
+      "file": "client/styles/colors.scss",
+      "line": 193,
+      "text": "color-mix(in srgb, var(--md-sys-color-shadow, #000) 30%, transparent),"
+    },
+    {
+      "id": "C4",
+      "file": "client/styles/colors.scss",
+      "line": 195,
+      "text": "color-mix(in srgb, var(--md-sys-color-shadow, #000) 15%, transparent);"
+    },
+    {
+      "id": "C5",
+      "file": "client/styles/colors.scss",
+      "line": 201,
+      "text": "border-radius: var(--md-sys-shape-corner-value-extra-small, 4px);"
+    },
+    {
+      "id": "C3",
+      "file": "client/styles/colors.scss",
+      "line": 223,
+      "text": "background-color: var(--sb-autocomplete-selected-color) !important;"
+    },
+    {
+      "id": "C3",
+      "file": "client/styles/colors.scss",
+      "line": 224,
+      "text": "color: var(--sb-autocomplete-on-selected-color) !important;"
+    },
+    {
+      "id": "C5",
+      "file": "client/styles/components.scss",
+      "line": 200,
+      "text": "--m3e-chip-label-text-font-size: 10px;"
+    },
+    {
+      "id": "C5",
+      "file": "client/styles/components.scss",
+      "line": 205,
+      "text": "border-radius: 4px;"
+    },
+    {
+      "id": "C5",
+      "file": "client/styles/editor.scss",
+      "line": 256,
+      "text": "border-radius: var(--md-sys-shape-corner-value-small, 8px);"
+    },
+    {
+      "id": "C4",
+      "file": "client/styles/editor.scss",
+      "line": 259,
+      "text": "color-mix(in srgb, var(--md-sys-color-shadow, #000) 30%, transparent),"
+    },
+    {
+      "id": "C4",
+      "file": "client/styles/editor.scss",
+      "line": 261,
+      "text": "color-mix(in srgb, var(--md-sys-color-shadow, #000) 15%, transparent);"
+    },
+    {
+      "id": "C5",
+      "file": "client/styles/editor.scss",
+      "line": 854,
+      "text": "border-radius: 5px;"
+    },
+    {
+      "id": "C5",
+      "file": "client/styles/modals.scss",
+      "line": 57,
+      "text": "border-radius: 4px;"
+    },
+    {
+      "id": "C3",
+      "file": "client/styles/theme.scss",
+      "line": 376,
+      "text": "width: var(--admonition-width) !important;"
+    },
+    {
+      "id": "C5",
+      "file": "client/styles/top.scss",
+      "line": 126,
+      "text": "font-size: 8px;"
+    },
+    {
+      "id": "C5",
+      "file": "client/styles/top.scss",
+      "line": 303,
+      "text": "border-radius: 16px;"
+    },
+    {
+      "id": "C5",
+      "file": "client/styles/top.scss",
+      "line": 325,
+      "text": "font-size: 18px;"
+    }
+  ],
+  "C6": [
+    {
+      "file": "client/styles/components.scss",
+      "line": 62,
+      "sel": ".sb-button-danger {",
+      "count": 8
+    },
+    {
+      "file": "client/styles/components.scss",
+      "line": 195,
+      "sel": ".sb-badge {",
+      "count": 7
+    },
+    {
+      "file": "client/styles/modals.scss",
+      "line": 62,
+      "sel": ".sb-button-error {",
+      "count": 8
+    },
+    {
+      "file": "client/styles/top.scss",
+      "line": 122,
+      "sel": "m3e-circular-progress-indicator {",
+      "count": 3
+    }
+  ]
+}

@@ -38,7 +38,11 @@
   max-height: calc(7 * var(--sb-nav-row-height));
 }
 
-.sb-nav-close {
+// The page-widget strip's own close button (page_widget_frame.tsx, out of
+// this slice's scope) is still a plain <button> -- this sizing stays as-is
+// for it. The panel header's close button (below) is an `m3e-icon-button`
+// now and owns its own box model via its `size` attribute instead.
+.sb-page-widget-tools .sb-nav-close {
   flex: 0 0 auto;
   background: transparent;
   border: 0;
@@ -49,7 +53,7 @@
   padding: 0 2px;
 }
 
-.sb-nav-close:hover {
+.sb-page-widget-tools .sb-nav-close:hover {
   color: var(--modal-header-label-color);
 }
 
@@ -63,6 +67,9 @@
 }
 
 .sb-nav-header {
+  // Lets the row below react to the panel's own width (a docked sidebar is
+  // ~260px; the modal is far wider), not the viewport's.
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -82,7 +89,9 @@
 
 .sb-nav-header-row {
   display: flex;
-  align-items: baseline;
+  // Centre, not baseline: the search bar is a 56px pill whose text baseline
+  // is deep inside it, so baseline alignment dropped the title off its edge.
+  align-items: center;
   gap: 6px;
   // A dock this narrow can still shrink the input (min-width: 0 below); the
   // row itself must not overflow it.
@@ -193,6 +202,32 @@
   white-space: nowrap;
 }
 
+// The search-style filter field's chrome: `m3e-search-bar` wraps the actual
+// `<input>` (see nav_root.tsx) and, being the direct flex child of
+// `.sb-nav-header-row` now, is what needs to grow/shrink in that row.
+.sb-nav-search-bar {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+// A narrow panel (the docked sidebar) puts the title and its buttons on one
+// line and gives the filter the full width under them, instead of squeezing
+// the filter to a stub beside them.
+@container (max-width: 22rem) {
+  .sb-nav-header-row {
+    flex-wrap: wrap;
+  }
+
+  .sb-nav-title {
+    flex: 1 1 auto;
+  }
+
+  .sb-nav-search-bar {
+    order: 1;
+    flex: 1 0 100%;
+  }
+}
+
 .sb-nav-input {
   flex: 1 1 auto;
   min-width: 0;
@@ -220,10 +255,18 @@
   margin-left: auto;
 }
 
-.sb-nav-actions,
+// `.sb-dock-button` and the header row's own `.sb-nav-close` are
+// `m3e-icon-button`s (dock_menu.tsx, nav_root.tsx) -- sizing/color/hover
+// state-layer are the component's own (`size="small"`), per the m3e styling
+// ladder. Only the flex-item layout concerns stay here.
 .sb-dock-button,
-.sb-page-widget-tools .sb-nav-close,
 .sb-nav-header-row .sb-nav-close {
+  flex: 0 0 auto;
+  align-self: center;
+}
+
+// 3.0's ⋯ view-actions trigger is still a plain <button>.
+.sb-nav-actions {
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
@@ -236,9 +279,6 @@
   border: 0;
   line-height: 1;
   cursor: pointer;
-}
-
-.sb-nav-actions {
   color: var(--subtle-color);
 }
 
@@ -590,8 +630,26 @@
     pointer-events: none;
   }
 
-  .sb-dock-menu-anchor {
+  .sb-dock-menu-anchor,
+  .sb-dock-button {
     grid-area: dock;
+  }
+
+  // m3e reskin: the filter is slotted into an `m3e-search-bar`, which takes
+  // the filter area and draws the field; the bare input inside it doesn't.
+  .sb-nav-search-bar {
+    grid-area: filter;
+  }
+
+  .sb-nav-search-bar .sb-nav-input {
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+
+    &:focus-visible {
+      box-shadow: none;
+    }
   }
 
   .sb-nav-header-row .sb-nav-close {

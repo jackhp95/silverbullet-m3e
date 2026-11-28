@@ -147,14 +147,22 @@ export function inlineContentPlugin(client: Client) {
                     return {
                       _isWidget: true,
                       display: "block",
-                      cssClasses: ["sb-inline-content"],
+                      cssClasses: [
+                        "sb-inline-content",
+                        "m-0",
+                        "overflow-hidden",
+                      ],
                       ...content,
                     };
                   } catch (e: any) {
                     return {
                       _isWidget: true,
                       display: "block",
-                      cssClasses: ["sb-inline-content"],
+                      cssClasses: [
+                        "sb-inline-content",
+                        "m-0",
+                        "overflow-hidden",
+                      ],
                       markdown: `**Error:** ${e.message}`,
                     };
                   }

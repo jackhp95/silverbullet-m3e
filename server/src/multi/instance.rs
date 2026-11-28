@@ -62,7 +62,7 @@ pub struct InstanceDeps {
     pub metrics: Option<Arc<crate::metrics::Metrics>>,
     /// Authentication source for every instance built by this manager.
     pub auth: InstanceAuth,
-    pub version: String,
+    pub version: ServerVersion,
     pub main_port: u16,
     pub disable_service_worker: bool,
     /// Process-global shell kill switch from `SB_SHELL_BACKEND` (see
@@ -568,7 +568,7 @@ fn try_build_parts(
         bundled_repositories,
         space_folder_path: folder_str,
         client_space_path,
-        version: ServerVersion::Static(deps.version.clone()),
+        version: deps.version.clone(),
         host_url_prefix: prefix.to_string(),
         additional_head_html: config.head_html.clone(),
         theme_color: config.theme_color.clone(),

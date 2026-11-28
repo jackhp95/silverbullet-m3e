@@ -1,5 +1,7 @@
 import { Icon } from "@silverbulletmd/silverbullet/ui";
 import { Button } from "@silverbulletmd/silverbullet/ui";
+// `Button` renders `m3e-button` — see plug-api/ui/button.tsx's doc comment.
+import "@m3e/web/button";
 import type { ComponentChildren } from "preact";
 
 type Props = {

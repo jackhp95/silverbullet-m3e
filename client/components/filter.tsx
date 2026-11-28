@@ -7,6 +7,7 @@ import { deepEqual } from "../../plug-api/lib/json.ts";
 import { fuzzySearchAndSort } from "../lib/fuzzy_search.ts";
 import { shouldFocusModalFilter } from "../lib/mobile.ts";
 import { AlwaysShownModal } from "./basic_modals.tsx";
+import { SearchIcon } from "./chrome_icons.tsx";
 
 /** An option for typed text that isn't in the list; `isNew` tells it apart */
 export function newEntry(name: string, hint?: string): FilterOption {
@@ -131,99 +132,110 @@ export function FilterList({
         >
           <div className="sb-nav-header-row">
             <label className="sb-nav-title">{label}</label>
-            <input
-              ref={inputRef}
-              className="sb-nav-input"
-              type="text"
-              autofocus={autofocus}
-              autocapitalize="off"
-              autocorrect="off"
-              spellcheck={false}
-              value={text}
-              placeholder={placeholder}
-              onInput={(e) => setText(e.currentTarget.value)}
-              onKeyDown={(e) => {
-                // While composing with an IME (e.g. selecting a CJK candidate),
-                // let the input/IME handle every key — don't select/navigate.
-                if (e.isComposing) {
-                  return;
-                }
-                if (e.key === "Enter") {
-                  e.preventDefault();
-                  onSelect(
-                    e.shiftKey && allowNew && text
-                      ? newEntry(text)
-                      : matchingOptions[selectedOption],
-                  );
-                  return;
-                }
-                if (e.key === "Escape") {
-                  e.preventDefault();
-                  onSelect(undefined);
-                  return;
-                }
-                if (e.key === "ArrowUp" || (e.ctrlKey && e.key === "p")) {
-                  setSelectionOption(Math.max(0, selectedOption - 1));
-                } else if (
-                  e.key === "ArrowDown" ||
-                  (e.ctrlKey && e.key === "n")
-                ) {
-                  setSelectionOption(
-                    Math.min(matchingOptions.length - 1, selectedOption + 1),
-                  );
-                } else if (e.key === "PageUp") {
-                  setSelectionOption(Math.max(0, selectedOption - 5));
-                } else if (e.key === "PageDown") {
-                  setSelectionOption(
-                    Math.min(matchingOptions.length - 1, selectedOption + 5),
-                  );
-                } else if (e.key === "Home") {
-                  setSelectionOption(0);
-                } else if (e.key === "End") {
-                  setSelectionOption(matchingOptions.length - 1);
-                } else if (
-                  e.key === " " &&
-                  completePrefix &&
-                  e.currentTarget.value === ""
-                ) {
-                  setText(completePrefix);
-                } else {
-                  return;
-                }
-                e.preventDefault();
-                setTimeout(() => {
-                  selectedElementRef.current?.scrollIntoView({
-                    block: "nearest",
-                  });
-                });
-              }}
-              onKeyUp={(e) => {
-                if (e.code === "Space" && e.altKey) {
-                  if (matchingOptions.length > 0) {
-                    const value = e.currentTarget.value.trimEnd();
-                    const option = matchingOptions[0];
-                    if (
-                      option.name.toLowerCase().startsWith(value.toLowerCase())
-                    ) {
-                      let nextSlash = option.name.indexOf(
-                        "/",
-                        value.length + 1,
-                      );
-                      if (nextSlash === -1) {
-                        nextSlash = Infinity;
-                      }
-                      setText(option.name.slice(0, nextSlash));
-                    } else {
-                      setText(`${option.name.split("/")[0]}/`);
-                    }
+            {/* m3e reskin: the same m3e-search-bar the navigator's filter
+                sits in (nav_root.tsx), since this box is built from the
+                navigator's classes. */}
+            <m3e-search-bar class="sb-nav-search-bar">
+              <span slot="leading" aria-hidden="true">
+                <SearchIcon />
+              </span>
+              <input
+                ref={inputRef}
+                className="sb-nav-input"
+                slot="input"
+                type="text"
+                autofocus={autofocus}
+                autocapitalize="off"
+                autocorrect="off"
+                spellcheck={false}
+                value={text}
+                placeholder={placeholder}
+                onInput={(e) => setText(e.currentTarget.value)}
+                onKeyDown={(e) => {
+                  // While composing with an IME (e.g. selecting a CJK candidate),
+                  // let the input/IME handle every key — don't select/navigate.
+                  if (e.isComposing) {
+                    return;
                   }
-                  return;
-                }
-                if (onKeyPress) {
-                  onKeyPress(e.currentTarget.value, e);
-                }
-              }}
-            />
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    onSelect(
+                      e.shiftKey && allowNew && text
+                        ? newEntry(text)
+                        : matchingOptions[selectedOption],
+                    );
+                    return;
+                  }
+                  if (e.key === "Escape") {
+                    e.preventDefault();
+                    onSelect(undefined);
+                    return;
+                  }
+                  if (e.key === "ArrowUp" || (e.ctrlKey && e.key === "p")) {
+                    setSelectionOption(Math.max(0, selectedOption - 1));
+                  } else if (
+                    e.key === "ArrowDown" ||
+                    (e.ctrlKey && e.key === "n")
+                  ) {
+                    setSelectionOption(
+                      Math.min(matchingOptions.length - 1, selectedOption + 1),
+                    );
+                  } else if (e.key === "PageUp") {
+                    setSelectionOption(Math.max(0, selectedOption - 5));
+                  } else if (e.key === "PageDown") {
+                    setSelectionOption(
+                      Math.min(matchingOptions.length - 1, selectedOption + 5),
+                    );
+                  } else if (e.key === "Home") {
+                    setSelectionOption(0);
+                  } else if (e.key === "End") {
+                    setSelectionOption(matchingOptions.length - 1);
+                  } else if (
+                    e.key === " " &&
+                    completePrefix &&
+                    e.currentTarget.value === ""
+                  ) {
+                    setText(completePrefix);
+                  } else {
+                    return;
+                  }
+                  e.preventDefault();
+                  setTimeout(() => {
+                    selectedElementRef.current?.scrollIntoView({
+                      block: "nearest",
+                    });
+                  });
+                }}
+                onKeyUp={(e) => {
+                  if (e.code === "Space" && e.altKey) {
+                    if (matchingOptions.length > 0) {
+                      const value = e.currentTarget.value.trimEnd();
+                      const option = matchingOptions[0];
+                      if (
+                        option.name
+                          .toLowerCase()
+                          .startsWith(value.toLowerCase())
+                      ) {
+                        let nextSlash = option.name.indexOf(
+                          "/",
+                          value.length + 1,
+                        );
+                        if (nextSlash === -1) {
+                          nextSlash = Infinity;
+                        }
+                        setText(option.name.slice(0, nextSlash));
+                      } else {
+                        setText(`${option.name.split("/")[0]}/`);
+                      }
+                    }
+                    return;
+                  }
+                  if (onKeyPress) {
+                    onKeyPress(e.currentTarget.value, e);
+                  }
+                }}
+              />
+            </m3e-search-bar>
           </div>
         </div>
         {helpText && (

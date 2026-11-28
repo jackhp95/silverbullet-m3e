@@ -98,8 +98,9 @@ test("typed cells render callback values as booleans, safe URLs, and literal tex
   );
   expect(html).not.toContain('role="img"');
   expect(html).toContain('aria-label="false"');
-  expect(html).toContain('type="checkbox"');
-  expect(html).toContain('class="sb-checkbox"');
+  // m3e fork: `Checkbox` renders `<m3e-checkbox>`
+  expect(html).toContain("<m3e-checkbox");
+  expect(html).toContain('class="m3e-checkbox"');
   expect(html).toContain("disabled");
   expect(html).toContain('href="https://example.com/display"');
   expect(html).not.toContain('href="https://example.com/raw"');

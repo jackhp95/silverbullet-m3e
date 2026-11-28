@@ -2,30 +2,84 @@ import { h } from "preact";
 import { render } from "preact-render-to-string";
 import { expect, test } from "vitest";
 import {
+  Alert,
+  Badge,
   Button,
+  Checkbox,
   Input,
   Progress,
   SegmentedControl,
+  Select,
   Tabs,
   UrlPrefixInput,
 } from "./index.ts";
 
-test("Button primary emits both classes and merges consumer class", () => {
+test("Button renders m3e-button, primary emits both classes and merges consumer class", () => {
   const html = render(h(Button, { variant: "primary", class: "x" }, "Ok"));
+  expect(html).toContain("<m3e-button");
   expect(html).toContain("sb-button sb-button-primary x");
-  expect(html).toContain(">Ok</button>");
+  expect(html).toContain('variant="filled"');
+  expect(html).toContain(">Ok</m3e-button>");
   expect(html).toContain('type="button"');
+});
+
+test("Button danger/icon variants map to m3e-button variants + class hooks", () => {
+  const danger = render(h(Button, { variant: "danger" }, "D"));
+  expect(danger).toContain("sb-button-danger");
+  expect(danger).toContain('variant="filled"');
+
+  const icon = render(h(Button, { variant: "icon" }, "I"));
+  expect(icon).toContain("sb-button-icon");
+  expect(icon).toContain('variant="text"');
+});
+
+test("Button default variant renders outlined m3e-button", () => {
+  const html = render(h(Button, {}, "Ok"));
+  expect(html).toContain('variant="outlined"');
+  expect(html).toContain("sb-button");
+});
+
+test("Input wraps in m3e-form-field by default", () => {
+  const html = render(h(Input, { value: "hi" }));
+  expect(html).toContain("<m3e-form-field");
+  expect(html).toContain('type="text"');
+  expect(html).toContain('value="hi"');
+});
+
+test("Input bare renders a plain sb-input with default type text, no wrapper", () => {
+  const html = render(h(Input, { value: "hi", bare: true }));
+  expect(html).not.toContain("m3e-form-field");
+  expect(html).toContain('class="sb-input"');
+  expect(html).toContain('type="text"');
 });
 
 test("Input renders cleanly when onConfirm/onExit are provided", () => {
   const html = render(
-    h(Input, { value: "hi", onConfirm: () => {}, onExit: () => {} }),
+    h(Input, {
+      value: "hi",
+      bare: true,
+      onConfirm: () => {},
+      onExit: () => {},
+    }),
   );
   expect(html).toContain('class="sb-input"');
   expect(html).toContain('value="hi"');
   // Callback props must not leak as DOM attributes
   expect(html).not.toContain("onConfirm");
   expect(html).not.toContain("onExit");
+});
+
+test("Select wraps options", () => {
+  const html = render(h(Select, {}, h("option", {}, "A")));
+  expect(html).toContain('class="sb-select"');
+  expect(html).toContain(">A</option>");
+});
+
+test("Checkbox renders an m3e-checkbox with the checked attribute", () => {
+  const html = render(h(Checkbox, { checked: true }));
+  expect(html).toContain("<m3e-checkbox");
+  expect(html).toContain("m3e-checkbox");
+  expect(html).toContain("checked");
 });
 
 test("Tabs marks the active tab and wires per-item onSelect", () => {
@@ -35,16 +89,44 @@ test("Tabs marks the active tab and wires per-item onSelect", () => {
     { label: "B", active: true, onSelect: () => (picked = "b") },
   ];
   const html = render(h(Tabs, { items }));
+  expect(html).toContain("<m3e-tabs");
   expect(html).toContain("sb-tab sb-active");
-  expect(html).toContain('aria-selected="true"');
+  expect(html).toContain("selected");
+  // each tab carries its own handler
   items[0].onSelect();
   expect(picked).toBe("a");
 });
 
-test("Progress clamps value to a width percentage", () => {
-  expect(render(h(Progress, { value: 0.5 }))).toMatch(/width:\s*50%/);
-  expect(render(h(Progress, { value: 2 }))).toMatch(/width:\s*100%/);
-  expect(render(h(Progress, { value: -1 }))).toMatch(/width:\s*0%/);
+test("Tabs with href items renders plain nav anchors, not m3e-tab", () => {
+  const items = [
+    { label: "A", href: "#a", active: true },
+    { label: "B", href: "#b", active: false, dirty: true },
+  ];
+  const html = render(h(Tabs, { items }));
+  expect(html).toContain('role="navigation"');
+  expect(html).not.toContain("<m3e-tab");
+  expect(html).toContain('href="#a"');
+  expect(html).toContain("data-dirty");
+});
+
+test("Alert variant class", () => {
+  expect(render(h(Alert, { variant: "error" }, "e"))).toContain(
+    "sb-alert sb-alert-error",
+  );
+  expect(render(h(Alert, { variant: "warning" }, "w"))).toContain(
+    "sb-alert-warning",
+  );
+  expect(render(h(Alert, { variant: "info" }, "i"))).toContain("sb-alert-info");
+});
+
+test("Badge", () => {
+  expect(render(h(Badge, {}, "b"))).toContain('class="sb-badge">b<');
+});
+
+test("Progress clamps value to the m3e-linear-progress-indicator value attribute", () => {
+  expect(render(h(Progress, { value: 0.5 }))).toMatch(/value="50"/);
+  expect(render(h(Progress, { value: 2 }))).toMatch(/value="100"/);
+  expect(render(h(Progress, { value: -1 }))).toMatch(/value="0"/);
 });
 
 test("UrlPrefixInput shows the origin it is given, not the ambient one", () => {

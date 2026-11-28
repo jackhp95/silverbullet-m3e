@@ -68,7 +68,7 @@ export function fencedCodePlugin(client: Client) {
               );
               widgets.push(
                 Decoration.line({
-                  class: "sb-fenced-code-iframe",
+                  class: "sb-fenced-code-iframe bg-transparent",
                 }).range(firstLine.from),
               );
               widgets.push(
@@ -143,7 +143,7 @@ export function fencedCodePlugin(client: Client) {
               );
               widgets.push(
                 Decoration.line({
-                  class: "sb-fenced-code-iframe",
+                  class: "sb-fenced-code-iframe bg-transparent",
                 }).range(firstLine.from),
               );
               widgets.push(

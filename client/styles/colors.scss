@@ -36,12 +36,11 @@
 }
 
 #sb-main {
-
-  >.sb-panel:last-child {
+  .sb-panel:last-child {
     border-left: 1px solid var(--panel-border-color);
   }
 
-  >.sb-panel:first-child {
+  .sb-panel:first-child {
     border-right: 1px solid var(--panel-border-color);
   }
 
@@ -120,11 +119,6 @@
   background-color: var(--action-button-background-color);
   color: var(--action-button-color);
   cursor: pointer;
-}
-
-.sb-actions button.sb-enabled {
-  background-color: var(--top-border-color);
-  border-radius: 5px;
 }
 
 .sb-actions button:hover {
@@ -271,40 +265,62 @@
     }
   }
 
+  // @codemirror/autocomplete's completionTooltip only exposes classname
+  // hooks, not a DOM/tag swap, so this is a token-driven CSS reskin rather
+  // than a real m3e-menu/m3e-list-item swap.
   .cm-editor .cm-tooltip-autocomplete {
-    background-color: var(--root-background-color);
-    color: var(--modal-color);
-    // CodeMirror's own border is light-only: in dark the popup would melt into the page
-    border: 1px solid var(--modal-border-color);
+    // Named as local custom props so a getComputedStyle read can compare
+    // literal-vs-literal against --md-sys-color-* (e2e-verifiable) instead
+    // of fighting rgb()-vs-hex formatting on the resolved property.
+    --sb-autocomplete-surface-color: var(--md-sys-color-surface-container);
+    --sb-autocomplete-on-surface-color: var(--md-sys-color-on-surface);
+    background-color: var(--sb-autocomplete-surface-color);
+    color: var(--sb-autocomplete-on-surface-color);
+    border: none;
+    border-radius: var(--md-sys-shape-corner-value-small, 8px);
+    box-shadow:
+      0px 1px 2px 0px
+        color-mix(in srgb, var(--md-sys-color-shadow, #000) 30%, transparent),
+      0px 2px 6px 2px
+        color-mix(in srgb, var(--md-sys-color-shadow, #000) 15%, transparent);
+    overflow: hidden;
+    padding: 4px 0;
+
+    li {
+      margin: 0 4px;
+      border-radius: var(--md-sys-shape-corner-value-extra-small, 4px);
+    }
 
     li .cm-completionDetail {
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    li[aria-selected] .cm-completionDetail,
+    li:hover .cm-completionDetail {
+      color: inherit;
+    }
+
+    // `!important`: CM's own baseTheme injects a higher-specificity
+    // StyleModule rule for the selected item; this is the only way to
+    // out-rank it.
+    --sb-autocomplete-selected-color: var(--md-sys-color-secondary-container);
+    --sb-autocomplete-on-selected-color: var(
+      --md-sys-color-on-secondary-container
+    );
+
+    li[aria-selected],
+    li:hover {
+      background-color: var(--sb-autocomplete-selected-color) !important;
+      color: var(--sb-autocomplete-on-selected-color) !important;
+    }
+
+    .cm-completionDetail {
       color: var(--editor-completion-detail-color);
     }
 
     li[aria-selected] .cm-completionDetail,
     li:hover .cm-completionDetail {
       color: var(--editor-completion-detail-selected-color);
-    }
-
-    ul li[aria-selected] {
-      background: var(--editor-completion-selected-background-color);
-      color: var(--editor-completion-selected-color);
-    }
-
-    ul:hover li[aria-selected] {
-      background: transparent;
-      color: var(--modal-color);
-    }
-
-    // Its detail loses the fill too, or it stays light text on the page color
-    ul:hover li[aria-selected]:not(:hover) .cm-completionDetail {
-      color: var(--editor-completion-detail-color);
-    }
-
-    ul li:hover,
-    ul li[aria-selected]:hover {
-      background: var(--editor-completion-selected-background-color);
-      color: var(--editor-completion-selected-color);
     }
   }
 
@@ -331,6 +347,9 @@
   }
 }
 
+// Editing-mode decoration (codemirror/hashtag.ts); read-mode preview uses
+// the m3e-assist-chip rules below instead. Both paths are live, so both
+// rule sets stay.
 .sb-hashtag,
 .hashtag {
   color: var(--editor-hashtag-color);
@@ -365,6 +384,43 @@
 .sb-empty-result {
   color: var(--subtle-color);
   font-style: italic;
+}
+
+// Read-mode preview's tag pills. The chip itself supplies shape/border/
+// click affordance; this only picks the color.
+m3e-assist-chip[data-tag-name] {
+  --m3e-outlined-chip-outline-color: var(--editor-hashtag-border-color);
+  // --editor-hashtag-color is a fixed light value (main's old filled dark
+  // pill assumed a constant dark bg); on this outlined, unfilled chip it's
+  // unreadable in light theme. --root-color is main's own theme-aware body
+  // text color and stays readable against the page bg in both themes.
+  --m3e-chip-label-text-color: var(--root-color);
+  vertical-align: middle;
+}
+
+// Provenance-style tags mapped onto M3 system color roles by name.
+m3e-assist-chip[data-tag-name="task"],
+m3e-assist-chip[data-tag-name="event"] {
+  --m3e-outlined-chip-outline-color: var(--md-sys-color-primary);
+  --m3e-chip-label-text-color: var(--md-sys-color-primary);
+}
+
+m3e-assist-chip[data-tag-name="issue"],
+m3e-assist-chip[data-tag-name="ping"] {
+  --m3e-outlined-chip-outline-color: var(--md-sys-color-error);
+  --m3e-chip-label-text-color: var(--md-sys-color-error);
+}
+
+m3e-assist-chip[data-tag-name="approach"],
+m3e-assist-chip[data-tag-name="person"],
+m3e-assist-chip[data-tag-name="contact"] {
+  --m3e-outlined-chip-outline-color: var(--md-sys-color-secondary);
+  --m3e-chip-label-text-color: var(--md-sys-color-secondary);
+}
+
+m3e-assist-chip[data-tag-name="idea"] {
+  --m3e-outlined-chip-outline-color: var(--md-sys-color-tertiary);
+  --m3e-chip-label-text-color: var(--md-sys-color-tertiary);
 }
 
 .sb-at-mention {
@@ -417,6 +473,7 @@ tbody tr:nth-of-type(even) {
 .sb-line-blockquote {
   background-color: var(--editor-blockquote-background-color);
   color: var(--editor-blockquote-color);
+  border-left: 1px solid var(--editor-blockquote-border-color);
 }
 
 .sb-comment-block {
@@ -442,14 +499,13 @@ tbody tr:nth-of-type(even) {
   color: var(--editor-code-color);
 }
 
+// font-weight comes from a Tailwind class on the tag map, not here.
 .sb-directive-mark {
   color: var(--editor-directive-mark-color);
-  font-weight: bold;
 }
 
 .sb-directive {
   color: var(--editor-directive-color);
-  font-weight: bold;
 }
 
 .sb-highlight {
@@ -489,10 +545,7 @@ tbody tr:nth-of-type(even) {
   color: var(--editor-meta-color);
 }
 
-// HTML comments (inline `Comment` + block `CommentMarkerBlock`, e.g.
-// baked-section `<!--#lua … -->` markers) render in a subtle gray, like code
-// comments. The fenced-code-scoped rule above keeps comments inside code blocks
-// code-sized.
+// HTML comments render in a subtle gray, like code comments.
 .sb-comment {
   color: var(--editor-code-comment-color);
 }
@@ -561,24 +614,6 @@ tbody tr:nth-of-type(even) {
 
 .sb-frontmatter-marker {
   color: var(--editor-frontmatter-marker-color);
-}
-
-.sb-emphasis {
-  font-style: italic;
-}
-
-.sb-strong {
-  font-weight: 900;
-}
-
-.sb-sub {
-  vertical-align: sub;
-  font-size: smaller;
-}
-
-.sb-sup {
-  vertical-align: super;
-  font-size: smaller;
 }
 
 .sb-line-code-outside .sb-code-info {

@@ -1,6 +1,12 @@
 import { Fragment } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { Input } from "@silverbulletmd/silverbullet/ui";
+// The browse panel's breadcrumb trail and subdirectory list render
+// `m3e-breadcrumb`/`m3e-list` directly (neither has a plug-api/ui wrapper).
+// Their custom elements — and `m3e-form-field` for `Input` — are registered
+// once by this file's browser entry points (spaces.tsx, setup.tsx), never
+// here: SpaceForm.test.ts loads this module under plain-Node vitest.
+import "./m3e-jsx.d.ts";
 
 /**
  * Reusable server-side folder picker shared by the setup wizard
@@ -140,11 +146,10 @@ export function FolderPicker({
         placeholder={placeholder}
         onInput={(e) => onChange(e.currentTarget.value)}
       />
-      <div class="sb-folder-picker-status">
+      <div class="sb-folder-picker-status flex items-center gap-3 mt-1">
         {statusLine()}
-        <button
-          type="button"
-          class="sb-link-button"
+        <m3e-button
+          variant="text"
           onClick={() => {
             setBrowsing((b) => !b);
             const start = (browseStart ?? value).replace(/\/+$/, "");
@@ -152,44 +157,38 @@ export function FolderPicker({
           }}
         >
           {browsing ? "Close" : "Browse…"}
-        </button>
+        </m3e-button>
       </div>
       {browsing && (
-        <div class="sb-folder-browser">
-          <div class="sb-folder-crumbs">
+        <div class="sb-folder-browser mt-2 py-2 px-3">
+          <m3e-breadcrumb class="block mb-2" aria-label="Folder path" wrap>
             {crumbsFor(browsePath).map((c, i, crumbs) => (
-              <Fragment key={`${c.target}-${i}`}>
-                {/* No separator right after the root crumb — its label is
-                    already "/" and a second one would render as "//". */}
-                {i > 0 && crumbs[i - 1].label !== "/" && (
-                  <span class="sb-folder-crumb-sep">/</span>
-                )}
-                <button
-                  type="button"
-                  class="sb-link-button"
-                  onClick={() => navigate(c.target)}
-                >
-                  {c.label}
-                </button>
-              </Fragment>
+              <m3e-breadcrumb-item
+                key={`${c.target}-${i}`}
+                item-label={c.label}
+                // Marks the last crumb (the folder currently being browsed)
+                // as the trail's current location for assistive tech — it
+                // stays clickable like every other crumb (navigating to the
+                // folder you're already in is a harmless no-op, same as the
+                // original plain-button implementation).
+                current={i === crumbs.length - 1 ? "location" : undefined}
+                onClick={() => navigate(c.target)}
+              >
+                {c.label}
+              </m3e-breadcrumb-item>
             ))}
-          </div>
-          <ul class="sb-folder-dirs">
-            {browseDirs.length === 0 && (
-              <li class="sb-folder-empty">No subdirectories</li>
-            )}
-            {browseDirs.map((dir) => (
-              <li key={dir}>
-                <button
-                  type="button"
-                  class="sb-link-button"
-                  onClick={() => navigate(dir)}
-                >
+          </m3e-breadcrumb>
+          {browseDirs.length === 0 ? (
+            <p class="sb-folder-empty">No subdirectories</p>
+          ) : (
+            <m3e-list class="block max-h-48 overflow-y-auto">
+              {browseDirs.map((dir) => (
+                <m3e-list-action key={dir} onClick={() => navigate(dir)}>
                   {dir.split("/").filter(Boolean).pop() || dir}
-                </button>
-              </li>
-            ))}
-          </ul>
+                </m3e-list-action>
+              ))}
+            </m3e-list>
+          )}
         </div>
       )}
     </Fragment>
