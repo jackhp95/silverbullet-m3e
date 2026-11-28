@@ -73,8 +73,10 @@ test("a theme picked in Configuration applies, survives a reload, and yields to 
 
   // A device override wins over the space setting, and says so.
   await runCommandViaPalette(page, "Theme: Select");
+  // m3e fork: the picker is slotted into an m3e-dialog, whose role="dialog"
+  // element lives in its shadow root, so scope by the host instead.
   await page
-    .getByRole("dialog")
+    .locator("m3e-dialog[open]")
     .getByText("SilverBullet Light", { exact: true })
     .click();
   await expect

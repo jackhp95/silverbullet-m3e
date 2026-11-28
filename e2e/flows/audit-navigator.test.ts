@@ -19,17 +19,28 @@ const SPACE = {
   "Beta.md": "# Beta\n",
 };
 
-/** Contrast of the selected row's description against the row's background,
- * read from computed styles (handles rgb() and color(srgb ...)). */
+/** Contrast of the selected row's description against what is painted
+ * behind it, read from computed styles (handles rgb()/rgba() and
+ * color(srgb ...)). 3.0 paints selection as a translucent wash, so the
+ * backgrounds from the row up to the first opaque ancestor are composited. */
 async function selectedDescriptionContrast(page: Page): Promise<number> {
   return page.evaluate(() => {
-    const parse = (v: string): [number, number, number] => {
+    type RGBA = [number, number, number, number];
+    const parse = (v: string): RGBA => {
       const m = v.match(/-?[\d.]+/g)?.map(Number) ?? [0, 0, 0];
-      return v.startsWith("color(")
-        ? [m[0] * 255, m[1] * 255, m[2] * 255]
-        : [m[0], m[1], m[2]];
+      if (v.startsWith("color(")) {
+        return [m[0] * 255, m[1] * 255, m[2] * 255, m[3] ?? 1];
+      }
+      return [m[0], m[1], m[2], m[3] ?? 1];
     };
-    const lum = ([r, g, b]: [number, number, number]) => {
+    const over = (top: RGBA, under: RGBA): RGBA => {
+      const a = top[3] + under[3] * (1 - top[3]);
+      if (a === 0) return [0, 0, 0, 0];
+      const mix = (i: number) =>
+        (top[i] * top[3] + under[i] * under[3] * (1 - top[3])) / a;
+      return [mix(0), mix(1), mix(2), a];
+    };
+    const lum = ([r, g, b]: RGBA) => {
       const f = (c: number) => {
         const s = c / 255;
         return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
@@ -40,9 +51,21 @@ async function selectedDescriptionContrast(page: Page): Promise<number> {
       ".sb-nav-selected .sb-nav-description",
     ) as HTMLElement | null;
     if (!desc) return -1;
-    const row = desc.closest(".sb-nav-selected") as HTMLElement;
-    const fg = lum(parse(getComputedStyle(desc).color));
-    const bg = lum(parse(getComputedStyle(row).backgroundColor));
+    const layers: RGBA[] = [];
+    for (
+      let el: Element | null = desc.closest(".sb-nav-selected");
+      el;
+      el = el.parentElement
+    ) {
+      const c = parse(getComputedStyle(el).backgroundColor);
+      if (c[3] > 0) layers.push(c);
+      if (c[3] >= 1) break;
+    }
+    let bgColor: RGBA = [255, 255, 255, 1];
+    for (const layer of layers.reverse()) bgColor = over(layer, bgColor);
+    const fgColor = over(parse(getComputedStyle(desc).color), bgColor);
+    const fg = lum(fgColor);
+    const bg = lum(bgColor);
     const [hi, lo] = fg > bg ? [fg, bg] : [bg, fg];
     return (hi + 0.05) / (lo + 0.05);
   });

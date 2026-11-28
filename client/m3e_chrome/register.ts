@@ -18,7 +18,7 @@ import "@m3e/web/chips";
 // immediately at import time with no global `HTMLElement`).
 import "@m3e/web/search"; // m3e-search-bar: the filter input's chrome; also registers m3e-search-view (CS-4's FilterList)
 import "@m3e/web/icon-button"; // m3e-icon-button: close/copy/dock-menu-trigger
-import "@m3e/web/menu"; // m3e-menu/-item-radio/-trigger: the dock-placement menu
+import "@m3e/web/menu"; // m3e-menu/-item/-trigger: the app-bar kebab menu
 import "@m3e/web/progress-indicator"; // m3e-circular-progress-indicator: the loading spinner
 // m3e-list / m3e-list-item: CS-4's FilterList result rows (client/components/filter.tsx).
 import "@m3e/web/list";
@@ -33,6 +33,11 @@ import "@m3e/web/list";
 // client/components/filter.tsx / top_bar.tsx render `Input` with `bare`,
 // which never renders an m3e element at all).
 import "@m3e/web/button";
+// m3e-checkbox / m3e-form-field: the shared UI kit's Checkbox and Input,
+// which 3.0's Workbench (Configuration, Data, Query tabs) renders inside the
+// editor bundle itself rather than in a plug iframe.
+import "@m3e/web/checkbox";
+import "@m3e/web/form-field";
 // m3e-theme: dynamic-color root wrapping MainUI (CS-1), seeded from the
 // space's `--ui-accent-color` custom property.
 import "@m3e/web/theme";

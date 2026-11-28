@@ -381,6 +381,13 @@
 // offset padded for the safe-area inset; kept clear of `.sb-notifications`
 // (top: 60px, growing down) and `.sb-resizer-bhs` via z-index + its own
 // bottom-right anchor.
+// 3.0 docks views (the Workbench, history, …) in the right sidebar and the
+// bottom panel, both under this toolbar's fixed corner: step aside while
+// one is open rather than cover its controls.
+body:has(.sb-nav-root-rhs, .sb-nav-root-bhs) .sb-floating-toolbar {
+  display: none;
+}
+
 .sb-floating-toolbar {
   position: fixed;
   right: 24px;

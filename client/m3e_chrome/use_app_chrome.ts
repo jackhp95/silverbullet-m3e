@@ -78,10 +78,15 @@ export function useAppChrome(
   // 3.0 owns light/dark through themes-as-pages (`client.spaceTheme`); the
   // `<m3e-theme>` scheme follows whatever scheme the active theme shows.
   const [scheme, setScheme] = useState(client.spaceTheme.scheme);
-  useEffect(
-    () => client.spaceTheme.onChange((theme) => setScheme(theme.scheme)),
-    [],
-  );
+  useEffect(() => {
+    const unsubscribe = client.spaceTheme.onChange((theme) =>
+      setScheme(theme.scheme),
+    );
+    // The first theme may have been applied between the render that read
+    // the scheme and this subscription.
+    setScheme(client.spaceTheme.scheme);
+    return unsubscribe;
+  }, []);
   useEffect(() => {
     void readPushState(client.bootConfig).then(setPushState);
   }, []);

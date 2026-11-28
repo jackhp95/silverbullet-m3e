@@ -5,16 +5,16 @@ import {
   test as authenticatedTest,
 } from "../fixtures/authenticated.ts";
 
-// CS-4: FilterList (client/components/filter.tsx) reskinned onto
-// `m3e-search-view` + `m3e-list`/`m3e-list-item`. filter.tsx has zero prior
-// e2e coverage, so this spec is the only guard against `.sb-filter-input`
-// being dropped or Enter/Escape handling breaking. Consumers exercised:
+// FilterList (client/components/filter.tsx). On 3.0 it is built from the
+// navigator's markup (`.sb-filter-box`, `.sb-nav-row`), and the m3e fork
+// slots its input into the navigator's `m3e-search-bar`. This spec guards
+// Enter/Escape handling and that search bar. Consumers exercised:
 // the `editor.filterBox` syscall path (client/plugos/syscalls/editor.ts)
 // directly via `client.ui.filterBox`, and the mobile profile menu
 // (client/editor_ui.tsx, callback around L630) which also routes through it.
 // See docs/plans/2026-09-24-core-shell-decomposition.md CS-4 row.
 
-test.describe("filter box: m3e-search-view", () => {
+test.describe("filter box: navigator markup in an m3e-search-bar", () => {
   test.use({
     spaceFiles: {
       "index.md": "# Index\nFilter box test space.\n",
@@ -37,13 +37,14 @@ test.describe("filter box: m3e-search-view", () => {
       );
     });
 
-    const searchView = page.locator("m3e-search-view");
+    const searchView = page.locator(".sb-filter-box");
     await expect(searchView).toBeVisible();
-    expect(await isUpgraded(page, "m3e-search-view")).toBe(true);
+    await expect(searchView.locator("m3e-search-bar")).toBeVisible();
+    expect(await isUpgraded(page, "m3e-search-bar")).toBe(true);
 
-    const input = page.locator(".sb-filter-input");
+    const input = searchView.locator("input.sb-nav-input");
     await input.fill("bet");
-    const items = page.locator("m3e-list-item");
+    const items = searchView.locator(".sb-nav-row");
     await expect(items).toHaveCount(1);
     await expect(items).toHaveText(/Beta/);
 
@@ -59,11 +60,11 @@ test.describe("filter box: m3e-search-view", () => {
         [{ name: "Alpha" }, { name: "Beta" }],
       );
     });
-    await expect(page.locator("m3e-search-view")).toBeVisible();
-    await page.locator(".sb-filter-input").press("Escape");
+    await expect(page.locator(".sb-filter-box")).toBeVisible();
+    await page.locator(".sb-filter-box input.sb-nav-input").press("Escape");
     const cancelled = await page.evaluate(() => (globalThis as any).__fb2);
     expect(cancelled).toBeUndefined();
-    await expect(page.locator("m3e-search-view")).toHaveCount(0);
+    await expect(page.locator(".sb-filter-box")).toHaveCount(0);
   });
 });
 
@@ -110,12 +111,11 @@ authenticatedTest.describe("filter box: mobile profile menu", () => {
 
       await page.locator("#sb-top button:has(.sb-profile-avatar)").click();
 
-      const searchView = page.locator("m3e-search-view");
+      const searchView = page.locator(".sb-filter-box");
       await expect(searchView).toBeVisible();
-      expect(await isUpgraded(page, "m3e-search-view")).toBe(true);
-      expect(await isUpgraded(page, "m3e-list")).toBe(true);
+      expect(await isUpgraded(page, "m3e-search-bar")).toBe(true);
 
-      await page.locator(".sb-filter-input").press("Escape");
+      await searchView.locator("input.sb-nav-input").press("Escape");
       await expect(searchView).toHaveCount(0);
     },
   );

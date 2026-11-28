@@ -224,7 +224,7 @@ test("an administrator manages a user's API tokens through the m3e-list/m3e-dial
     password: "casey-password",
     fullName: "Casey Example",
   });
-  await page.goto(`${sbServer.url}/.spaces/`);
+  await page.goto(`${sbServer.url}/.dashboard/`);
   await page.setViewportSize({ width: 411, height: 761 });
   await page.screenshot({
     path: "/tmp/slice-spaces-v2-shots/admin-spaces-list-mobile.png",
@@ -234,7 +234,7 @@ test("an administrator manages a user's API tokens through the m3e-list/m3e-dial
     path: "/tmp/slice-spaces-v2-shots/admin-spaces-list-desktop.png",
   });
 
-  await page.goto(`${sbServer.url}/.spaces/users/casey?section=tokens`);
+  await page.goto(`${sbServer.url}/.dashboard/users/casey?section=tokens`);
   await page.screenshot({
     path: "/tmp/slice-spaces-v2-shots/users-view-desktop.png",
   });
@@ -282,12 +282,12 @@ test("an administrator manages a user's API tokens through the m3e-list/m3e-dial
   // Deleting the user goes through the same m3e-dialog confirm. "Delete user"
   // lives in the "account" section (UserDetail's default section is
   // "profile" without a `?section=` query param).
-  await page.goto(`${sbServer.url}/.spaces/users/casey?section=account`);
+  await page.goto(`${sbServer.url}/.dashboard/users/casey?section=account`);
   await page.getByRole("button", { name: "Delete user", exact: true }).click();
   await page
     .locator("m3e-dialog[open]")
     .getByRole("button", { name: "Ok", exact: true })
     .click();
-  await expect(page).toHaveURL(`${sbServer.url}/.spaces/users`);
+  await expect(page).toHaveURL(`${sbServer.url}/.dashboard/users`);
   await expect(page.getByText("casey", { exact: true })).toHaveCount(0);
 });

@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { runCommandViaPalette } from "../fixtures/actions.ts";
+import { DOC_END_KEY, runCommandViaPalette } from "../fixtures/actions.ts";
 import { expect, gotoSilverBulletPage, test } from "../fixtures/core.ts";
 
 test.use({
@@ -295,7 +295,7 @@ test.describe("data tab schemas", () => {
     // An unsaved edit in the open Library/Config survives a save from the Workbench
     await gotoSilverBulletPage(page, sbServer, "Library/Config");
     await page.locator("#sb-editor .cm-content").click();
-    await page.keyboard.press("ControlOrMeta+End");
+    await page.keyboard.press(DOC_END_KEY);
     await page.keyboard.type("\nA note typed by hand.");
     await runCommandViaPalette(page, "Workbench: Schema");
     await tags.getByRole("button", { name: /^page/ }).click();

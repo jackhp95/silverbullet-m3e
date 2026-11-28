@@ -81,8 +81,18 @@ test.describe("basic_modals.tsx m3e-dialog surfaces", () => {
     // editor.navigate() away from the now-gone page -- so the dialog
     // disappearing doesn't mean the server-side delete has landed yet.
     await sbPage.waitForURL((url) => !url.pathname.endsWith("/ToDelete"));
-    const resp = await fetch(`${sbServer.url}/.fs/ToDelete.md`);
-    expect(resp.status).toBe(404);
+    // X-Sync-Mode: on 3.0 a header-less /.fs GET for a missing page can be
+    // answered by the client shell instead of a 404.
+    await expect
+      .poll(
+        async () =>
+          (
+            await fetch(`${sbServer.url}/.fs/ToDelete.md`, {
+              headers: { "X-Sync-Mode": "true" },
+            })
+          ).status,
+      )
+      .toBe(404);
   });
 
   test("Confirm() Cancel leaves the page untouched", async ({

@@ -387,11 +387,32 @@ export function TopBar({
   // merge-tree parity) -- it never renders, in the bar or in the kebab.
   const actionButtons = actionButtonsProp.filter((b) => b.class !== "expander");
   const hamburger = isHamburger(mobileMenuStyle);
+  // m3e fork: the medium app bar's height is intrinsic, but 3.0 offsets
+  // modals and pickers by `--sb-top-height` (a fixed 55px in top.scss), so
+  // publish the real height for them.
+  const topRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const top = topRef.current;
+    if (!top || typeof ResizeObserver === "undefined") return;
+    const publish = () =>
+      document.documentElement.style.setProperty(
+        "--sb-top-height",
+        `${Math.round(top.getBoundingClientRect().height)}px`,
+      );
+    publish();
+    const observer = new ResizeObserver(publish);
+    observer.observe(top);
+    return () => observer.disconnect();
+  }, []);
   const kebabActionButtons = hamburger
     ? actionButtons.filter(overflowsIntoKebab)
     : [];
   return (
-    <div id="sb-top" className={isOnline ? undefined : "sb-sync-error"}>
+    <div
+      id="sb-top"
+      ref={topRef}
+      className={isOnline ? undefined : "sb-sync-error"}
+    >
       <DockButton side="left" dock={leftDock} />
       {lhs}
       {/* D4: pinned `medium` — a pinned `large` bar costs too much of a

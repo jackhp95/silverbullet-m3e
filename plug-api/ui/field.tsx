@@ -72,13 +72,18 @@ export function CheckboxField({
         <Checkbox
           {...props}
           id={id}
+          // m3e fork: `<label for>` does not name an `m3e-checkbox` in the
+          // accessibility tree, so point at the label explicitly too.
+          aria-labelledby={props["aria-labelledby"] ?? `${id}-label`}
           aria-describedby={
             [props["aria-describedby"], hint ? `${id}-hint` : undefined]
               .filter(Boolean)
               .join(" ") || undefined
           }
         />
-        <label for={id}>{label}</label>
+        <label id={`${id}-label`} for={id}>
+          {label}
+        </label>
       </div>
       {hint && (
         <span id={`${id}-hint`} class="sb-help-text">

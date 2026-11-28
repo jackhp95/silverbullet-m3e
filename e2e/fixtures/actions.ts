@@ -238,3 +238,12 @@ export async function runCommandViaPalette(page: Page, command: string) {
     frame.locator("input.sb-nav-input[placeholder='Command']"),
   ).toBeHidden();
 }
+
+/**
+ * The key that moves the editor cursor to the end of the document. CodeMirror
+ * binds Ctrl-End off macOS and Cmd-ArrowDown on it; `ControlOrMeta+End` is
+ * neither on a Mac, so a test using it only passes when its click already
+ * landed at the end.
+ */
+export const DOC_END_KEY =
+  process.platform === "darwin" ? "Meta+ArrowDown" : "Control+End";

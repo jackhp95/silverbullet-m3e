@@ -403,6 +403,11 @@ export class Client {
     this.editorView = new EditorView({
       state: createEditorState(this, { kind: "page", pageName: "" }, "", true),
       parent: document.getElementById("sb-editor")!,
+      // m3e fork: the app is slotted into `<m3e-theme>`, and CodeMirror
+      // resolves its style root through `assignedSlot`, so without this it
+      // mounts its base theme into m3e-theme's shadow root, where nothing
+      // of the editor renders (no scroller overflow, no focus reset).
+      root: document,
     });
 
     this.focus();

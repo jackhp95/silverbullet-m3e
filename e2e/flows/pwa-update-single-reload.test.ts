@@ -98,7 +98,13 @@ test.describe("PWA single-reload update", () => {
 
     // Confirm "version A" (the real build output) is what's actually active
     // before we touch anything on disk.
-    const versionA = await page.evaluate(async () => (await caches.keys())[0]);
+    // 3.0 also keeps a `.tooling` cache beside the precache: pick the
+    // service worker's own `cache-<n>` entry.
+    const precacheKeys = () =>
+      page.evaluate(async () =>
+        (await caches.keys()).filter((k) => /^cache-/.test(k)),
+      );
+    const versionA = (await precacheKeys())[0];
     expect(versionA).toMatch(/^cache-\d+$/);
 
     const originalSw = await readFile(CLIENT_BUNDLE_SW_PATH, "utf-8");
@@ -150,8 +156,10 @@ test.describe("PWA single-reload update", () => {
       // what fires controllerchange, so this is already true by the time our
       // reload happens — polled defensively in case of a scheduling hiccup.
       await expect
-        .poll(() => page.evaluate(() => caches.keys()), { timeout: 5_000 })
-        .toEqual([versionB]);
+        .poll(precacheKeys, { timeout: 5_000 })
+        // 3.0 keeps exactly one previous generation for offline fallback
+        // (client/service_worker/cache_generations.ts), so A may remain.
+        .toEqual(expect.arrayContaining([versionB]));
     } finally {
       // Restore the shared build output only now, after every assertion —
       // NOT right after the reload. The reloaded page's own fresh boot.ts

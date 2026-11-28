@@ -70,9 +70,9 @@ test("a read-only member cannot write or enter another space or administration",
     ).status(),
   ).toBe(404);
   await page.locator(".sb-wiki-link", { hasText: "Go to home" }).click();
-  await expect(page.locator("#sb-current-page input.sb-input")).toHaveValue(
-    "index",
-  );
+  await expect(
+    page.locator("#sb-current-page .sb-page-name-editor"),
+  ).toHaveValue("index");
   await expect(page.locator(".cm-content")).not.toContainText("Page not found");
 
   await page.goto(`${sbServer.url}/.dashboard/settings`);

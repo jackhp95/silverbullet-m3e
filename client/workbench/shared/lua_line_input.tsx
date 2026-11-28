@@ -42,6 +42,9 @@ export function LuaLineInput({
     if (!host.current) return;
     const view = new EditorView({
       parent: host.current,
+      // m3e fork: see client.ts — keep CodeMirror's styles in the document
+      // the editor renders in, not in `<m3e-theme>`'s shadow root.
+      root: host.current.ownerDocument,
       doc: initial,
       extensions: [
         new LanguageSupport(luaLanguage),

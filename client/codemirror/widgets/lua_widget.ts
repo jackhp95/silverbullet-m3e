@@ -588,14 +588,14 @@ export class LuaWidget extends WidgetType {
     shown: ShownValue,
   ): HTMLElement {
     const host = this.opts.host;
-    if (!block && !(host.kind === "panel" && host.definitionRef)) {
+    // m3e reskin: TOP/BOTTOM panel widgets (Linked Mentions, TOC, Linked
+    // Tasks, …) get m3e-card chrome; in-page widgets keep 3.0's menu bar.
+    if (host.kind === "panel") return this.wrapAsCard(node, shown);
+    if (!block) {
       return host.kind === "directive" && host.wrappers.length
         ? wrapInline(node, host.wrappers)
         : node;
     }
-    // m3e reskin: TOP/BOTTOM panel widgets (Linked Mentions, TOC, Linked
-    // Tasks, …) get m3e-card chrome; in-page widgets keep 3.0's menu bar.
-    if (host.kind === "panel") return this.wrapAsCard(node, shown);
     const container = document.createElement("div");
     const content = document.createElement("div");
     content.className = "content";

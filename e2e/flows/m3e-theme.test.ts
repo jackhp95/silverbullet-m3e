@@ -76,7 +76,7 @@ test.describe("theme foundation: space-style accent override", () => {
   test.use({
     spaceFiles: {
       "index.md": "# Index\nAccent color override test space.\n",
-      "Styles.md": `# Styles\n\n\`\`\`space-style\nhtml {\n  --ui-accent-color: ${OVERRIDE_ACCENT};\n}\n\`\`\`\n`,
+      "Library/Styles.md": `# Styles\n\n\`\`\`space-style\nhtml {\n  --ui-accent-color: ${OVERRIDE_ACCENT};\n}\n\`\`\`\n`,
     },
   });
 
@@ -147,7 +147,7 @@ test.describe("theme foundation: legacy Lua top/bottom array widget card", () =>
     spaceFiles: {
       "A.md": "# A\nThe page B links to.\n",
       "B.md": "# B\nSee [[A]].\n",
-      "Widget.md": [
+      "Library/Widget.md": [
         "# Widget",
         "",
         "```space-lua",

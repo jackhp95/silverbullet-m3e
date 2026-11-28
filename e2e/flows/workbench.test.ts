@@ -1,9 +1,10 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import {
+  DOC_END_KEY,
   docText,
-  openWidgetMenu,
   navigateViaPagePicker,
+  openWidgetMenu,
   runCommandViaPalette,
 } from "../fixtures/actions.ts";
 import { expect, gotoSilverBulletPage, test } from "../fixtures/core.ts";
@@ -432,7 +433,7 @@ test.describe("query builder clauses", () => {
   }) => {
     await gotoSilverBulletPage(page, sbServer, "Dashboard");
     await page.locator("#sb-editor .cm-content").click();
-    await page.keyboard.press("ControlOrMeta+End");
+    await page.keyboard.press(DOC_END_KEY);
     await page.keyboard.press("Enter");
     await editQuery(page, /^task\b/);
 
@@ -481,7 +482,7 @@ test.describe("query builder clauses", () => {
   }) => {
     await gotoSilverBulletPage(page, sbServer, "Dashboard");
     await page.locator("#sb-editor .cm-content").click();
-    await page.keyboard.press("ControlOrMeta+End");
+    await page.keyboard.press(DOC_END_KEY);
     await page.keyboard.press("Enter");
     await page.keyboard.type("/Query");
     await page
@@ -802,7 +803,7 @@ test.describe("query builder list templates", () => {
   }) => {
     await gotoSilverBulletPage(page, sbServer, "index");
     await page.locator("#sb-editor .cm-content").click();
-    await page.keyboard.press("ControlOrMeta+End");
+    await page.keyboard.press(DOC_END_KEY);
     await page.keyboard.type("\n${templates.bareT");
     await expect(page.locator(".cm-tooltip-autocomplete")).toContainText(
       "bareTask",

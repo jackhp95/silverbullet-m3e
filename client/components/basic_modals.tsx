@@ -46,6 +46,7 @@ export function Prompt({
   return (
     <AlwaysShownModal
       onCancel={cancel}
+      class="sb-prompt"
       // The action buttons below don't carry their own onClick — an
       // `m3e-dialog-action` handles its own click (see DialogActionElement's
       // `_onClick`, which calls `closest("m3e-dialog").hide(returnValue)`
@@ -130,6 +131,7 @@ export function Confirm({
   return (
     <AlwaysShownModal
       onCancel={cancel}
+      class="sb-prompt"
       alert
       // See the identical comment in Prompt() above — the actions' own
       // m3e-dialog-actions drive `hide(returnValue)`; this is the one place
@@ -241,8 +243,11 @@ export function AlwaysShownModal({
   onCancel,
   onClosed,
   alert,
+  class: className,
 }: {
   children: ComponentChildren;
+  /** Host class, e.g. 3.0's `sb-prompt` hook for Prompt()/Confirm(). */
+  class?: string;
   onCancel?: () => void;
   /** Fired after an m3e-dialog-action inside `children` closes the dialog —
    * read `dialogReturnValue(e)` to see which action. Not fired by the
@@ -255,6 +260,7 @@ export function AlwaysShownModal({
   return (
     <m3e-dialog
       open
+      class={className}
       // Non-closable via backdrop click / Escape, same as the old raw
       // `<dialog>.showModal()` (which never wired up a backdrop-click
       // listener and only ever *routed* Escape through onCancel rather than

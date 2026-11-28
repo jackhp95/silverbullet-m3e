@@ -1,3 +1,4 @@
+import { DOC_END_KEY } from "../fixtures/actions.ts";
 import { waitForPersistedContent } from "../fixtures/core.ts";
 import {
   expect,
@@ -25,13 +26,13 @@ test("two independent editors exchange changes and persist the same document", a
     await openLivePage(page, `${sbServer.url}/Shared`, "Original paragraph.");
     await openLivePage(second, `${sbServer.url}/Shared`, "Original paragraph.");
     await page.locator(".cm-content").click();
-    await page.keyboard.press("Control+End");
+    await page.keyboard.press(DOC_END_KEY);
     await page.keyboard.insertText("First contribution.\n");
     await expect(second.locator(".cm-content")).toContainText(
       "First contribution.",
     );
     await second.locator(".cm-content").click();
-    await second.keyboard.press("Control+End");
+    await second.keyboard.press(DOC_END_KEY);
     await second.keyboard.insertText("Second contribution.\n");
     await expect(page.locator(".cm-content")).toContainText(
       "Second contribution.",

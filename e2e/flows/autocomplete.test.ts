@@ -15,11 +15,12 @@ test.describe("autocomplete tooltip M3E reskin", () => {
 
     const editor = sbPage.locator("#sb-editor .cm-content");
     await editor.click();
-    await sbPage.keyboard.type("/hr");
+    // 3.0 slash menu lists blocks by display name
+    await sbPage.keyboard.type("/bullet");
 
     const tooltip = sbPage.locator(".cm-tooltip-autocomplete");
     await expect(tooltip).toBeVisible();
-    const option = tooltip.locator("li", { hasText: "hr" });
+    const option = tooltip.locator("li", { hasText: "Bulleted list" }).first();
     await expect(option).toBeVisible();
 
     // Container: surface-container background + on-surface text + a real
